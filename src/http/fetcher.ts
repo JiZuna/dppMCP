@@ -1,3 +1,4 @@
+import { open, rename, rm } from "node:fs/promises";
 import { DppError } from "../errors.js";
 import type { RateLimiter } from "./rateLimiter.js";
 
@@ -24,6 +25,8 @@ export interface HttpVolby {
 export interface DotazVolby {
   hlavicky?: Record<string, string>;
   maxBytes?: number;
+  /** Jiný časový limit pro tento dotaz (např. stažení GTFS). */
+  timeoutMs?: number;
   etag?: string;
   lastModified?: string;
 }
@@ -57,6 +60,56 @@ export class HttpClient {
   }
 
   async get(url: string, dotaz: DotazVolby = {}): Promise<HttpOdpoved> {
+    const { res, host, maxBytes } = await this.pozadavek(url, dotaz);
+    if (res.status === 304) return { status: 304, hlavicky: res.headers, telo: Buffer.alloc(0), nezmeneno: true };
+    try {
+      const telo = await prectiSLimitem(res, maxBytes, host);
+      return { status: res.status, hlavicky: res.headers, telo, nezmeneno: false };
+    } catch (e) {
+      throw prevedChybu(e, host);
+    }
+  }
+
+  /**
+   * Stáhne odpověď proudově do souboru (dočasný soubor, pak přejmenování). Při chybě zůstane původní soubor.
+   * Vrací hlavičky pro podmíněný dotaz příště; při 304 se soubor nemění.
+   */
+  async stahnoutDoSouboru(url: string, cil: string, dotaz: DotazVolby = {}): Promise<{ nezmeneno: boolean; etag: string | null; lastModified: string | null; velikost: number }> {
+    const { res, host, maxBytes } = await this.pozadavek(url, dotaz);
+    const etag = res.headers.get("etag");
+    const lastModified = res.headers.get("last-modified");
+    if (res.status === 304) return { nezmeneno: true, etag, lastModified, velikost: 0 };
+    const tmp = `${cil}.${process.pid}.stahovani`;
+    let celkem = 0;
+    try {
+      const fh = await open(tmp, "w");
+      try {
+        if (res.body) {
+          const reader = res.body.getReader();
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            celkem += value.byteLength;
+            if (celkem > maxBytes) {
+              await reader.cancel().catch(() => undefined);
+              throw new DppError("prilis_velke", `Odpověď z ${host} je větší než povolený limit.`);
+            }
+            await fh.write(value);
+          }
+        }
+      } finally {
+        await fh.close();
+      }
+      await rename(tmp, cil);
+    } catch (e) {
+      await rm(tmp, { force: true }).catch(() => undefined);
+      throw prevedChybu(e, host);
+    }
+    return { nezmeneno: false, etag, lastModified, velikost: celkem };
+  }
+
+  /** Společná část: kontrola adresy, omezovač, dotaz, kontrola stavu a délky. Při 304 vrací odpověď bez těla. */
+  private async pozadavek(url: string, dotaz: DotazVolby): Promise<{ res: Response; host: string; maxBytes: number }> {
     const u = this.overAdresu(url);
     const host = u.hostname;
     const maxBytes = dotaz.maxBytes ?? this.volby.maxBytes;
@@ -67,7 +120,7 @@ export class HttpClient {
     if (dotaz.etag) hlavicky["If-None-Match"] = dotaz.etag;
     if (dotaz.lastModified) hlavicky["If-Modified-Since"] = dotaz.lastModified;
 
-    const signal = AbortSignal.timeout(this.volby.timeoutMs);
+    const signal = AbortSignal.timeout(dotaz.timeoutMs ?? this.volby.timeoutMs);
     let res: Response;
     try {
       res = await this.fetchImpl(u, { headers: hlavicky, redirect: "manual", signal });
@@ -77,7 +130,7 @@ export class HttpClient {
 
     if (res.status === 304) {
       await zahodTelo(res);
-      return { status: 304, hlavicky: res.headers, telo: Buffer.alloc(0), nezmeneno: true };
+      return { res, host, maxBytes };
     }
     if (res.status >= 300 && res.status < 400) {
       await zahodTelo(res);
@@ -106,12 +159,7 @@ export class HttpClient {
       await zahodTelo(res);
       throw new DppError("prilis_velke", `Odpověď z ${host} je větší než povolený limit.`);
     }
-    try {
-      const telo = await prectiSLimitem(res, maxBytes, host);
-      return { status: res.status, hlavicky: res.headers, telo, nezmeneno: false };
-    } catch (e) {
-      throw prevedChybu(e, host);
-    }
+    return { res, host, maxBytes };
   }
 }
 

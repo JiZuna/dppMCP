@@ -1,6 +1,6 @@
 # dpp-mcp
 
-MCP server (stdio) pro **Pražskou integrovanou dopravu**: vyhledání zastávek, živé odjezdy, mimořádnosti a výluky, polohy vozidel. Vyhledání spojení (`plan_journey`) přibude v další verzi.
+MCP server (stdio) pro **Pražskou integrovanou dopravu**: vyhledání zastávek, živé odjezdy, mimořádnosti a výluky, polohy vozidel a vyhledání spojení (vlastní výpočet RAPTOR nad jízdním řádem GTFS PID).
 
 Je to obyčejný MCP server bez vlastních oprávnění, identit a pravidel. Všechny nástroje jen čtou. Řízení přístupu patří do MCP klienta nebo brány.
 
@@ -14,6 +14,7 @@ Data: [Golemio API](https://api.golemio.cz/pid/docs/openapi/) (Operátor ICT) a 
 | `get_departures(stop, lines?, limit?, minutes_after?)` | Živé odjezdy včetně zpoždění a zrušených spojů. `stop` je název nebo GTFS id. | **ne.** Informační texty z tabulí se zahodí, zůstane jen příznak `ma_infotexty` |
 | `get_disruptions(lines?, stops?, kind?, limit?)` | Mimořádnosti, výluky a infotexty. `kind`: `current`, `planned` (do 14 dní), `all`. | **ano**: `nadpis` (≤ 200 znaků) a `text` (≤ 500 znaků) od dopravce |
 | `get_vehicle_positions(line, near_stop?, limit?)` | Polohy vozidel linky, zpoždění, poslední a další zastávka. S `near_stop` seřazené podle vzdálenosti. | ne |
+| `plan_journey(from, to, depart_at?, avoid_lines?, avoid_stops?, max_transfers?, max_results?)` | Spojení podle jízdního řádu. Úseky jízda/pěšky s linkou, zastávkami a časy. `avoid_lines` a `avoid_stops` vyloučí linky a zastávky, např. dotčené mimořádností. | ne (zastávky, linky a cíle spojů z jízdního řádu) |
 
 Anotace: všechny nástroje `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: true`. Výstupy mají `outputSchema` a vracejí `structuredContent`.
 
@@ -30,7 +31,47 @@ Filtr `stops` proto hledá dvojí shodu:
 - přímou (infotext uvádí zastávku): `shoda: "zastavka"`;
 - přes linky, které zastávkou projíždějí: `shoda: "linka"`.
 
-Záložní zdroje se použijí, když chybí klíč nebo JIS neodpovídá. Výstup to označí `zalozni_rezim: true`.
+Záložní zdroje se použijí, když chybí klíč nebo JIS neodpovídá. Výstup to označí `zalozni_rezim: true`, `chyby_zdroju` uvede kód chyby (např. `neplatny_klic`, `timeout`).
+
+### Vyhledání spojení
+
+Vlastní implementace algoritmu RAPTOR (Delling, Pajor, Werneck 2012) nad GTFS PID. Žádná externí služba ani knihovna.
+
+- **Data:**
+  - `https://data.pid.cz/PID_GTFS.zip` (~47 MB) se stahuje podmíněně (ETag), nejvýš jednou za `gtfs.kontrola_h`;
+  - jízdní řád dne se sestaví a uloží do `DPP_DATA_DIR/gtfs`;
+  - v produkci se dnešek připraví na pozadí hned po startu (`gtfs.pripravit_pri_startu`);
+  - když stažení selže, použije se uložená verze.
+- **Kalendář:** `calendar.txt` a `calendar_dates.txt` (svátky jsou v datech PID). Noční spoje předchozího dne s časy přes 24:00 se počítají.
+- **Přestupy:**
+  - na stejné zastávce `gtfs.min_prestup_s` (výchozí 60 s) nebo čas z `transfers.txt`;
+  - pěšky mezi zastávkami do `gtfs.pesky_okruh_m` (400 m), v rámci uzlu do `gtfs.pesky_uzel_m` (800 m);
+  - doba chůze = vzdálenost × `oklika` ÷ `rychlost_chuze_kmh` + `prirazka_pesky_s` (120 s: schody, eskalátory, orientace).
+- **Výsledek:**
+  - Pareto množina (příjezd × počet přestupů) z několika časů odjezdu v okně 90 minut;
+  - dominovaná spojení se vyřadí, řazení podle odjezdu.
+- **Vyloučení:**
+  - `avoid_lines` přijímá označení (`B`, `21`) i GTFS `route_id` (`L992`);
+  - na vyloučené zastávce nejde nastoupit, vystoupit ani na ni dojít pěšky;
+  - výchozí a cílovou zastávku vyloučit nejde.
+
+Měření nad celým PID (Windows PC, 1. 12. 2026, `npm run measure:raptor`):
+
+| | Výsledek |
+|---|---|
+| Sestavení dne | 2,1 s |
+| Špička paměti při sestavení | ~280 MB RSS |
+| Uložený den | 16 MB, načtení z disku 6 ms |
+| Dotaz | průměr 3,6 ms |
+| Jedno volání `plan_journey` (více časů odjezdu) | ~50 ms |
+
+Rozsah dne: 18 491 zastávek, 56 254 spojů, 66 488 pěších přesunů.
+
+**Ověření správnosti** (`npm run verify:raptor`): na 500 náhodných dotazech nad celým PID se router shoduje s naivním referenčním výpočtem (stejný model, bez optimalizací). Každé nalezené spojení je zkontrolované, že ho jde projet.
+
+Porovnání s knihovnou [minotor](https://github.com/aubryio/minotor) (`npm run compare:minotor`, jen devDependency):
+- s co nejbližšími parametry přestupů: shoda příjezdu ±1 min v 89 %;
+- zbytek tvoří rozdílné modely přestupů, které nejdou nastavit stejně.
 
 ## Instalace
 
@@ -57,11 +98,11 @@ Bez klíče funguje `search_stops` a `get_disruptions` v záložním režimu.
 | `GOLEMIO_API_KEY_TEST` | klíč pro testovací prostředí (`rabin.golemio.cz`) |
 | `DPP_ENV` | `production` (výchozí) nebo `test`. `npm run dev` a testy používají `test` |
 | `DPP_CONFIG` | jiná cesta ke konfiguraci (výchozí `config/dpp.json`) |
-| `DPP_DATA_DIR` | složka pro stažená data. Výchozí `%LOCALAPPDATA%\dppMCP`, `~/Library/Caches/dppMCP` nebo `~/.cache/dppMCP` |
+| `DPP_DATA_DIR` | složka pro stažená data (seznam zastávek, GTFS, připravené dny, ~100 MB). Výchozí `%LOCALAPPDATA%\dppMCP`, `~/Library/Caches/dppMCP` nebo `~/.cache/dppMCP` |
 
 V režimu `test` se použije jen `GOLEMIO_API_KEY_TEST` a jen host `rabin.golemio.cz`, v produkci naopak. Klíč jde jen v hlavičce `X-Access-Token`. Nikdy se neobjeví v adrese, logu, chybě ani výstupu.
 
-**Netajné nastavení je v [config/dpp.json](config/dpp.json):** adresy zdrojů, časové limity, limity velikosti, platnost cache, délka textů.
+**Netajné nastavení je v [config/dpp.json](config/dpp.json):** adresy zdrojů, časové limity, limity velikosti, platnost cache, délka textů a parametry vyhledání spojení (sekce `gtfs`).
 
 - Adresy smí mířit jen na domény napevno v kódu: `api.golemio.cz`, `rabin.golemio.cz`, `pid.cz`, `data.pid.cz`.
 - Jen přes https a bez parametrů. Jinak se server nespustí.
@@ -86,7 +127,8 @@ V režimu `test` se použije jen `GOLEMIO_API_KEY_TEST` a jen host `rabin.golemi
 ## Ochrany pro každého uživatele
 
 - **Domény:** jen povolené domény, jen https, žádné přesměrování (ani na stejnou doménu).
-- **Limity spojení:** časový limit na celý dotaz včetně těla. Limit velikosti odpovědi: 5 MB, seznam zastávek 40 MB.
+- **Limity spojení:** časový limit na celý dotaz včetně těla. Limit velikosti odpovědi: 5 MB, seznam zastávek 40 MB, GTFS 150 MB (stahuje se proudově do souboru).
+- **GTFS zip:** vlastní čtení zipu kontroluje skutečnou velikost rozbalených dat proti adresáři (ochrana proti zip bombě), šifrované a zip64 soubory odmítne.
 - **Ohleduplnost k API:**
   - nejvýš 10 dotazů za 8 s na Golemio (polovina limitu 20/8 s);
   - po 429 se respektuje `Retry-After`, bez opakovacích smyček.
@@ -107,13 +149,24 @@ npm test                   # jednotkové testy (Jest), bez sítě: lokální ser
 npm run test:integration   # proti testovacímu prostředí rabin.golemio.cz, nikdy proti produkci
 npm run smoke:live -- --ano-produkce   # ručně: 5 dotazů na produkci (GOLEMIO_API_KEY)
 npm run record:fixtures    # nové ukázky z testovacího prostředí
+npm run build:gtfs-slice -- <PID_GTFS.zip>          # výřez GTFS pro testy
+npm run measure:raptor -- <PID_GTFS.zip> [YYYYMMDD] # čas a paměť nad celým PID
+npm run verify:raptor -- <PID_GTFS.zip> [YYYYMMDD] [počet]   # shoda s referenčním výpočtem
+npm run compare:minotor -- <PID_GTFS.zip> [YYYYMMDD] [počet] [--stejne]
 ```
+
+Testy vyhledání spojení běží nad výřezem GTFS (`tests/fixtures/gtfs/pid-vyrez.zip`, linky B, 4, 5, 12, 15, 21, 130) a nad ručně psanými malými GTFS pro okrajové případy (zákaz nástupu, předjíždění, přestupní časy, výjimky v kalendáři).
 
 Integrační testy povolí jen `rabin.golemio.cz`. Seznam zastávek berou z ukázky, protože `data.pid.cz` testovací prostředí nemá. Bez `GOLEMIO_API_KEY_TEST` se testy s klíčem přeskočí. Data testovacího prostředí se mění a obsahují testovací záznamy, proto testy ověřují schéma a vlastnosti, ne konkrétní hodnoty.
 
 ## Omezení
 
-- `plan_journey` zatím není (další verze: vlastní výpočet RAPTOR nad GTFS PID).
+- **`plan_journey` počítá jen podle jízdního řádu:** nezná zpoždění, zrušené spoje ani mimořádnosti (`realtime: false`). Mimořádnosti je potřeba předat přes `avoid_lines` a `avoid_stops` a odjezd první jízdy ověřit přes `get_departures`.
+- Plánované výluky jsou v denním GTFS PID obvykle už zapracované (náhradní spoje), ne vždy.
+- Garantované návaznosti konkrétních spojů z `transfers.txt` (hlavně vlaky) se zatím nepoužívají, počítá se běžný čas na přestup.
+- Pěší přesuny jsou vzdušnou čarou s koeficientem okliky, ne podle skutečné sítě chodníků.
+- Data platí ~14 dní dopředu. Spojení na pozdější datum vrátí chybu `nenalezeno`.
+- První `plan_journey` po startu (bez připravených dat) trvá jednotky až desítky sekund (stažení 47 MB a sestavení dne).
 - Žádný zdroj mimořádností neuvádí dotčené zastávky strukturovaně (jen infotexty). Shoda podle zastávky je proto hlavně přes linky.
 - Testovací prostředí Golemia je vývojová instance: realistická data a k tomu testovací záznamy.
 

@@ -6,14 +6,17 @@
   "pid": {
     "rss_mimoradnosti": "https://pid.cz/feed/rss-mimoradnosti/",
     "rss_vyluky": "https://pid.cz/feed/rss-vyluky/",
-    "stops_json": "https://data.pid.cz/stops/json/stops.json"
+    "stops_json": "https://data.pid.cz/stops/json/stops.json",
+    "gtfs_zip": "https://data.pid.cz/PID_GTFS.zip"
   },
   "http": {
     "timeout_ms": 10000,
     "max_response_bytes": 5000000,
     "max_stops_bytes": 40000000,
     "rate_limit_requests": 10,
-    "rate_limit_window_s": 8
+    "rate_limit_window_s": 8,
+    "max_gtfs_bytes": 150000000,
+    "gtfs_timeout_ms": 300000
   },
   "cache_s": {
     "departures": 20,
@@ -24,6 +27,17 @@
   "text": {
     "max_text": 500,
     "max_title": 200
+  },
+  "gtfs": {
+    "kontrola_h": 6,
+    "pesky_okruh_m": 400,
+    "pesky_uzel_m": 800,
+    "rychlost_chuze_kmh": 4.5,
+    "oklika": 1.3,
+    "min_pesky_s": 60,
+    "min_prestup_s": 60,
+    "prirazka_pesky_s": 120,
+    "pripravit_pri_startu": true
   },
   "data_dir": null
 }

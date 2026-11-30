@@ -24,7 +24,11 @@
     "test": "jest",
     "test:integration": "node --use-system-ca --env-file-if-exists=.env node_modules/jest/bin/jest.js --config jest.integration.config.js --runInBand",
     "smoke:live": "node --use-system-ca --env-file-if-exists=.env --import tsx scripts/smoke-live.ts",
-    "record:fixtures": "node --use-system-ca --env-file-if-exists=.env --import tsx scripts/record-fixtures.ts"
+    "record:fixtures": "node --use-system-ca --env-file-if-exists=.env --import tsx scripts/record-fixtures.ts",
+    "build:gtfs-slice": "node --import tsx scripts/build-gtfs-slice.ts",
+    "measure:raptor": "node --expose-gc --import tsx scripts/measure-raptor.ts",
+    "verify:raptor": "node --import tsx scripts/verify-raptor.ts",
+    "compare:minotor": "node --import tsx scripts/compare-minotor.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
@@ -35,6 +39,7 @@
     "@types/jest": "30.0.0",
     "@types/node": "26.6.6",
     "jest": "30.5.2",
+    "minotor": "13.0.1",
     "ts-jest": "29.4.15",
     "tsx": "4.23.15",
     "typescript": "6.0.3"

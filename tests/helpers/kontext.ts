@@ -6,6 +6,8 @@ import { TtlCache } from "../../src/http/cache";
 import { HttpClient } from "../../src/http/fetcher";
 import { Secret } from "../../src/secret";
 import { GolemioClient } from "../../src/sources/golemio";
+import { VYCHOZI_PESKY } from "../../src/raptor/build";
+import { SluzbaJizdnihoRadu } from "../../src/raptor/service";
 import { StopsRegistry } from "../../src/sources/stopsRegistry";
 import { fixture, json, ReplayServer, soubor } from "./replayServer";
 
@@ -31,7 +33,8 @@ export function vychoziTrasy(s: ReplayServer): ReplayServer {
     .nastavit("/golemio/v2/vehiclepositions/gtfsrt/alerts.pb", soubor("golemio/alerts-produkce.pb", "application/octet-stream"))
     .nastavit("/pid/stops.json", soubor("pid/stops.json", "application/json", { etag: '"v1"' }))
     .nastavit("/pid/rss-mimoradnosti/", soubor("pid/rss-mimoradnosti.xml", "application/rss+xml"))
-    .nastavit("/pid/rss-vyluky/", soubor("pid/rss-vyluky.xml", "application/rss+xml"));
+    .nastavit("/pid/rss-vyluky/", soubor("pid/rss-vyluky.xml", "application/rss+xml"))
+    .nastavit("/pid/PID_GTFS.zip", soubor("gtfs/pid-vyrez.zip", "application/zip", { etag: '"gtfs1"' }));
 }
 
 export async function testKontext(volby: { klic?: boolean; now?: Date; maxBytes?: number; timeoutMs?: number } = {}): Promise<TestKontext> {
@@ -49,11 +52,22 @@ export async function testKontext(volby: { klic?: boolean; now?: Date; maxBytes?
     http,
     golemio: new GolemioClient(http, `${server.base}/golemio`, volby.klic === false ? undefined : new Secret(TESTOVACI_KLIC)),
     zastavky: new StopsRegistry(http, `${server.base}/pid/stops.json`, dataDir, 86400_000, 40_000_000),
+    jizdniRad: new SluzbaJizdnihoRadu(http, {
+      url: `${server.base}/pid/PID_GTFS.zip`,
+      dataDir,
+      kontrolaMs: 6 * 3600_000,
+      maxBytes: 50_000_000,
+      timeoutMs: 10_000,
+      pesky: VYCHOZI_PESKY,
+      now: () => now.getTime(),
+      log: () => undefined,
+    }),
     cache: new TtlCache(),
     pid: {
       rss_mimoradnosti: `${server.base}/pid/rss-mimoradnosti/`,
       rss_vyluky: `${server.base}/pid/rss-vyluky/`,
       stops_json: `${server.base}/pid/stops.json`,
+      gtfs_zip: `${server.base}/pid/PID_GTFS.zip`,
     },
     cacheS: { departures: 20, vehicles: 10, disruptions: 60, stops: 86400 },
     text: { max_text: 500, max_title: 200 },

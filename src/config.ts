@@ -23,12 +23,14 @@ const HttpsUrl = z.string().url();
 const SouborSchema = z
   .object({
     golemio: z.object({ production: HttpsUrl, test: HttpsUrl }).strict(),
-    pid: z.object({ rss_mimoradnosti: HttpsUrl, rss_vyluky: HttpsUrl, stops_json: HttpsUrl }).strict(),
+    pid: z.object({ rss_mimoradnosti: HttpsUrl, rss_vyluky: HttpsUrl, stops_json: HttpsUrl, gtfs_zip: HttpsUrl }).strict(),
     http: z
       .object({
         timeout_ms: z.number().int().min(1000).max(60000),
         max_response_bytes: z.number().int().min(10000).max(20_000_000),
         max_stops_bytes: z.number().int().min(1_000_000).max(100_000_000),
+        max_gtfs_bytes: z.number().int().min(10_000_000).max(500_000_000),
+        gtfs_timeout_ms: z.number().int().min(10_000).max(900_000),
         rate_limit_requests: z.number().int().min(1).max(20),
         rate_limit_window_s: z.number().int().min(1).max(60),
       })
@@ -42,6 +44,19 @@ const SouborSchema = z
       })
       .strict(),
     text: z.object({ max_text: z.number().int().min(50).max(500), max_title: z.number().int().min(20).max(200) }).strict(),
+    gtfs: z
+      .object({
+        kontrola_h: z.number().min(1).max(168),
+        pesky_okruh_m: z.number().int().min(0).max(1500),
+        pesky_uzel_m: z.number().int().min(0).max(2000),
+        rychlost_chuze_kmh: z.number().min(2).max(7),
+        oklika: z.number().min(1).max(2),
+        min_pesky_s: z.number().int().min(0).max(900),
+        min_prestup_s: z.number().int().min(0).max(900),
+        prirazka_pesky_s: z.number().int().min(0).max(900),
+        pripravit_pri_startu: z.boolean(),
+      })
+      .strict(),
     data_dir: z.string().min(1).nullable(),
   })
   .strict();
@@ -57,6 +72,7 @@ export interface Config {
   http: SouborKonfigurace["http"];
   cacheS: SouborKonfigurace["cache_s"];
   text: SouborKonfigurace["text"];
+  gtfs: SouborKonfigurace["gtfs"];
   dataDir: string;
 }
 
@@ -120,6 +136,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     rss_mimoradnosti: overUrl(s.pid.rss_mimoradnosti, "pid.rss_mimoradnosti", PID_HOSTY) + "/",
     rss_vyluky: overUrl(s.pid.rss_vyluky, "pid.rss_vyluky", PID_HOSTY) + "/",
     stops_json: overUrl(s.pid.stops_json, "pid.stops_json", PID_HOSTY),
+    gtfs_zip: overUrl(s.pid.gtfs_zip, "pid.gtfs_zip", PID_HOSTY),
   };
 
   return {
@@ -130,6 +147,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     http: s.http,
     cacheS: s.cache_s,
     text: s.text,
+    gtfs: s.gtfs,
     dataDir: env.DPP_DATA_DIR?.trim() || s.data_dir || vychoziDataDir(env),
   };
 }

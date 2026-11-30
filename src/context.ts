@@ -4,6 +4,7 @@ import { TtlCache } from "./http/cache.js";
 import { HttpClient } from "./http/fetcher.js";
 import { RateLimiter } from "./http/rateLimiter.js";
 import { GolemioClient } from "./sources/golemio.js";
+import { SluzbaJizdnihoRadu } from "./raptor/service.js";
 import { StopsRegistry } from "./sources/stopsRegistry.js";
 
 /** Vše, co nástroje potřebují. Testy si kontext skládají samy (lokální server místo internetu). */
@@ -11,6 +12,7 @@ export interface Kontext {
   http: HttpClient;
   golemio: GolemioClient;
   zastavky: StopsRegistry;
+  jizdniRad: SluzbaJizdnihoRadu;
   cache: TtlCache;
   pid: Config["pid"];
   cacheS: Config["cacheS"];
@@ -31,6 +33,22 @@ export function vytvoritKontext(cfg: Config): Kontext {
     http,
     golemio: new GolemioClient(http, cfg.golemioBaseUrl, cfg.golemioKey),
     zastavky: new StopsRegistry(http, cfg.pid.stops_json, cfg.dataDir, cfg.cacheS.stops * 1000, cfg.http.max_stops_bytes),
+    jizdniRad: new SluzbaJizdnihoRadu(http, {
+      url: cfg.pid.gtfs_zip,
+      dataDir: cfg.dataDir,
+      kontrolaMs: cfg.gtfs.kontrola_h * 3600_000,
+      maxBytes: cfg.http.max_gtfs_bytes,
+      timeoutMs: cfg.http.gtfs_timeout_ms,
+      pesky: {
+        okruhM: cfg.gtfs.pesky_okruh_m,
+        okruhUzelM: cfg.gtfs.pesky_uzel_m,
+        rychlostKmh: cfg.gtfs.rychlost_chuze_kmh,
+        oklika: cfg.gtfs.oklika,
+        minPeskyS: cfg.gtfs.min_pesky_s,
+        minZmenaS: cfg.gtfs.min_prestup_s,
+        prirazkaS: cfg.gtfs.prirazka_pesky_s,
+      },
+    }),
     cache: new TtlCache(),
     pid: cfg.pid,
     cacheS: cfg.cacheS,

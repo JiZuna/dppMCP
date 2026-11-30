@@ -6,9 +6,11 @@ import { z } from "zod";
 import { loadConfig } from "./config.js";
 import { vytvoritKontext, type Kontext } from "./context.js";
 import { bezpecnaChyba } from "./errors.js";
+import { datumPrahy } from "./time.js";
 import type { Nastroj } from "./tools/common.js";
 import { getDepartures } from "./tools/departures.js";
 import { getDisruptions } from "./tools/disruptions.js";
+import { planJourney } from "./tools/planJourney.js";
 import { searchStops } from "./tools/searchStops.js";
 import { getVehiclePositions } from "./tools/vehicles.js";
 
@@ -18,7 +20,7 @@ import { getVehiclePositions } from "./tools/vehicles.js";
  */
 
 export const VERZE = "0.1.0";
-export const NASTROJE: readonly Nastroj[] = [searchStops, getDepartures, getDisruptions, getVehiclePositions] as unknown as Nastroj[];
+export const NASTROJE: readonly Nastroj[] = [searchStops, getDepartures, getDisruptions, getVehiclePositions, planJourney] as unknown as Nastroj[];
 
 function jsonSchema(schema: z.ZodType, io: "input" | "output"): Tool["inputSchema"] {
   const s = z.toJSONSchema(schema, { io, unrepresentable: "any" }) as Record<string, unknown>;
@@ -71,8 +73,11 @@ export function vytvoritServer(ctx: Kontext): Server {
 
 export async function main(): Promise<void> {
   let ctx: Kontext;
+  let pripravit = false;
   try {
     const cfg = loadConfig();
+    // V režimu test se GTFS při startu nestahuje (testy nesmí samy sahat na produkční zdroje dat).
+    pripravit = cfg.gtfs.pripravit_pri_startu && cfg.prostredi === "production";
     ctx = vytvoritKontext(cfg);
     process.stderr.write(`[dpp] prostředí ${cfg.prostredi}, klíč Golemio ${cfg.golemioKey ? "nastaven" : "chybí"}, data ${cfg.dataDir}\n`);
   } catch (e) {
@@ -80,6 +85,8 @@ export async function main(): Promise<void> {
     process.exit(1);
   }
   await vytvoritServer(ctx).connect(new StdioServerTransport());
+  // Jízdní řád na dnešek se připraví na pozadí, aby první plan_journey nečekal na stažení a sestavení.
+  if (pripravit) ctx.jizdniRad.zahrat(datumPrahy(new Date()));
 }
 
 if (require.main === module) {

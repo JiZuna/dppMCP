@@ -10,6 +10,8 @@ import { HttpClient } from "../../src/http/fetcher";
 import { RateLimiter } from "../../src/http/rateLimiter";
 import { GolemioClient, InfotextyOdpovedSchema, JisOdpovedSchema } from "../../src/sources/golemio";
 import { dekodovatAlerts } from "../../src/sources/gtfsrt";
+import { VYCHOZI_PESKY } from "../../src/raptor/build";
+import { SluzbaJizdnihoRadu } from "../../src/raptor/service";
 import { StopsRegistry } from "../../src/sources/stopsRegistry";
 import { getDepartures } from "../../src/tools/departures";
 import { getDisruptions } from "../../src/tools/disruptions";
@@ -45,10 +47,13 @@ function kontext(): Kontext {
       return () => om;
     })(),
   });
+  const dataDir = predvyplnenaData();
   return {
     http,
     golemio: new GolemioClient(http, cfg.golemioBaseUrl, cfg.golemioKey),
-    zastavky: new StopsRegistry(http, cfg.pid.stops_json, predvyplnenaData(), 86400_000, cfg.http.max_stops_bytes),
+    zastavky: new StopsRegistry(http, cfg.pid.stops_json, dataDir, 86400_000, cfg.http.max_stops_bytes),
+    // GTFS testovací prostředí nemá; plan_journey se tu nevolá (data.pid.cz není povolený host).
+    jizdniRad: new SluzbaJizdnihoRadu(http, { url: cfg.pid.gtfs_zip, dataDir, kontrolaMs: 3600_000, maxBytes: 1, timeoutMs: 1000, pesky: VYCHOZI_PESKY }),
     cache: new TtlCache(),
     pid: cfg.pid,
     cacheS: cfg.cacheS,
@@ -127,7 +132,7 @@ test("server přes stdio: tools/list a volání nástroje", async () => {
   await client.connect(transport);
   try {
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(4);
+    expect(tools).toHaveLength(5);
     const r = await client.callTool({ name: "search_stops", arguments: { query: "poliklinika barrandov" } });
     expect((r.structuredContent as { zastavky: { nazev: string }[] }).zastavky[0]!.nazev).toBe("Poliklinika Barrandov");
     if (klic) {
