@@ -70,13 +70,15 @@ export const PolohyOdpovedSchema = z.object({ features: z.array(PolohaSchema) })
 export type GolemioPoloha = z.infer<typeof PolohaSchema>;
 
 // --- Události JIS /v1/jis/events/custom-format (mimořádnosti, výluky, změny) ---
-const Prelozeno = z.object({ cs: z.string().max(20000).nullable().optional() }).nullable().optional();
+// Texty se stejně zkracují na výstupu; horní mez jen chrání paměť. Typ a závažnost jako řetězec:
+// nová hodnota v produkci nesmí shodit celý zdroj (neznámý typ = "zmena", neznámá závažnost = "info").
+const Prelozeno = z.object({ cs: z.string().max(200_000).nullable().optional() }).nullable().optional();
 const JisUdalostSchema = z.object({
   id: z.string().max(80),
-  type: z.enum(["INCIDENT", "DISRUPTION", "SERVICE_CHANGE", "INTERNAL"]),
+  type: z.string().max(40),
   header_text: Prelozeno,
   description_text: Prelozeno,
-  severity_level: z.enum(["INFO", "WARNING", "SEVERE"]),
+  severity_level: z.string().max(20).nullable().optional(),
   active_period: z.object({ start: Cas, end: CasNull }),
   informed_entity: z
     .object({
@@ -94,7 +96,7 @@ export type JisUdalost = z.infer<typeof JisUdalostSchema>;
 // --- Infotexty /v3/pid/infotexts ---
 const InfotextSchema = z.object({
   id: z.string().max(80),
-  text: z.string().max(20000),
+  text: z.string().max(200_000),
   valid_from: CasNull,
   valid_to: CasNull,
   priority: z.enum(["low", "normal", "high"]).optional(),
@@ -115,7 +117,25 @@ function parsovat<T>(schema: z.ZodType<T>, telo: Buffer, co: string): T {
   return r.data;
 }
 
+/**
+ * Pole položek ověřené po jedné: neplatná položka se přeskočí, aby jedna nečekaná položka neshodila celý zdroj.
+ * Když neprojde žádná z neprázdného pole, je to chyba formátu.
+ */
+function parsovatPolozky<T>(schema: z.ZodType<T>, telo: Buffer, co: string): { polozky: T[]; vynechano: number } {
+  const pole = parsovat(z.array(z.unknown()), telo, co);
+  const polozky: T[] = [];
+  for (const p of pole) {
+    const r = schema.safeParse(p);
+    if (r.success) polozky.push(r.data);
+  }
+  if (pole.length > 0 && polozky.length === 0) throw new DppError("neplatna_odpoved", `Golemio vrátilo neočekávaný formát (${co}).`);
+  return { polozky, vynechano: pole.length - polozky.length };
+}
+
 export class GolemioClient {
+  /** Počet přeskočených neplatných položek v posledním dotazu podle zdroje (diagnostika). */
+  readonly vynechano: Record<"jis" | "infotext", number> = { jis: 0, infotext: 0 };
+
   constructor(
     private readonly http: HttpClient,
     private readonly baseUrl: string,
@@ -160,12 +180,16 @@ export class GolemioClient {
       ["displayPeriodEnd", do_.toISOString()],
     ];
     const res = await this.http.get(this.adresa("/v1/jis/events/custom-format", p), { hlavicky: this.hlavicky() });
-    return parsovat(JisOdpovedSchema, res.telo, "události JIS").filter((u) => u.type !== "INTERNAL");
+    const { polozky, vynechano } = parsovatPolozky(JisUdalostSchema, res.telo, "události JIS");
+    this.vynechano.jis = vynechano;
+    return polozky.filter((u) => u.type !== "INTERNAL");
   }
 
   async infotexty(vcetneBudoucich: boolean): Promise<Infotext[]> {
     const res = await this.http.get(this.adresa("/v3/pid/infotexts", [["includeFuture", String(vcetneBudoucich)]]), { hlavicky: this.hlavicky() });
-    return parsovat(InfotextyOdpovedSchema, res.telo, "infotexty");
+    const { polozky, vynechano } = parsovatPolozky(InfotextSchema, res.telo, "infotexty");
+    this.vynechano.infotext = vynechano;
+    return polozky;
   }
 
   /** GTFS-RT service alerts (protobuf). Klíč nepotřebuje, proto se neposílá. */

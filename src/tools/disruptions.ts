@@ -40,6 +40,9 @@ export const getDisruptions = nastroj({
     mimoradnosti: z.array(Mimoradnost),
     celkem: z.number().int().describe("Počet položek po filtru, před limitem"),
     zdroje: z.object({ jis: StavZdroje, infotext: StavZdroje, gtfsrt: StavZdroje, rss: StavZdroje }),
+    chyby_zdroju: z
+      .object({ jis: z.string().nullable(), infotext: z.string().nullable(), gtfsrt: z.string().nullable(), rss: z.string().nullable() })
+      .describe("Kód chyby nedostupného zdroje (např. neplatny_klic, timeout); null = bez chyby"),
     zalozni_rezim: z.boolean().describe("true = Golemio JIS nebyl k dispozici, data jsou z GTFS-RT a RSS"),
     aktualizovano: IsoCas,
   }),

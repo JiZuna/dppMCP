@@ -51,6 +51,8 @@ export interface Vysledek {
   mimoradnosti: Polozka[];
   celkem: number;
   zdroje: Record<Zdroj, StavZdroje>;
+  /** Kód chyby zdroje (např. neplatny_klic, timeout), bez textu. null = bez chyby. */
+  chyby_zdroju: Record<Zdroj, string | null>;
   zalozni_rezim: boolean;
 }
 
@@ -210,6 +212,8 @@ export async function ziskatMimoradnosti(ctx: Kontext, dotaz: Dotaz): Promise<Vy
   let polozky: Interni[] = [];
   let zalozni = false;
   let posledniChyba: unknown = null;
+  const chyby: Record<Zdroj, string | null> = { jis: null, infotext: null, gtfsrt: null, rss: null };
+  const kod = (e: unknown) => bezpecnaChyba(e).kod;
 
   if (ctx.golemio.maKlic) {
     const { jis, info } = await nacistHlavni(ctx, dotaz.druh);
@@ -223,6 +227,7 @@ export async function ziskatMimoradnosti(ctx: Kontext, dotaz: Dotaz): Promise<Vy
       }
     } else {
       zdroje.jis = "chyba";
+      chyby.jis = kod(jis.reason);
       posledniChyba = jis.reason;
     }
     if (info.status === "fulfilled") {
@@ -230,6 +235,7 @@ export async function ziskatMimoradnosti(ctx: Kontext, dotaz: Dotaz): Promise<Vy
       polozky.push(...info.value.map((i) => zInfotextu(ctx, i)));
     } else {
       zdroje.infotext = "chyba";
+      chyby.infotext = kod(info.reason);
       posledniChyba ??= info.reason;
     }
   }
@@ -239,14 +245,23 @@ export async function ziskatMimoradnosti(ctx: Kontext, dotaz: Dotaz): Promise<Vy
     const { rt, rssM, rssV } = await nacistZalohu(ctx);
     const rtPolozky = rt.status === "fulfilled" ? rt.value.map((a) => zGtfsRt(ctx, a)) : [];
     zdroje.gtfsrt = rt.status === "fulfilled" ? "ok" : "chyba";
-    if (rt.status === "rejected") posledniChyba = rt.reason;
+    if (rt.status === "rejected") {
+      chyby.gtfsrt = kod(rt.reason);
+      posledniChyba = rt.reason;
+    }
     polozky.push(...rtPolozky);
     const rssOk = rssM.status === "fulfilled" || rssV.status === "fulfilled";
     zdroje.rss = rssOk ? "ok" : "chyba";
     if (rssM.status === "fulfilled") polozky.push(...rssM.value.map((p) => zRss(ctx, p, false)).filter((p) => !duplicitniRss(p, rtPolozky)));
-    else posledniChyba = rssM.reason;
+    else {
+      chyby.rss = kod(rssM.reason);
+      posledniChyba = rssM.reason;
+    }
     if (rssV.status === "fulfilled") polozky.push(...rssV.value.map((p) => zRss(ctx, p, true)));
-    else posledniChyba = rssV.reason;
+    else {
+      chyby.rss ??= kod(rssV.reason);
+      posledniChyba = rssV.reason;
+    }
   }
 
   if (!Object.values(zdroje).includes("ok")) {
@@ -272,5 +287,5 @@ export async function ziskatMimoradnosti(ctx: Kontext, dotaz: Dotaz): Promise<Vy
   }
   filtrovano.sort((a, b) => PORADI[a.zavaznost] - PORADI[b.zavaznost] || (a.od ?? "9").localeCompare(b.od ?? "9") || a.id.localeCompare(b.id));
 
-  return { mimoradnosti: filtrovano.slice(0, dotaz.limit), celkem: filtrovano.length, zdroje, zalozni_rezim: zalozni };
+  return { mimoradnosti: filtrovano.slice(0, dotaz.limit), celkem: filtrovano.length, zdroje, chyby_zdroju: chyby, zalozni_rezim: zalozni };
 }

@@ -159,6 +159,28 @@ describe("get_disruptions: hlavní zdroj (JIS + infotexty)", () => {
     expect(JSON.stringify(out)).not.toContain(TESTOVACI_KLIC);
   });
 
+  test("neznámý typ a závažnost i neplatná položka neshodí celý JIS", async () => {
+    await kontextSData();
+    const jis = [
+      ...JIS,
+      { id: "x-novy", type: "NEW_TYPE", severity_level: "CRITICAL", header_text: { cs: "Nový typ" }, active_period: { start: iso(-1 * H), end: null } },
+      { id: 42, type: null }, // neplatná položka: přeskočí se
+    ];
+    t.server.nastavit("/golemio/v1/jis/events/custom-format", json(jis));
+    const out = await spustit({ limit: 50 });
+    expect(out.zdroje.jis).toBe("ok");
+    expect(out.mimoradnosti.find((m) => m.id === "x-novy")).toMatchObject({ druh: "zmena", zavaznost: "info" });
+    expect(t.ctx.golemio.vynechano.jis).toBe(1);
+  });
+
+  test("JIS jen z neplatných položek = chyba formátu, záloha", async () => {
+    await kontextSData();
+    t.server.nastavit("/golemio/v1/jis/events/custom-format", json([{ nesmysl: 1 }]));
+    const out = await spustit();
+    expect(out.chyby_zdroju.jis).toBe("neplatna_odpoved");
+    expect(out.zalozni_rezim).toBe(true);
+  });
+
   test("infotexty nedostupné: JIS stačí, zdroj označen chyba", async () => {
     await kontextSData();
     t.server.nastavit("/golemio/v3/pid/infotexts", json({}, 500));
@@ -189,7 +211,16 @@ describe("get_disruptions: záložní režim (GTFS-RT + RSS)", () => {
     const out = await spustit();
     expect(out.zalozni_rezim).toBe(true);
     expect(out.zdroje.jis).toBe("chyba");
+    expect(out.chyby_zdroju).toEqual({ jis: "http", infotext: null, gtfsrt: null, rss: null });
     expect(out.zdroje.gtfsrt).toBe("ok");
+  });
+
+  test("JIS odmítne klíč: kód neplatny_klic ve výstupu, bez textu odpovědi", async () => {
+    await kontextSData();
+    t.server.nastavit("/golemio/v1/jis/events/custom-format", json(`{"error":"Forbidden ${TESTOVACI_KLIC}"}`, 403));
+    const out = await spustit();
+    expect(out.chyby_zdroju.jis).toBe("neplatny_klic");
+    expect(JSON.stringify(out)).not.toContain("Forbidden");
   });
 
   test("odkaz z RSS mimo pid.cz se zahodí", async () => {

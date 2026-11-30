@@ -23,8 +23,8 @@ async function main(): Promise<void> {
   const ctx = vytvoritKontext(cfg);
   const kroky: [string, Record<string, unknown>, (sc: any) => string][] = [
     ["search_stops", { query: "Poliklinika Barrandov", limit: 1 }, (sc) => `${sc.zastavky[0]?.nazev} ${sc.zastavky[0]?.gtfs_ids.length} nástupišť`],
-    ["get_departures", { stop: "Radlická", limit: 5 }, (sc) => sc.odjezdy.map((o: any) => `${o.linka}→${o.cil} ${o.odjezd_plan.slice(11, 16)}${o.zpozdeni_s ? ` +${o.zpozdeni_s}s` : ""}${o.zruseno ? " ZRUŠEN" : ""}`).join(", ")],
-    ["get_disruptions", { lines: LINKY_CESTY, stops: ["Radlická", "Poliklinika Barrandov"], kind: "current" }, (sc) => `${sc.celkem} položek, zdroje ${JSON.stringify(sc.zdroje)}${sc.mimoradnosti[0] ? `, první: [${sc.mimoradnosti[0].linky}] ${sc.mimoradnosti[0].nadpis}` : ""}`],
+    ["get_departures", { stop: "Radlická", limit: 5 }, (sc) => sc.odjezdy.map((o: any) => `${o.linka}→${o.cil} ${o.odjezd_plan.slice(11, 16)}${o.zpozdeni_s ? ` ${o.zpozdeni_s > 0 ? "+" : ""}${o.zpozdeni_s}s` : ""}${o.zruseno ? " ZRUŠEN" : ""}`).join(", ")],
+    ["get_disruptions", { lines: LINKY_CESTY, stops: ["Radlická", "Poliklinika Barrandov"], kind: "current" }, (sc) => `${sc.celkem} položek, zdroje ${JSON.stringify(sc.zdroje)}, chyby ${JSON.stringify(sc.chyby_zdroju)}${sc.mimoradnosti[0] ? `, první: [${sc.mimoradnosti[0].linky}] ${sc.mimoradnosti[0].nadpis}` : ""}`],
     ["get_disruptions", { lines: LINKY_CESTY, kind: "planned", limit: 5 }, (sc) => `${sc.celkem} plánovaných`],
     ["get_vehicle_positions", { line: "130", near_stop: "Stodůlky", limit: 3 }, (sc) => sc.vozidla.map((v: any) => `${v.vozidlo ?? "?"} ${v.vzdalenost_m} m, zpoždění ${v.zpozdeni_s ?? "?"} s`).join("; ") || "žádné vozidlo"],
   ];
