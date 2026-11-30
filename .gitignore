@@ -8,3 +8,6 @@ reports/
 coverage/
 data/
 *.log
+
+# Návrhy změn v cizích repozitářích (popisují bezpečnostní pojistky domácí platformy), nepublikovat
+docs/navrhy-zmen-faze-d.md
