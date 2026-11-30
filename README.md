@@ -147,7 +147,7 @@ npm run dev                # server v testovacím prostředí (klíč GOLEMIO_AP
 npm run typecheck
 npm test                   # jednotkové testy (Jest), bez sítě: lokální server přehrává tests/fixtures
 npm run test:integration   # proti testovacímu prostředí rabin.golemio.cz, nikdy proti produkci
-npm run smoke:live -- --ano-produkce   # ručně: 5 dotazů na produkci (GOLEMIO_API_KEY)
+npm run smoke:live -- --ano-produkce   # ručně: 7 dotazů na produkci (GOLEMIO_API_KEY), stáhne i GTFS
 npm run record:fixtures    # nové ukázky z testovacího prostředí
 npm run build:gtfs-slice -- <PID_GTFS.zip>          # výřez GTFS pro testy
 npm run measure:raptor -- <PID_GTFS.zip> [YYYYMMDD] # čas a paměť nad celým PID

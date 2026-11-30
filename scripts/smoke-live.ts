@@ -1,7 +1,7 @@
 /**
  * Ruční kontrola proti PRODUKCI (api.golemio.cz, pid.cz, data.pid.cz). Nikdy není součástí npm test.
  *   npm run smoke:live -- --ano-produkce
- * Klíč GOLEMIO_API_KEY z .env. Pět dotazů za sebou, žádné opakování ani smyčka.
+ * Klíč GOLEMIO_API_KEY z .env. Sedm dotazů za sebou, žádné opakování ani smyčka.
  */
 import { loadConfig } from "../src/config";
 import { vytvoritKontext } from "../src/context";
@@ -9,6 +9,15 @@ import { bezpecnaChyba } from "../src/errors";
 import { zavolatNastroj } from "../src/server";
 
 const LINKY_CESTY = ["4", "5", "12", "15", "21", "130", "B"];
+
+function spojeni(sc: any): string {
+  const s = (sc.spojeni as any[]).map(
+    (x) =>
+      `${x.odjezd.slice(11, 16)}–${x.prijezd.slice(11, 16)}: ` +
+      x.useky.map((u: any) => (u.typ === "jizda" ? `${u.linka} ${u.z.nazev}→${u.do.nazev}` : `pěšky ${u.minut} min`)).join(", "),
+  );
+  return `${sc.datum_jizdniho_radu}, ${s.join(" | ") || "žádné spojení"}`;
+}
 
 async function main(): Promise<void> {
   if (!process.argv.includes("--ano-produkce")) {
@@ -27,6 +36,9 @@ async function main(): Promise<void> {
     ["get_disruptions", { lines: LINKY_CESTY, stops: ["Radlická", "Poliklinika Barrandov"], kind: "current" }, (sc) => `${sc.celkem} položek, zdroje ${JSON.stringify(sc.zdroje)}, chyby ${JSON.stringify(sc.chyby_zdroju)}${sc.mimoradnosti[0] ? `, první: [${sc.mimoradnosti[0].linky}] ${sc.mimoradnosti[0].nadpis}` : ""}`],
     ["get_disruptions", { lines: LINKY_CESTY, kind: "planned", limit: 5 }, (sc) => `${sc.celkem} plánovaných`],
     ["get_vehicle_positions", { line: "130", near_stop: "Stodůlky", limit: 3 }, (sc) => sc.vozidla.map((v: any) => `${v.vozidlo ?? "?"} ${v.vzdalenost_m} m, zpoždění ${v.zpozdeni_s ?? "?"} s`).join("; ") || "žádné vozidlo"],
+    // První volání stáhne GTFS PID (~47 MB) do datové složky a sestaví dnešní jízdní řád.
+    ["plan_journey", { from: "Radlická", to: "Poliklinika Barrandov", max_results: 2 }, spojeni],
+    ["plan_journey", { from: "Radlická", to: "Poliklinika Barrandov", avoid_lines: ["B"], max_results: 2 }, spojeni],
   ];
   let chyby = 0;
   for (const [nastroj, args, shrnuti] of kroky) {
