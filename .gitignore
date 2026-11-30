@@ -1,0 +1,10 @@
+# Tajemství: klíče Golemio (GOLEMIO_API_KEY, GOLEMIO_API_KEY_TEST)
+.env
+.env.*
+
+node_modules/
+dist/
+reports/
+coverage/
+data/
+*.log

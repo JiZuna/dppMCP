@@ -1,0 +1,29 @@
+{
+  "golemio": {
+    "production": "https://api.golemio.cz",
+    "test": "https://rabin.golemio.cz"
+  },
+  "pid": {
+    "rss_mimoradnosti": "https://pid.cz/feed/rss-mimoradnosti/",
+    "rss_vyluky": "https://pid.cz/feed/rss-vyluky/",
+    "stops_json": "https://data.pid.cz/stops/json/stops.json"
+  },
+  "http": {
+    "timeout_ms": 10000,
+    "max_response_bytes": 5000000,
+    "max_stops_bytes": 40000000,
+    "rate_limit_requests": 10,
+    "rate_limit_window_s": 8
+  },
+  "cache_s": {
+    "departures": 20,
+    "vehicles": 10,
+    "disruptions": 60,
+    "stops": 86400
+  },
+  "text": {
+    "max_text": 500,
+    "max_title": 200
+  },
+  "data_dir": null
+}

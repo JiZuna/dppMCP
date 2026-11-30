@@ -1,0 +1,1874 @@
+[
+ {
+  "id": "e0666e42-74f1-4edf-a0d2-a0d2026edb50",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST Přerušení provozu tramvají v úseku Palmovka – Lehovec z důvodu opravy kolejí a trolejí"
+  },
+  "cause": {
+   "cs": "Nehoda",
+   "en": "Accident",
+   "de": "TMP: Unfall"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-10-08T05:47:22.019Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-08T05:47:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L3",
+     "route_id": "L3",
+     "route_short_name": "3",
+     "route_long_name": "Březiněveská - Nádraží Braník - Sídliště Modřany",
+     "route_type": 0
+    },
+    {
+     "id": "L8",
+     "route_id": "L8",
+     "route_short_name": "8",
+     "route_long_name": "Nádraží Podbaba - Starý Hloubětín",
+     "route_type": 0
+    },
+    {
+     "id": "L905",
+     "route_id": "L905",
+     "route_short_name": "905",
+     "route_long_name": "Sídliště Čimice - Jižní Město",
+     "route_type": 3
+    },
+    {
+     "id": "L136",
+     "route_id": "L136",
+     "route_short_name": "136",
+     "route_long_name": "Sídliště Čakovice - Jižní Město",
+     "route_type": 3
+    },
+    {
+     "id": "L195",
+     "route_id": "L195",
+     "route_short_name": "195",
+     "route_long_name": "Sídliště Letňany - Poliklinika Zahradní Město - Jesenická",
+     "route_type": 3
+    },
+    {
+     "id": "L909",
+     "route_id": "L909",
+     "route_short_name": "909",
+     "route_long_name": "Suchdol - Sídliště Rohožník",
+     "route_type": 3
+    },
+    {
+     "id": "L911",
+     "route_id": "L911",
+     "route_short_name": "911",
+     "route_long_name": "Sídliště Čakovice - Nádraží Hostivař",
+     "route_type": 3
+    },
+    {
+     "id": "L913",
+     "route_id": "L913",
+     "route_short_name": "913",
+     "route_long_name": "Dolní Chabry - Točná",
+     "route_type": 3
+    },
+    {
+     "id": "L914",
+     "route_id": "L914",
+     "route_short_name": "914",
+     "route_long_name": "Smíchovské nádraží - Vinoř",
+     "route_type": 3
+    },
+    {
+     "id": "L25",
+     "route_id": "L25",
+     "route_short_name": "25",
+     "route_long_name": "Bílá Hora - Výstaviště",
+     "route_type": 0
+    },
+    {
+     "id": "L91",
+     "route_id": "L91",
+     "route_short_name": "91",
+     "route_long_name": "Divoká Šárka - Staré Strašnice",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T05:47:22.629Z",
+  "created_timestamp": "2026-10-08T05:47:22.627Z"
+ },
+ {
+  "id": "f9e1dd8b-23a0-4590-b2e2-651f4753fdd6",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST many-routes container-width-374"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-10-08T04:51:45.590Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-08T04:51:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L4",
+     "route_id": "L4",
+     "route_short_name": "4",
+     "route_long_name": "Radlická - Čechovo náměstí",
+     "route_type": 0
+    },
+    {
+     "id": "L16",
+     "route_id": "L16",
+     "route_short_name": "16",
+     "route_long_name": "Sídliště Řepy - Kotlářka - Ústřední dílny Dopravního podniku",
+     "route_type": 0
+    },
+    {
+     "id": "L17",
+     "route_id": "L17",
+     "route_short_name": "17",
+     "route_long_name": "Vozovna Kobylisy - Březiněveská - Sídliště Modřany - Libuš",
+     "route_type": 0
+    },
+    {
+     "id": "L18",
+     "route_id": "L18",
+     "route_short_name": "18",
+     "route_long_name": "Nádraží Podbaba - Vozovna Pankrác",
+     "route_type": 0
+    },
+    {
+     "id": "L10",
+     "route_id": "L10",
+     "route_short_name": "10",
+     "route_long_name": "Sídliště Řepy - Sídliště Ďáblice",
+     "route_type": 0
+    },
+    {
+     "id": "L11",
+     "route_id": "L11",
+     "route_short_name": "11",
+     "route_long_name": "Spojovací - Spořilov",
+     "route_type": 0
+    },
+    {
+     "id": "L12",
+     "route_id": "L12",
+     "route_short_name": "12",
+     "route_long_name": "Lehovec - Sídliště Barrandov",
+     "route_type": 0
+    },
+    {
+     "id": "L13",
+     "route_id": "L13",
+     "route_short_name": "13",
+     "route_long_name": "Zvonařka - Olšanské hřbitovy",
+     "route_type": 0
+    },
+    {
+     "id": "L14",
+     "route_id": "L14",
+     "route_short_name": "14",
+     "route_long_name": "Nádraží Holešovice - Spořilov",
+     "route_type": 0
+    },
+    {
+     "id": "L6",
+     "route_id": "L6",
+     "route_short_name": "6",
+     "route_long_name": "Nádraží Holešovice - Kubánské náměstí",
+     "route_type": 0
+    },
+    {
+     "id": "L15",
+     "route_id": "L15",
+     "route_short_name": "15",
+     "route_long_name": "Sídliště Barrandov - Olšanské hřbitovy",
+     "route_type": 0
+    },
+    {
+     "id": "L908",
+     "route_id": "L908",
+     "route_short_name": "908",
+     "route_long_name": "Šmukýřka - Klánovice",
+     "route_type": 3
+    },
+    {
+     "id": "L100",
+     "route_id": "L100",
+     "route_short_name": "100",
+     "route_long_name": "Zličín - Letiště / Terminál 1",
+     "route_type": 3
+    },
+    {
+     "id": "L131",
+     "route_id": "L131",
+     "route_short_name": "131",
+     "route_long_name": "Hradčanská - Bořislavka",
+     "route_type": 3
+    },
+    {
+     "id": "L133",
+     "route_id": "L133",
+     "route_short_name": "133",
+     "route_long_name": "Florenc - Sídliště Malešice",
+     "route_type": 3
+    },
+    {
+     "id": "L135",
+     "route_id": "L135",
+     "route_short_name": "135",
+     "route_long_name": "Florenc - Chodov",
+     "route_type": 3
+    },
+    {
+     "id": "L136",
+     "route_id": "L136",
+     "route_short_name": "136",
+     "route_long_name": "Sídliště Čakovice - Jižní Město",
+     "route_type": 3
+    },
+    {
+     "id": "L175",
+     "route_id": "L175",
+     "route_short_name": "175",
+     "route_long_name": "Florenc - Háje",
+     "route_type": 3
+    },
+    {
+     "id": "L191",
+     "route_id": "L191",
+     "route_short_name": "191",
+     "route_long_name": "Na Knížecí - Dědina - Obchodní centrum Ruzyně - Letiště",
+     "route_type": 3
+    },
+    {
+     "id": "L23",
+     "route_id": "L23",
+     "route_short_name": "23",
+     "route_long_name": "Královka - Bílá Labuť",
+     "route_type": 0
+    },
+    {
+     "id": "L24",
+     "route_id": "L24",
+     "route_short_name": "24",
+     "route_long_name": "Vozovna Kobylisy - Spořilov",
+     "route_type": 0
+    },
+    {
+     "id": "L25",
+     "route_id": "L25",
+     "route_short_name": "25",
+     "route_long_name": "Bílá Hora - Výstaviště",
+     "route_type": 0
+    },
+    {
+     "id": "L26",
+     "route_id": "L26",
+     "route_short_name": "26",
+     "route_long_name": "Dědina  - Nádraží Hostivař",
+     "route_type": 0
+    },
+    {
+     "id": "L7",
+     "route_id": "L7",
+     "route_short_name": "7",
+     "route_long_name": "Kotlářka - Lehovec",
+     "route_type": 0
+    },
+    {
+     "id": "L8",
+     "route_id": "L8",
+     "route_short_name": "8",
+     "route_long_name": "Nádraží Podbaba - Starý Hloubětín",
+     "route_type": 0
+    },
+    {
+     "id": "L9",
+     "route_id": "L9",
+     "route_short_name": "9",
+     "route_long_name": "Sídliště Řepy - Spojovací",
+     "route_type": 0
+    },
+    {
+     "id": "L991",
+     "route_id": "L991",
+     "route_short_name": "A",
+     "route_long_name": "Nemocnice Motol - Petřiny - Skalka - Depo Hostivař",
+     "route_type": 1
+    },
+    {
+     "id": "L992",
+     "route_id": "L992",
+     "route_short_name": "B",
+     "route_long_name": "Zličín - Černý Most",
+     "route_type": 1
+    },
+    {
+     "id": "L993",
+     "route_id": "L993",
+     "route_short_name": "C",
+     "route_long_name": "Letňany - Ládví - Háje",
+     "route_type": 1
+    },
+    {
+     "id": "L20",
+     "route_id": "L20",
+     "route_short_name": "20",
+     "route_long_name": "Dědina - Sídliště Modřany",
+     "route_type": 0
+    },
+    {
+     "id": "L207",
+     "route_id": "L207",
+     "route_short_name": "207",
+     "route_long_name": "Staroměstská - Ohrada",
+     "route_type": 3
+    },
+    {
+     "id": "L21",
+     "route_id": "L21",
+     "route_short_name": "21",
+     "route_long_name": "Slivenec - Kubánské náměstí",
+     "route_type": 0
+    },
+    {
+     "id": "L22",
+     "route_id": "L22",
+     "route_short_name": "22",
+     "route_long_name": "Bílá Hora - Vypich - Zahradní Město - Nádraží Hostivař",
+     "route_type": 0
+    },
+    {
+     "id": "L905",
+     "route_id": "L905",
+     "route_short_name": "905",
+     "route_long_name": "Sídliště Čimice - Jižní Město",
+     "route_type": 3
+    },
+    {
+     "id": "L907",
+     "route_id": "L907",
+     "route_short_name": "907",
+     "route_long_name": "Terminál 1 - Baně",
+     "route_type": 3
+    },
+    {
+     "id": "L1",
+     "route_id": "L1",
+     "route_short_name": "1",
+     "route_long_name": "Sídliště Petřiny - Výstaviště",
+     "route_type": 0
+    },
+    {
+     "id": "L5",
+     "route_id": "L5",
+     "route_short_name": "5",
+     "route_long_name": "Slivenec - Vozovna Žižkov",
+     "route_type": 0
+    },
+    {
+     "id": "L2",
+     "route_id": "L2",
+     "route_short_name": "2",
+     "route_long_name": "Sídliště Petřiny - Náměstí Bratří Synků",
+     "route_type": 0
+    },
+    {
+     "id": "L3",
+     "route_id": "L3",
+     "route_short_name": "3",
+     "route_long_name": "Březiněveská - Nádraží Braník - Sídliště Modřany",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T04:51:46.001Z",
+  "created_timestamp": "2026-10-08T04:51:45.992Z"
+ },
+ {
+  "id": "6ac84eca-f8cf-4b0f-8e72-ee879954bd46",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Test panelů 26.11."
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-11-25T12:47:00.000Z",
+   "end": "2026-12-23T15:50:00.000Z"
+  },
+  "display_period": {
+   "start": "2026-11-25T12:47:00.000Z",
+   "end": "2026-12-23T16:00:00.000Z"
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L1",
+     "route_id": "L1",
+     "route_short_name": "1",
+     "route_long_name": "Sídliště Petřiny - Výstaviště",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-11-26T12:48:22.133Z",
+  "created_timestamp": "2026-11-26T12:48:22.129Z"
+ },
+ {
+  "id": "28fd150c-ba08-4ab1-a56d-2cebdc0cd1a8",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST Omezení provozu na Smíchově, odklon linek"
+  },
+  "cause": {
+   "cs": "Nehoda",
+   "en": "Accident",
+   "de": "TMP: Unfall"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-10-08T05:47:52.927Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-08T05:47:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L129",
+     "route_id": "L129",
+     "route_short_name": "129",
+     "route_long_name": "Smíchovské nádraží - Baně",
+     "route_type": 3
+    },
+    {
+     "id": "L137",
+     "route_id": "L137",
+     "route_short_name": "137",
+     "route_long_name": "Na Knížecí - U Waltrovky - Jinonice  ",
+     "route_type": 3
+    },
+    {
+     "id": "L12",
+     "route_id": "L12",
+     "route_short_name": "12",
+     "route_long_name": "Lehovec - Sídliště Barrandov",
+     "route_type": 0
+    },
+    {
+     "id": "L14",
+     "route_id": "L14",
+     "route_short_name": "14",
+     "route_long_name": "Nádraží Holešovice - Spořilov",
+     "route_type": 0
+    },
+    {
+     "id": "L15",
+     "route_id": "L15",
+     "route_short_name": "15",
+     "route_long_name": "Sídliště Barrandov - Olšanské hřbitovy",
+     "route_type": 0
+    },
+    {
+     "id": "L176",
+     "route_id": "L176",
+     "route_short_name": "176",
+     "route_long_name": "Karlovo náměstí - Stadion Strahov",
+     "route_type": 3
+    },
+    {
+     "id": "L10",
+     "route_id": "L10",
+     "route_short_name": "10",
+     "route_long_name": "Sídliště Řepy - Sídliště Ďáblice",
+     "route_type": 0
+    },
+    {
+     "id": "L120",
+     "route_id": "L120",
+     "route_short_name": "120",
+     "route_long_name": "Na Knížecí - Pod Lochkovem / Nádraží Radotín",
+     "route_type": 3
+    },
+    {
+     "id": "L123",
+     "route_id": "L123",
+     "route_short_name": "123",
+     "route_long_name": "Na Knížecí - Šmukýřka",
+     "route_type": 3
+    },
+    {
+     "id": "L125",
+     "route_id": "L125",
+     "route_short_name": "125",
+     "route_long_name": "Smíchovské nádraží - Skalka",
+     "route_type": 3
+    },
+    {
+     "id": "L128",
+     "route_id": "L128",
+     "route_short_name": "128",
+     "route_long_name": "Hlubočepy - Žvahov - Hlubočepy",
+     "route_type": 3
+    },
+    {
+     "id": "L909",
+     "route_id": "L909",
+     "route_short_name": "909",
+     "route_long_name": "Suchdol - Sídliště Rohožník",
+     "route_type": 3
+    },
+    {
+     "id": "L16",
+     "route_id": "L16",
+     "route_short_name": "16",
+     "route_long_name": "Sídliště Řepy - Kotlářka - Ústřední dílny Dopravního podniku",
+     "route_type": 0
+    },
+    {
+     "id": "L167",
+     "route_id": "L167",
+     "route_short_name": "167",
+     "route_long_name": "Na Knížecí - Nemocnice na Homolce",
+     "route_type": 3
+    },
+    {
+     "id": "L191",
+     "route_id": "L191",
+     "route_short_name": "191",
+     "route_long_name": "Na Knížecí - Dědina - Obchodní centrum Ruzyně - Letiště",
+     "route_type": 3
+    },
+    {
+     "id": "L196",
+     "route_id": "L196",
+     "route_short_name": "196",
+     "route_long_name": "Smíchovské nádraží - Kačerov",
+     "route_type": 3
+    },
+    {
+     "id": "L197",
+     "route_id": "L197",
+     "route_short_name": "197",
+     "route_long_name": "Smíchovské nádraží - Sídliště Písnice - Roztyly",
+     "route_type": 3
+    },
+    {
+     "id": "L20",
+     "route_id": "L20",
+     "route_short_name": "20",
+     "route_long_name": "Dědina - Sídliště Modřany",
+     "route_type": 0
+    },
+    {
+     "id": "L21",
+     "route_id": "L21",
+     "route_short_name": "21",
+     "route_long_name": "Slivenec - Kubánské náměstí",
+     "route_type": 0
+    },
+    {
+     "id": "L4",
+     "route_id": "L4",
+     "route_short_name": "4",
+     "route_long_name": "Radlická - Čechovo náměstí",
+     "route_type": 0
+    },
+    {
+     "id": "L5",
+     "route_id": "L5",
+     "route_short_name": "5",
+     "route_long_name": "Slivenec - Vozovna Žižkov",
+     "route_type": 0
+    },
+    {
+     "id": "L7",
+     "route_id": "L7",
+     "route_short_name": "7",
+     "route_long_name": "Kotlářka - Lehovec",
+     "route_type": 0
+    },
+    {
+     "id": "L9",
+     "route_id": "L9",
+     "route_short_name": "9",
+     "route_long_name": "Sídliště Řepy - Spojovací",
+     "route_type": 0
+    },
+    {
+     "id": "L907",
+     "route_id": "L907",
+     "route_short_name": "907",
+     "route_long_name": "Terminál 1 - Baně",
+     "route_type": 3
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T05:47:53.445Z",
+  "created_timestamp": "2026-10-08T05:47:53.442Z"
+ },
+ {
+  "id": "835a633d-5bfa-434a-ba83-36edb8f94cc4",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Test panelu - Benatky"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-11-20T09:41:26.816Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-11-20T09:41:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "test automatickeho zobrzeni infotextu na panelu"
+  },
+  "description_html": {
+   "cs": "<p>test automatickeho zobrzeni infotextu na panelu</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L315",
+     "route_id": "L315",
+     "route_short_name": "315",
+     "route_long_name": "Praha,Černý Most - Benátky nad Jizerou - Mladá Boleslav - Mnichovo Hradiště",
+     "route_type": 3
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-11-20T09:41:27.063Z",
+  "created_timestamp": "2026-11-20T09:41:27.062Z"
+ },
+ {
+  "id": "1bba110e-cffe-41f4-a784-08238baa82e2",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "Náměstí Jiřího Berana: dočasné přemístění zastávky"
+  },
+  "cause": {
+   "cs": "Stavba",
+   "en": "Construction",
+   "de": "TMP: Bauarbeiten"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-09-01T02:30:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-08-28T11:33:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Zastávka přemístěna",
+    "en": "Stop moved"
+   }
+  ],
+  "description_text": {
+   "cs": "Z důvodu zajištění přístupu dětí do školy během výkopových prací dochází od úterý 1. 9. 2026 (od zahájení denního provozu) do odvolání (předpoklad 2 - 3 týdny) k dočasnému přemístění zastávky Náměstí Jiřího Berana pro linky autobusů. Ve směru Koupaliště Čakovice (respektive nástupní zastávka) se přemisťuje zastávka Náměstí Jiřího Berana, a to v ulici Vážské o přibližně 70 metrů proti směru jízdy, k provizornímu nástupišti."
+  },
+  "description_html": {
+   "cs": "<p>Z důvodu zajištění přístupu dětí do školy během výkopových prací dochází od úterý 1. 9. 2026 (od zahájení denního provozu) do odvolání (předpoklad 2 - 3 týdny) k dočasnému přemístění zastávky Náměstí Jiřího Berana pro linky autobusů.</p><p>Ve směru Koupaliště Čakovice (respektive nástupní zastávka) se přemisťuje zastávka <strong>Náměstí Jiřího Berana</strong>, a to v ulici Vážské o přibližně 70 metrů proti směru jízdy, k provizornímu nástupišti.</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L257",
+     "route_id": "L257",
+     "route_short_name": "257",
+     "route_long_name": "Miškovice - Náměstí Jiřího Berana",
+     "route_type": 3
+    },
+    {
+     "id": "L166",
+     "route_id": "L166",
+     "route_short_name": "166",
+     "route_long_name": "Sídliště Čakovice - Střížkov - Domov seniorů Ďáblice",
+     "route_type": 3
+    },
+    {
+     "id": "L202",
+     "route_id": "L202",
+     "route_short_name": "202",
+     "route_long_name": "Poliklinika Mazurská - Čakovice",
+     "route_type": 3
+    },
+    {
+     "id": "L275",
+     "route_id": "L275",
+     "route_short_name": "275",
+     "route_long_name": "Sídliště Čakovice - Náměstí Jiřího Berana",
+     "route_type": 3
+    },
+    {
+     "id": "L915",
+     "route_id": "L915",
+     "route_short_name": "915",
+     "route_long_name": "Cukrovar Čakovice - Miškovice",
+     "route_type": 3
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-08-28T11:33:27.308Z",
+  "created_timestamp": "2026-08-28T11:33:27.308Z"
+ },
+ {
+  "id": "c9903029-daae-478b-923a-5c725ccccfc1",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "Přehled krátkodobých omezení provozu tramvají v srpnu 2026"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2027-08-01T08:15:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-08-24T08:16:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "Vyloučený úsek (zastávka) Časové období Podrobnosti Jiráskovo náměstí – Staroměstská (v obou směrech) v neděli 2. srpna 2026 od 9.00 hodin do 18.00 hodin Detail opatření Průběžná – Nádraží Hostivař (v obou směrech) ve středu 5. srpna 2026 od 0.40 hodin do 4.20 hodin Detail opatření Sídliště Barrandov – Slivenec (v obou směrech) v pátek 7. srpna 2026 od 1.00 hodin do 5.00 hodin Detail opatření Špejchar – Hradčanská (v uvedeném směru) v neděli 9. srpna 2026 od 7.00 hodin do 17.00 hodin Detail opatření Kobylisy – Vozovna Kobylisy   Testovací text   Při krátkodobých výlukách v tramvajovém provozu nelze bohužel zajistit plnohodnotné informace na zastávkách. Aktuální informace o přesných časech odjezdů při krátkodobých změnách provozu lze vždy získat v aplikaci vyhledávání spojení po zadání příslušného data. Trasa linky směr Kačerov: Pražského povstání PankrácPouze ve směru Kačerov   Budějovická Kačerov - výstupní"
+  },
+  "description_html": {
+   "cs": "<p><br /></p><table><colgroup><col /><col /><col /></colgroup><tbody><tr><th><p><strong>Vyloučený úsek (zastávka)</strong></p></th><th><p><strong>Časové období</strong></p></th><th><p>Podrobnosti</p></th></tr><tr><th><p>Jiráskovo náměstí – Staroměstská (v obou směrech)</p></th><td><p>v <strong>neděli</strong> 2. srpna 2026 od 9.00 hodin do 18.00 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33090\">Detail opatření</a></p></td></tr><tr><th><p>Průběžná – Nádraží Hostivař (v obou směrech)</p></th><td><p>ve středu 5. srpna 2026 od 0.40 hodin do 4.20 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33188\">Detail opatření</a></p></td></tr><tr><th><p>Sídliště Barrandov – Slivenec (v obou směrech)</p></th><td><p>v pátek 7. srpna 2026 od 1.00 hodin do 5.00 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33189\">Detail opatření</a></p></td></tr><tr><th><p>Špejchar – Hradčanská (v uvedeném směru)</p></th><td><p>v neděli 9. srpna 2026 od 7.00 hodin do 17.00 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33191\">Detail opatření</a></p></td></tr><tr><th><p>Kobylisy – Vozovna Kobylisy</p></th><td><p><br /></p></td><td><p><br /></p></td></tr></tbody></table><div class=\"highlight\"><p>Testovací text</p></div><p><br /></p><table><colgroup><col /></colgroup><tbody><tr><td><p>Při krátkodobých výlukách v tramvajovém provozu nelze bohužel zajistit plnohodnotné informace na zastávkách. Aktuální informace o přesných časech odjezdů při krátkodobých změnách provozu lze vždy získat v aplikaci <a href=\"http://spojeni.dpp.cz/\">vyhledávání spojení</a> po zadání příslušného data.</p></td></tr></tbody></table><ul><li>Trasa linky směr Kačerov:</li><li>Pražského povstání</li><li>Pankrác<ul><li>Pouze ve směru Kačerov</li></ul></li><li>Budějovická</li><li>Kačerov - výstupní</li></ul><p><br /></p><table><colgroup><col /><col /></colgroup><tbody><tr><th><p><br /></p></th><th><p><br /></p></th></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr></tbody></table><p><br /></p>"
+  },
+  "organization_name": "DPP",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L899",
+     "route_id": "L899",
+     "route_short_name": "X99",
+     "route_long_name": null,
+     "route_type": 3
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-16T09:01:17.230Z",
+  "created_timestamp": "2026-08-24T08:16:16.223Z"
+ },
+ {
+  "id": "954cc02a-6c6a-4b33-88f2-b1fa0d3548ca",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST Výluka linek mezi Náměstím Republiky a Florencí, náhradní autobusová doprava"
+  },
+  "cause": {
+   "cs": "Nehoda",
+   "en": "Accident",
+   "de": "TMP: Unfall"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-10-08T05:47:37.538Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-08T05:47:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L8",
+     "route_id": "L8",
+     "route_short_name": "8",
+     "route_long_name": "Nádraží Podbaba - Starý Hloubětín",
+     "route_type": 0
+    },
+    {
+     "id": "L3",
+     "route_id": "L3",
+     "route_short_name": "3",
+     "route_long_name": "Březiněveská - Nádraží Braník - Sídliště Modřany",
+     "route_type": 0
+    },
+    {
+     "id": "L24",
+     "route_id": "L24",
+     "route_short_name": "24",
+     "route_long_name": "Vozovna Kobylisy - Spořilov",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T05:47:38.035Z",
+  "created_timestamp": "2026-10-08T05:47:38.035Z"
+ },
+ {
+  "id": "9e23210b-c401-4ceb-8b94-dfecd897c985",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST alert-for-infotext-edit mrxob713-k26l"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-07-23T15:35:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-07-23T15:35:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L14",
+     "route_id": "L14",
+     "route_short_name": "14",
+     "route_long_name": "Nádraží Holešovice - Spořilov",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T15:25:17.298Z",
+  "created_timestamp": "2026-07-23T15:35:53.244Z"
+ },
+ {
+  "id": "59e8f5df-1135-4e3b-8714-8c4c5e6def68",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Klecany"
+  },
+  "cause": {
+   "cs": "Stávka",
+   "en": "Strike",
+   "de": "TMP: Streik"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-11-13T16:40:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-11-13T16:40:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L1009",
+     "route_id": "L1009",
+     "route_short_name": "S9",
+     "route_long_name": "Milovice - Praha - Strančice - Benešov u Prahy",
+     "route_type": 2
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-11-18T08:13:31.524Z",
+  "created_timestamp": "2026-11-13T16:40:16.137Z"
+ },
+ {
+  "id": "39582697-dc89-40da-9114-058d302bc063",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "Poříčanská: dočasné zrušení zastávky"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-08-29T02:29:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-08-28T09:52:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "Z důvodu nedokončení stavebních prací dochází od soboty 29. 8. 2026 (od zahájení denního provozu) do odvolání k dočasnému zrušení zastávky autobusů.   V obou směrech se ruší zastávka Poříčanská."
+  },
+  "description_html": {
+   "cs": "<p>Z důvodu nedokončení stavebních prací dochází od soboty 29. 8. 2026 (od zahájení denního provozu) do odvolání k dočasnému zrušení zastávky autobusů.</p><p> </p><p>V obou směrech se ruší zastávka <strong>Poříčanská</strong>.</p>"
+  },
+  "organization_name": "DPP",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L141",
+     "route_id": "L141",
+     "route_short_name": "141",
+     "route_long_name": "Bazén Hloubětín - Ve Žlíbku",
+     "route_type": 3
+    },
+    {
+     "id": "L206",
+     "route_id": "L206",
+     "route_short_name": "206",
+     "route_long_name": "Bazén Hloubětín - Dolní Počernice",
+     "route_type": 3
+    },
+    {
+     "id": "L259",
+     "route_id": "L259",
+     "route_short_name": "259",
+     "route_long_name": "Hostavice - Bazén Hloubětín",
+     "route_type": 3
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-08-28T09:52:05.966Z",
+  "created_timestamp": "2026-08-28T09:52:05.965Z"
+ },
+ {
+  "id": "af1fb414-b457-46dc-99d4-ae96901ad2be",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Uzavření metra Florenc"
+  },
+  "cause": {
+   "cs": "Nepřízeň počasí",
+   "en": "Inclement weather",
+   "de": "TMP: Schlechtes Wetter"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "SEVERE",
+  "active_period": {
+   "start": "2026-10-14T10:33:06.231Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-14T10:33:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Změna provozu",
+    "en": "Modified service"
+   }
+  ],
+  "description_text": {
+   "cs": "Z důvodu průsaku vody je do odvolání uzavřena stanice metra Florenc. Náhradní doprava není zavedena."
+  },
+  "description_html": {
+   "cs": "<p>Z důvodu průsaku vody je do odvolání uzavřena stanice metra Florenc. Náhradní doprava není zavedena.</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L8",
+     "route_id": "L8",
+     "route_short_name": "8",
+     "route_long_name": "Nádraží Podbaba - Starý Hloubětín",
+     "route_type": 0
+    },
+    {
+     "id": "L992",
+     "route_id": "L992",
+     "route_short_name": "B",
+     "route_long_name": "Zličín - Černý Most",
+     "route_type": 1
+    },
+    {
+     "id": "L993",
+     "route_id": "L993",
+     "route_short_name": "C",
+     "route_long_name": "Letňany - Ládví - Háje",
+     "route_type": 1
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-14T10:33:06.398Z",
+  "created_timestamp": "2026-10-14T10:33:06.398Z"
+ },
+ {
+  "id": "2af4e6cf-d3a0-4835-b6ba-3200f786504d",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "K Letišti"
+  },
+  "cause": {
+   "cs": "Stávka",
+   "en": "Strike",
+   "de": "TMP: Streik"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-11-13T16:39:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-11-13T16:39:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L1009",
+     "route_id": "L1009",
+     "route_short_name": "S9",
+     "route_long_name": "Milovice - Praha - Strančice - Benešov u Prahy",
+     "route_type": 2
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-11-18T08:13:50.710Z",
+  "created_timestamp": "2026-11-13T16:39:47.515Z"
+ },
+ {
+  "id": "c767066c-dd45-4ae7-bc91-973ee270a9dc",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Test pro Jan Šubert"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-11-12T19:45:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-11-12T15:45:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "Testing"
+  },
+  "description_html": {
+   "cs": "<p>Testing</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L22",
+     "route_id": "L22",
+     "route_short_name": "22",
+     "route_long_name": "Bílá Hora - Vypich - Zahradní Město - Nádraží Hostivař",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-11-12T15:16:19.781Z",
+  "created_timestamp": "2026-11-12T14:33:22.500Z"
+ },
+ {
+  "id": "b5e0f169-0c08-404a-8664-51031f1ecc89",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Test PL 27.7."
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Něco něco",
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-07-27T23:00:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-07-27T19:00:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "Něco něco"
+  },
+  "description_html": {
+   "cs": "<p>Něco něco</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L1",
+     "route_id": "L1",
+     "route_short_name": "1",
+     "route_long_name": "Sídliště Petřiny - Výstaviště",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [
+   {
+    "url": "https://rabingolemio.blob.core.windows.net/vymi-attachments/documents/8aefea9b-3648-417f-9f82-f3949f6a7af6.png",
+    "name": {
+     "cs": "SniÌmek obrazovky 2026-07-27 vÂ 13.12.05.png"
+    }
+   },
+   {
+    "url": "https://rabingolemio.blob.core.windows.net/vymi-attachments/documents/ac3e78ad-ef7d-4055-a486-4adc7ad04fe6.pdf",
+    "name": {
+     "cs": "SniÌmek obrazovky 2026-07-27 v 13.12.05.pdf"
+    }
+   },
+   {
+    "url": "https://www.dpp.cz/cs/data/Dopravn%C3%AD%20sch%C3%A9mata/Trval%C3%BD%20stav/a1_primesto_pid.pdf",
+    "name": {
+     "cs": "https://www.dpp.cz/cs/data/Dopravn%C3%AD%20sch%C3%A9mata/Trval%C3%BD%20stav/a1_primesto_pid.pdf"
+    }
+   }
+  ],
+  "last_modified_timestamp": "2026-08-04T08:27:22.148Z",
+  "created_timestamp": "2026-07-27T11:14:39.075Z"
+ },
+ {
+  "id": "acf7e368-cdf1-4faf-b8b0-623643893ce2",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "Terminál 1 - test"
+  },
+  "cause": {
+   "cs": "Stavba",
+   "en": "Construction",
+   "de": "TMP: Bauarbeiten"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-06-16T14:31:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-06-09T00:00:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "Text, ktery obsahuje horni index, a dalsi text v cervene."
+  },
+  "description_html": {
+   "cs": "<p>Text, ktery obsahuje <sup>horni </sup><span class=\"color-highlight\"><sup>index</sup></span><sup>,</sup> a dalsi <span class=\"color-highlight\">text v cervene</span>.</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L59",
+     "route_id": "L59",
+     "route_short_name": "59",
+     "route_long_name": "Nádraží Veleslavín - Letiště",
+     "route_type": 11
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T15:25:17.298Z",
+  "created_timestamp": "2026-05-29T09:06:45.511Z"
+ },
+ {
+  "id": "65aba058-cdef-4ae4-8dc5-17cd7645f079",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "KOPIE - Přehled krátkodobých omezení provozu tramvají v srpnu 2026"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2027-08-01T08:15:00.000Z",
+   "end": "2027-08-01T08:45:00.000Z"
+  },
+  "display_period": {
+   "start": "2026-10-13T13:28:00.000Z",
+   "end": "2027-08-01T08:45:00.000Z"
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "Vyloučený úsek (zastávka) Časové období Podrobnosti Jiráskovo náměstí – Staroměstská (v obou směrech) v neděli 2. srpna 2026 od 9.00 hodin do 18.00 hodin Detail opatření Průběžná – Nádraží Hostivař (v obou směrech) ve středu 5. srpna 2026 od 0.40 hodin do 4.20 hodin Detail opatření Sídliště Barrandov – Slivenec (v obou směrech) v pátek 7. srpna 2026 od 1.00 hodin do 5.00 hodin Detail opatření Špejchar – Hradčanská (v uvedeném směru) v neděli 9. srpna 2026 od 7.00 hodin do 17.00 hodin Detail opatření Kobylisy – Vozovna Kobylisy   Testovací text   Při krátkodobých výlukách v tramvajovém provozu nelze bohužel zajistit plnohodnotné informace na zastávkách. Aktuální informace o přesných časech odjezdů při krátkodobých změnách provozu lze vždy získat v aplikaci vyhledávání spojení po zadání příslušného data. Trasa linky směr Kačerov: Pražského povstání PankrácPouze ve směru Kačerov   Budějovická Kačerov - výstupní"
+  },
+  "description_html": {
+   "cs": "<p><br /></p><table><colgroup><col /><col /><col /></colgroup><tbody><tr><th><p><strong>Vyloučený úsek (zastávka)</strong></p></th><th><p><strong>Časové období</strong></p></th><th><p>Podrobnosti</p></th></tr><tr><th><p>Jiráskovo náměstí – Staroměstská (v obou směrech)</p></th><td><p>v <strong>neděli</strong> 2. srpna 2026 od 9.00 hodin do 18.00 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33090\">Detail opatření</a></p></td></tr><tr><th><p>Průběžná – Nádraží Hostivař (v obou směrech)</p></th><td><p>ve středu 5. srpna 2026 od 0.40 hodin do 4.20 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33188\">Detail opatření</a></p></td></tr><tr><th><p>Sídliště Barrandov – Slivenec (v obou směrech)</p></th><td><p>v pátek 7. srpna 2026 od 1.00 hodin do 5.00 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33189\">Detail opatření</a></p></td></tr><tr><th><p>Špejchar – Hradčanská (v uvedeném směru)</p></th><td><p>v neděli 9. srpna 2026 od 7.00 hodin do 17.00 hodin</p></td><td><p><a href=\"https://www.dpp.cz/omezeni-a-mimoradne-udalosti/detail/33191\">Detail opatření</a></p></td></tr><tr><th><p>Kobylisy – Vozovna Kobylisy</p></th><td><p><br /></p></td><td><p><br /></p></td></tr></tbody></table><div class=\"highlight\"><p>Testovací text</p></div><p><br /></p><table><colgroup><col /></colgroup><tbody><tr><td><p>Při krátkodobých výlukách v tramvajovém provozu nelze bohužel zajistit plnohodnotné informace na zastávkách. Aktuální informace o přesných časech odjezdů při krátkodobých změnách provozu lze vždy získat v aplikaci <a href=\"http://spojeni.dpp.cz/\">vyhledávání spojení</a> po zadání příslušného data.</p></td></tr></tbody></table><ul><li>Trasa linky směr Kačerov:</li><li>Pražského povstání</li><li>Pankrác<ul><li>Pouze ve směru Kačerov</li></ul></li><li>Budějovická</li><li>Kačerov - výstupní</li></ul><p><br /></p><table><colgroup><col /><col /></colgroup><tbody><tr><th><p><br /></p></th><th><p><br /></p></th></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr><tr><th><p><br /></p></th><td><p><br /></p></td></tr></tbody></table><p><br /></p>"
+  },
+  "organization_name": "ROPID",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L899",
+     "route_id": "L899",
+     "route_short_name": "X99",
+     "route_long_name": null,
+     "route_type": 3
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-13T13:30:14.360Z",
+  "created_timestamp": "2026-10-13T13:28:43.814Z"
+ },
+ {
+  "id": "babcd5a5-6473-402d-a29b-5f8450031c33",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST Zpoždění spojů na lince 22 kvůli nehodě osobního automobilu v ulici Vinohradská u Flory"
+  },
+  "cause": {
+   "cs": "Nehoda",
+   "en": "Accident",
+   "de": "TMP: Unfall"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-10-08T05:48:08.010Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-08T05:48:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Omezení provozu",
+    "en": "Reduced service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L22",
+     "route_id": "L22",
+     "route_short_name": "22",
+     "route_long_name": "Bílá Hora - Vypich - Zahradní Město - Nádraží Hostivař",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-08T05:48:08.355Z",
+  "created_timestamp": "2026-10-08T05:48:08.354Z"
+ },
+ {
+  "id": "780c053b-07ca-4b45-aa13-82a2945e76be",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "Flora A: dočasné uzavření stanice metra"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "SEVERE",
+  "active_period": {
+   "start": "2026-02-02T03:30:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-02-02T03:30:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "Z důvodu rekonstrukce dochází od pondělí 2. února 2026 do odvolání k dočasnému uzavření stanice Flora na lince metra A (vlaky stanicí projíždějí). Jako náhradní dopravu k uzavřené stanici lze využít pravidelné tramvajové linky od okolních stanic metra linky A: Náměstí Míru – linky číslo 10, 11 a 16 Jiřího z Poděbrad – linka číslo 13 Želivského – linka číslo 16"
+  },
+  "description_html": {
+   "cs": "<p>Z důvodu rekonstrukce dochází od pondělí 2. února 2026 do odvolání k dočasnému uzavření stanice Flora na lince metra A (vlaky stanicí projíždějí).</p><ul><li>Jako <strong>náhradní dopravu </strong>k uzavřené stanici lze využít <strong>pravidelné tramvajové linky </strong>od okolních stanic metra linky <strong>A</strong>:</li><li><ul><li><strong>Náměstí Míru </strong>– linky číslo <strong>10</strong>, <strong>11</strong> a <strong>16</strong></li><li><strong>Jiřího z Poděbrad </strong>– linka číslo <strong>13</strong></li><li><strong>Želivského</strong> – linka číslo <strong>16</strong></li></ul></li></ul><p><img src=\"https://rabingolemio.blob.core.windows.net/vymi-attachments/images/2026-09/4d195f85-8782-4d4d-b4ca-ba918c1d2822/schema_flora_260905.png\" alt=\"Schema_Flora_260905.png\" /></p><p><br /></p><p><img src=\"https://rabingolemio.blob.core.windows.net/vymi-attachments/images/2026-09/9edafe58-d329-495e-8739-5da4c29e7301/okoli_stanice_flora.png\" alt=\"Okoli_stanice_Flora.png\" /></p>"
+  },
+  "organization_name": "DPP",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L991",
+     "route_id": "L991",
+     "route_short_name": "A",
+     "route_long_name": "Nemocnice Motol - Petřiny - Skalka - Depo Hostivař",
+     "route_type": 1
+    }
+   ]
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-09-10T11:43:16.202Z",
+  "created_timestamp": "2026-09-10T11:42:39.250Z"
+ },
+ {
+  "id": "00aa10b8-afb2-4863-9dde-5ef776a9bf61",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "Událost s více jazyky - opet full",
+   "de": "Uberashung",
+   "en": "Multilang event"
+  },
+  "cause": {
+   "cs": "Neznámý důvod",
+   "en": "Unknown cause",
+   "de": "TMP: Unbekannter Grund"
+  },
+  "cause_detail": {
+   "cs": null,
+   "en": null
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-08-03T12:44:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-08-03T12:44:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Bez opatření",
+    "en": "No effect"
+   }
+  ],
+  "description_text": {
+   "cs": "—",
+   "de": "Das bus"
+  },
+  "description_html": {
+   "cs": "<p>—</p>",
+   "de": "<p>Das bus</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": [
+    {
+     "id": "L6",
+     "route_id": "L6",
+     "route_short_name": "6",
+     "route_long_name": "Nádraží Holešovice - Kubánské náměstí",
+     "route_type": 0
+    }
+   ]
+  },
+  "attachments": [
+   {
+    "url": "https://rabingolemio.blob.core.windows.net/vymi-attachments/documents/1912b9d5-0796-442b-b43f-fb66f808cda6.png",
+    "name": {
+     "cs": "01_metro_C_NH.png",
+     "de": "Das mapa aus die metro"
+    }
+   },
+   {
+    "url": "https://rabingolemio.blob.core.windows.net/vymi-attachments/documents/d11bf860-1d2b-49c1-bd55-c99689135e28.png",
+    "name": {
+     "cs": "02_metro_C_VLT.png",
+     "en": "The tube map"
+    }
+   }
+  ],
+  "last_modified_timestamp": "2026-08-04T08:27:22.148Z",
+  "created_timestamp": "2026-08-03T12:44:00.983Z"
+ },
+ {
+  "id": "fbaf621d-6ec5-4294-801e-ab515810be4a",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST alert-attachments mrxxpc7v-eufj"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-07-23T19:58:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-07-23T19:58:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": []
+  },
+  "attachments": [
+   {
+    "url": "https://rabingolemio.blob.core.windows.net/vymi-attachments/documents/e215ad54-dda2-4f89-b88a-ffced76726a6.pdf",
+    "name": {
+     "cs": "e2e-create-1784836726555.pdf"
+    }
+   }
+  ],
+  "last_modified_timestamp": "2026-08-04T08:27:22.148Z",
+  "created_timestamp": "2026-07-23T19:58:52.268Z"
+ },
+ {
+  "id": "1cc80ca7-751a-4b86-8715-ea54b8e1f128",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST list-sorting mth3mheb-ka9c C"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-08-31T10:32:04.253Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-08-31T10:32:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": []
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-08-31T10:32:04.622Z",
+  "created_timestamp": "2026-08-31T10:32:04.622Z"
+ },
+ {
+  "id": "17a39a5f-ab3a-46ad-a808-88b16a3627ee",
+  "type": "DISRUPTION",
+  "header_text": {
+   "cs": "E2E TEST internal-to-disruption mudtqf1t-39fo UPRAVENO"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-09-23T08:11:00.000Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-09-23T08:11:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "OICT",
+  "informed_entity": {
+   "routes": []
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-09-23T08:11:56.952Z",
+  "created_timestamp": "2026-09-23T08:11:31.539Z"
+ },
+ {
+  "id": "0664844e-3498-459c-a751-3ba28ff0d449",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST alert-for-infotext mvthz07g-l5xn"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-10-29T12:06:12.248Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-10-29T12:06:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": []
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-10-29T12:06:12.702Z",
+  "created_timestamp": "2026-10-29T12:06:12.701Z"
+ },
+ {
+  "id": "ed495165-c293-47ae-825b-3c1147961e4e",
+  "type": "INCIDENT",
+  "header_text": {
+   "cs": "E2E TEST alert-for-panels-input mrxxcmvw-jytu"
+  },
+  "cause": {
+   "cs": "Jiný důvod",
+   "en": "Other cause",
+   "de": "TMP: Anderer Grund"
+  },
+  "cause_detail": {
+   "cs": "Silný provoz",
+   "en": "Heavy traffic"
+  },
+  "severity_level": "WARNING",
+  "active_period": {
+   "start": "2026-07-23T19:48:58.918Z",
+   "end": null
+  },
+  "display_period": {
+   "start": "2026-07-23T19:48:00.000Z",
+   "end": null
+  },
+  "effects": [
+   {
+    "cs": "Přerušení provozu",
+    "en": "No service"
+   }
+  ],
+  "description_text": {
+   "cs": "—"
+  },
+  "description_html": {
+   "cs": "<p>—</p>"
+  },
+  "organization_name": "TEST",
+  "informed_entity": {
+   "routes": []
+  },
+  "attachments": [],
+  "last_modified_timestamp": "2026-08-04T08:27:22.148Z",
+  "created_timestamp": "2026-07-23T19:48:59.180Z"
+ }
+]

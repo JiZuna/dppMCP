@@ -1,0 +1,346 @@
+{
+ "linka": "9",
+ "features": [
+  {
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.37063,
+     50.07004
+    ]
+   },
+   "properties": {
+    "last_position": {
+     "bearing": 87,
+     "delay": {
+      "actual": 96,
+      "last_stop_arrival": 68,
+      "last_stop_departure": null
+     },
+     "is_canceled": false,
+     "last_stop": {
+      "arrival_time": "2026-11-30T21:32:00+01:00",
+      "departure_time": "2026-11-30T21:32:00+01:00",
+      "id": "U240Z1P",
+      "sequence": 11
+     },
+     "next_stop": {
+      "arrival_time": "2026-11-30T21:33:00+01:00",
+      "departure_time": "2026-11-30T21:33:00+01:00",
+      "id": "U254Z1P",
+      "sequence": 12
+     },
+     "origin_timestamp": "2026-11-30T21:33:36+01:00",
+     "shape_dist_traveled": "5.415676",
+     "speed": null,
+     "state_position": "on_track",
+     "tracking": true
+    },
+    "trip": {
+     "agency_name": {
+      "real": "DP PRAHA",
+      "scheduled": "DP PRAHA"
+     },
+     "cis": {
+      "line_id": null,
+      "trip_number": null
+     },
+     "gtfs": {
+      "route_id": "L9",
+      "route_short_name": "9",
+      "route_type": 0,
+      "trip_headsign": "Nákladové nádraží Žižkov",
+      "trip_id": "9_30248_261011",
+      "trip_short_name": null
+     },
+     "origin_route_name": "9",
+     "sequence_id": 26,
+     "start_timestamp": "2026-11-30T21:21:00+01:00",
+     "vehicle_registration_number": 9369,
+     "vehicle_type": {
+      "description_cs": "tramvaj",
+      "description_en": "tram",
+      "id": 2
+     },
+     "wheelchair_accessible": true,
+     "air_conditioned": null,
+     "usb_chargers": null
+    }
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.40414,
+     50.07598
+    ]
+   },
+   "properties": {
+    "last_position": {
+     "bearing": 186,
+     "delay": {
+      "actual": 27,
+      "last_stop_arrival": 27,
+      "last_stop_departure": null
+     },
+     "is_canceled": false,
+     "last_stop": {
+      "arrival_time": "2026-11-30T21:32:00+01:00",
+      "departure_time": "2026-11-30T21:32:00+01:00",
+      "id": "U4Z2P",
+      "sequence": 15
+     },
+     "next_stop": {
+      "arrival_time": "2026-11-30T21:35:00+01:00",
+      "departure_time": "2026-11-30T21:35:00+01:00",
+      "id": "U1040Z2P",
+      "sequence": 16
+     },
+     "origin_timestamp": "2026-11-30T21:32:27+01:00",
+     "shape_dist_traveled": "6.022868",
+     "speed": null,
+     "state_position": "at_stop",
+     "tracking": true
+    },
+    "trip": {
+     "agency_name": {
+      "real": "DP PRAHA",
+      "scheduled": "DP PRAHA"
+     },
+     "cis": {
+      "line_id": null,
+      "trip_number": null
+     },
+     "gtfs": {
+      "route_id": "L9",
+      "route_short_name": "9",
+      "route_type": 0,
+      "trip_headsign": "Sídliště Řepy",
+      "trip_id": "9_30046_261011",
+      "trip_short_name": null
+     },
+     "origin_route_name": "9",
+     "sequence_id": 40,
+     "start_timestamp": "2026-11-30T21:10:00+01:00",
+     "vehicle_registration_number": 9354,
+     "vehicle_type": {
+      "description_cs": "tramvaj",
+      "description_en": "tram",
+      "id": 2
+     },
+     "wheelchair_accessible": true,
+     "air_conditioned": null,
+     "usb_chargers": null
+    }
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.30842,
+     50.06455
+    ]
+   },
+   "properties": {
+    "last_position": {
+     "bearing": 276,
+     "delay": {
+      "actual": 299,
+      "last_stop_arrival": 264,
+      "last_stop_departure": null
+     },
+     "is_canceled": false,
+     "last_stop": {
+      "arrival_time": "2026-11-30T21:28:00+01:00",
+      "departure_time": "2026-11-30T21:28:00+01:00",
+      "id": "U236Z2P",
+      "sequence": 28
+     },
+     "next_stop": {
+      "arrival_time": "2026-11-30T21:29:00+01:00",
+      "departure_time": "2026-11-30T21:29:00+01:00",
+      "id": "U47Z2P",
+      "sequence": 29
+     },
+     "origin_timestamp": "2026-11-30T21:32:59+01:00",
+     "shape_dist_traveled": "13.543884",
+     "speed": null,
+     "state_position": "on_track",
+     "tracking": true
+    },
+    "trip": {
+     "agency_name": {
+      "real": "DP PRAHA",
+      "scheduled": "DP PRAHA"
+     },
+     "cis": {
+      "line_id": null,
+      "trip_number": null
+     },
+     "gtfs": {
+      "route_id": "L9",
+      "route_short_name": "9",
+      "route_type": 0,
+      "trip_headsign": "Sídliště Řepy",
+      "trip_id": "9_30295_261011",
+      "trip_short_name": null
+     },
+     "origin_route_name": "9",
+     "sequence_id": 34,
+     "start_timestamp": "2026-11-30T20:47:00+01:00",
+     "vehicle_registration_number": 9512,
+     "vehicle_type": {
+      "description_cs": "tramvaj",
+      "description_en": "tram",
+      "id": 2
+     },
+     "wheelchair_accessible": true,
+     "air_conditioned": null,
+     "usb_chargers": null
+    }
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.44973,
+     50.08451
+    ]
+   },
+   "properties": {
+    "last_position": {
+     "bearing": 280,
+     "delay": {
+      "actual": 124,
+      "last_stop_arrival": 105,
+      "last_stop_departure": null
+     },
+     "is_canceled": false,
+     "last_stop": {
+      "arrival_time": "2026-11-30T21:29:00+01:00",
+      "departure_time": "2026-11-30T21:29:00+01:00",
+      "id": "U339Z1P",
+      "sequence": 4
+     },
+     "next_stop": {
+      "arrival_time": "2026-11-30T21:31:00+01:00",
+      "departure_time": "2026-11-30T21:31:00+01:00",
+      "id": "U172Z1P",
+      "sequence": 5
+     },
+     "origin_timestamp": "2026-11-30T21:32:04+01:00",
+     "shape_dist_traveled": "1.509",
+     "speed": null,
+     "state_position": "on_track",
+     "tracking": true
+    },
+    "trip": {
+     "agency_name": {
+      "real": "DP PRAHA",
+      "scheduled": "DP PRAHA"
+     },
+     "cis": {
+      "line_id": null,
+      "trip_number": null
+     },
+     "gtfs": {
+      "route_id": "L9",
+      "route_short_name": "9",
+      "route_type": 0,
+      "trip_headsign": "Sídliště Řepy",
+      "trip_id": "9_30065_261011",
+      "trip_short_name": null
+     },
+     "origin_route_name": "9",
+     "sequence_id": 43,
+     "start_timestamp": "2026-11-30T21:25:00+01:00",
+     "vehicle_registration_number": 9400,
+     "vehicle_type": {
+      "description_cs": "tramvaj",
+      "description_en": "tram",
+      "id": 2
+     },
+     "wheelchair_accessible": true,
+     "air_conditioned": null,
+     "usb_chargers": null
+    }
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.40465,
+     50.08054
+    ]
+   },
+   "properties": {
+    "last_position": {
+     "bearing": 356,
+     "delay": {
+      "actual": 54,
+      "last_stop_arrival": 30,
+      "last_stop_departure": null
+     },
+     "is_canceled": false,
+     "last_stop": {
+      "arrival_time": "2026-11-30T21:32:00+01:00",
+      "departure_time": "2026-11-30T21:32:00+01:00",
+      "id": "U809Z2P",
+      "sequence": 18
+     },
+     "next_stop": {
+      "arrival_time": "2026-11-30T21:35:00+01:00",
+      "departure_time": "2026-11-30T21:35:00+01:00",
+      "id": "U483Z1P",
+      "sequence": 19
+     },
+     "origin_timestamp": "2026-11-30T21:32:54+01:00",
+     "shape_dist_traveled": "8.80141",
+     "speed": null,
+     "state_position": "on_track",
+     "tracking": true
+    },
+    "trip": {
+     "agency_name": {
+      "real": "DP PRAHA",
+      "scheduled": "DP PRAHA"
+     },
+     "cis": {
+      "line_id": null,
+      "trip_number": null
+     },
+     "gtfs": {
+      "route_id": "L9",
+      "route_short_name": "9",
+      "route_type": 0,
+      "trip_headsign": "Nákladové nádraží Žižkov",
+      "trip_id": "9_30237_261011",
+      "trip_short_name": null
+     },
+     "origin_route_name": "9",
+     "sequence_id": 22,
+     "start_timestamp": "2026-11-30T21:11:00+01:00",
+     "vehicle_registration_number": 9413,
+     "vehicle_type": {
+      "description_cs": "tramvaj",
+      "description_en": "tram",
+      "id": 2
+     },
+     "wheelchair_accessible": true,
+     "air_conditioned": null,
+     "usb_chargers": null
+    }
+   },
+   "type": "Feature"
+  }
+ ],
+ "type": "FeatureCollection"
+}

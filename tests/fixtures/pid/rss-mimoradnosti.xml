@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+     xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+    >
+    <channel>
+        <title>Pražská integrovaná doprava - Mimořádnosti</title>
+        <atom:link href="https://pid.cz/feed/rss-mimoradnosti/" rel="self" type="application/rss+xml" />
+        <link>https://pid.cz/</link>
+        <description>Pražská integrovaná doprava (PID)</description>
+        <lastBuildDate></lastBuildDate>
+        <language></language>
+        <sy:updatePeriod>minutely</sy:updatePeriod>
+        <sy:updateFrequency>3</sy:updateFrequency>
+        <generator>https://wordpress.org/?v=7.1.5</generator>
+                                        <item>
+                <title>Kukulova - Zličín - Rakovník - Omezení provozu</title>
+                <link>https://pid.cz/zmena/kukulova-zlicin-rakovnik-237124-9/</link>
+                <dateFrom>1796068380</dateFrom>
+                <dateTo>1796074200</dateTo>
+                <lines>
+                                            <line>304</line>
+                                    </lines>
+                <pubDate></pubDate>
+                <guid isPermaLink="false">102237124-9</guid>
+                                <description><![CDATA[30.11. 20:53 - 30.11. 22:30; Dotčené linky: 304]]></description>
+                <content:encoded><![CDATA[]]></content:encoded>
+                                            </item>
+                                                <item>
+                <title>Bochov - Praha,Zličín - Omezení provozu</title>
+                <link>https://pid.cz/zmena/bochov-prahazlicin-237120-9/</link>
+                <dateFrom>1796058600</dateFrom>
+                <dateTo>1796072400</dateTo>
+                <lines>
+                                            <line>305</line>
+                                    </lines>
+                <pubDate></pubDate>
+                <guid isPermaLink="false">102237120-9</guid>
+                                <description><![CDATA[30.11. 18:10 - 30.11. 22:00; Dotčené linky: 305]]></description>
+                <content:encoded><![CDATA[]]></content:encoded>
+                                            </item>
+                                                                                                                                                                                                                                                <item>
+                <title>Snížení kapacity vybraných osobních vlaků (1. 12. 2026) - Omezení provozu</title>
+                <link>https://pid.cz/zmena/snizeni-kapacity-vybranych-osobnich-vlaku-1-12-2026-237125-9/</link>
+                <dateFrom>1796093700</dateFrom>
+                <dateTo>1796117400</dateTo>
+                <lines>
+                                            <line>S9</line>
+                                    </lines>
+                <pubDate></pubDate>
+                <guid isPermaLink="false">102237125-9</guid>
+                                <description><![CDATA[1.12. 03:55 - 1.12. 10:30; Dotčené linky: S9]]></description>
+                <content:encoded><![CDATA[]]></content:encoded>
+                                            </item>
+                                                                                                <item>
+                <title>Stochov,Slovanka I - Omezení provozu</title>
+                <link>https://pid.cz/zmena/stochovslovanka-i-201497-9/</link>
+                <dateFrom>1712800800</dateFrom>
+                <dateTo></dateTo>
+                <lines>
+                                            <line>415</line>
+                                            <line>590</line>
+                                    </lines>
+                <pubDate></pubDate>
+                <guid isPermaLink="false">102201497-9</guid>
+                                <description><![CDATA[11.4. 04:00 - do&nbsp;odvolání; Dotčené linky: 415, 590]]></description>
+                <content:encoded><![CDATA[]]></content:encoded>
+                                            </item>
+                    </channel>
+</rss>

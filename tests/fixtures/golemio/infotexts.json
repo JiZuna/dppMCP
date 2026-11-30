@@ -1,0 +1,477 @@
+[
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "benátky - budoucnost",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U3379Z2",
+    "name": "Benátky n.Jiz.,aut.st.",
+    "platform_code": "2"
+   },
+   {
+    "id": "U3379Z4",
+    "name": "Benátky n.Jiz.,aut.st.",
+    "platform_code": "4"
+   },
+   {
+    "id": "U3379Z3",
+    "name": "Benátky n.Jiz.,aut.st.",
+    "platform_code": "3"
+   },
+   {
+    "id": "U3379Z1",
+    "name": "Benátky n.Jiz.,aut.st.",
+    "platform_code": "1"
+   }
+  ],
+  "valid_from": "2026-12-30T13:47:00+01:00",
+  "valid_to": "2027-01-20T16:50:00+01:00",
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "aeafee11-f72f-4337-932d-187d77fbe50d"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "Infotext Benátky 2",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U3379Z1",
+    "name": "Benátky n.Jiz.,aut.st.",
+    "platform_code": "1"
+   }
+  ],
+  "valid_from": "2026-11-25T13:47:00+01:00",
+  "valid_to": "2026-12-23T16:50:00+01:00",
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "92e795dc-697d-48cb-8e88-af22b4dad197"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-save-state mwd49646-079q",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-12T06:37:36+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "eeb8ffa7-e73d-4a3c-a4a7-29975d016a9a"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-fresh-panels mwauoe6j-rnbh",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z2P",
+    "name": "Anděl",
+    "platform_code": "B"
+   },
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-10T16:34:00+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "d5b9aaa9-1fce-412d-8c34-71d04f996353"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-save-state mwauoats-6e9p",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-10T16:33:57+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "b74530d0-fdba-49d6-a34e-0cb53a2f2976"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext preset dialog save mwaunk04-b2rt",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U897Z101P",
+    "name": "Černý Most",
+    "platform_code": "1"
+   }
+  ],
+  "valid_from": "2026-11-10T16:33:12+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "d7992930-2213-42e3-96ca-d4446f66efbf"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-edit mwaunjme-a6jk UPRAVENO",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-10T16:33:21+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "b10d6441-a979-46a3-af5e-cfa3d2b0f06d"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext mwaumxj9-mc52",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-10T16:32:50+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "740e8905-8b1f-4112-a7b4-33fac930e8a6"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-fresh-panels mw9hdrpc-381o",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z2P",
+    "name": "Anděl",
+    "platform_code": "B"
+   },
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T17:34:02+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "4593babc-f823-4723-b487-e9b998c6b23f"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-save-state mw9hdosl-sxlz",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T17:33:57+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "85d43266-0a23-49bf-bdce-e866f55a6824"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext preset dialog save mw9hcyed-udqn",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U897Z101P",
+    "name": "Černý Most",
+    "platform_code": "1"
+   }
+  ],
+  "valid_from": "2026-11-09T17:33:15+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "6fd75ceb-5813-4331-9730-7eed25299218"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-edit mw9hcz4i-5blr UPRAVENO",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T17:33:25+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "f4db374e-be20-4c69-9871-02d76b9ddc03"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext mw9hcgi8-4czz",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T17:33:01+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "a96af76e-1f6b-428e-b307-9833b119f615"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-save-state mw9h8u6f-unof",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T17:30:12+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "02c1dd73-db43-4d3b-9e93-8f35fca97660"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-edit mw9h8u6m-a9r5 UPRAVENO",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T17:30:12+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "37e5f054-7d57-4e5a-8291-f88a3bab1fac"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-save-state mw9fpt6i-0rkz",
+  "text_en": "E2E TEST infotext-save-state mw9fpt6i-0rkz",
+  "related_stops": [
+   {
+    "id": "U1040Z3P",
+    "name": "Anděl",
+    "platform_code": "C"
+   },
+   {
+    "id": "U3379Z3",
+    "name": "Benátky n.Jiz.,aut.st.",
+    "platform_code": "3"
+   },
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T16:47:23+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "48098fc6-f8f6-4d42-8e66-91825c7a7a78"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-save-state mw9fokl1-3yei",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-09T16:46:28+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "2c0068cc-8874-4aba-b1c8-cb89453e171b"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext preset dialog save mw7pxsqc-i1ss",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U897Z9",
+    "name": "Černý Most",
+    "platform_code": "11"
+   },
+   {
+    "id": "U897Z3P",
+    "name": "Černý Most",
+    "platform_code": "17"
+   },
+   {
+    "id": "U897Z6",
+    "name": "Černý Most",
+    "platform_code": "14"
+   },
+   {
+    "id": "U897Z7P",
+    "name": "Černý Most",
+    "platform_code": "13"
+   },
+   {
+    "id": "U897Z5P",
+    "name": "Černý Most",
+    "platform_code": "15"
+   },
+   {
+    "id": "U897Z5",
+    "name": "Černý Most",
+    "platform_code": "15"
+   },
+   {
+    "id": "U897Z4P",
+    "name": "Černý Most",
+    "platform_code": "16"
+   },
+   {
+    "id": "U897Z8P",
+    "name": "Černý Most",
+    "platform_code": "12"
+   }
+  ],
+  "valid_from": "2026-11-08T11:57:54+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "674a9dec-be23-4d75-a4dc-ac2e3841bb47"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-fresh-panels mw7py1yf-a2s3",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   },
+   {
+    "id": "U1040Z2P",
+    "name": "Anděl",
+    "platform_code": "B"
+   }
+  ],
+  "valid_from": "2026-11-08T11:58:09+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "2f7ee4eb-b8c9-423a-a970-370a195cc45f"
+ },
+ {
+  "priority": "normal",
+  "display_type": "inline",
+  "text": "E2E TEST infotext-edit mw7pxrhx-u2u3 UPRAVENO",
+  "text_en": null,
+  "related_stops": [
+   {
+    "id": "U1040Z1P",
+    "name": "Anděl",
+    "platform_code": "A"
+   }
+  ],
+  "valid_from": "2026-11-08T11:57:55+01:00",
+  "valid_to": null,
+  "repeat": {
+   "time_start": null,
+   "time_end": null
+  },
+  "id": "fafdf159-d4be-4798-85cf-a368536b3831"
+ }
+]

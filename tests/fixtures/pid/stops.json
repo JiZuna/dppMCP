@@ -1,0 +1,3417 @@
+{
+ "generatedAt": "2026-11-30T04:11:48",
+ "dataFormatVersion": "3",
+ "stopGroups": [
+  {
+   "name": "Anděl",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Anděl",
+   "fullName": "Anděl",
+   "uniqueName": "Anděl",
+   "node": 1040,
+   "cis": 58759,
+   "avgLat": 50.0711632,
+   "avgLon": 14.4034691,
+   "avgJtskX": -744318.063,
+   "avgJtskY": -1044635.56,
+   "municipality": "Praha",
+   "mainTrafficType": "metroB",
+   "stops": [
+    {
+     "id": "1040/1",
+     "platform": "A",
+     "altIdosName": "Anděl (ul. Plzeňská)",
+     "lat": 50.07193,
+     "lon": 14.4036312,
+     "jtskX": -744294.938,
+     "jtskY": -1044552.69,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1040Z1P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Čechovo náměstí"
+      },
+      {
+       "id": 7,
+       "name": "7",
+       "type": "tram",
+       "direction": "Bílá labuť"
+      },
+      {
+       "id": 9,
+       "name": "9",
+       "type": "tram",
+       "direction": "Nákladové nádraží Žižkov"
+      },
+      {
+       "id": 10,
+       "name": "10",
+       "type": "tram",
+       "direction": "Nákladové nádraží Žižkov"
+      },
+      {
+       "id": 98,
+       "name": "98",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 99,
+       "name": "99",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Zahradní Město"
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Písnice"
+      },
+      {
+       "id": 908,
+       "name": "908",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Klánovice",
+       "direction2": "Michelangelova"
+      }
+     ]
+    },
+    {
+     "id": "1040/2",
+     "platform": "B",
+     "altIdosName": "Anděl (ul. Plzeňská)",
+     "lat": 50.0719528,
+     "lon": 14.4028082,
+     "jtskX": -744352.938,
+     "jtskY": -1044541.94,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1040Z2P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Radlická"
+      },
+      {
+       "id": 7,
+       "name": "7",
+       "type": "tram",
+       "direction": "Kotlářka"
+      },
+      {
+       "id": 9,
+       "name": "9",
+       "type": "tram",
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 10,
+       "name": "10",
+       "type": "tram",
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 98,
+       "name": "98",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 99,
+       "name": "99",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 908,
+       "name": "908",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Šmukýřka"
+      }
+     ]
+    },
+    {
+     "id": "1040/3",
+     "platform": "C",
+     "altIdosName": "Anděl (ul. Nádražní)",
+     "lat": 50.0717125,
+     "lon": 14.404213,
+     "jtskX": -744256.938,
+     "jtskY": -1044581.94,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1040Z3P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Nádraží Holešovice"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Lehovec"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 20,
+       "name": "20",
+       "type": "tram",
+       "direction": "Dědina"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Lehovec"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Letiště / Airport ✈"
+      }
+     ]
+    },
+    {
+     "id": "1040/4",
+     "platform": "D",
+     "altIdosName": "Anděl (ul. Nádražní)",
+     "lat": 50.0709763,
+     "lon": 14.4045515,
+     "jtskX": -744244.2,
+     "jtskY": -1044666.56,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1040Z4P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 20,
+       "name": "20",
+       "type": "tram",
+       "direction": "Sídliště Modřany"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Slivenec"
+      },
+      {
+       "id": 901,
+       "name": "901",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Skalka",
+       "direction2": "Opatov"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Baně"
+      }
+     ]
+    },
+    {
+     "id": "1040/11",
+     "platform": "H",
+     "altIdosName": "Anděl",
+     "lat": 50.0717354,
+     "lon": 14.4019518,
+     "jtskX": -744416.938,
+     "jtskY": -1044557.69,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1040Z11P"
+     ],
+     "lines": [
+      {
+       "id": 901,
+       "name": "901",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Anděl",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "1040/12",
+     "platform": "F",
+     "altIdosName": "Anděl (ul. Stroupežnického)",
+     "lat": 50.0715,
+     "lon": 14.4029293,
+     "jtskX": -744351.2,
+     "jtskY": -1044593.06,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1040Z12P"
+     ],
+     "lines": [
+      {
+       "id": 123,
+       "name": "123",
+       "type": "bus",
+       "direction": "Šmukýřka"
+      },
+      {
+       "id": 167,
+       "name": "167",
+       "type": "bus",
+       "direction": "Nemocnice Na Homolce"
+      },
+      {
+       "id": 191,
+       "name": "191",
+       "type": "bus",
+       "direction": "Obchodní centrum Ruzyně",
+       "direction2": "Letiště / Airport ✈"
+      }
+     ]
+    },
+    {
+     "id": "1040/13",
+     "platform": "M",
+     "altIdosName": "Anděl (ul. Bozděchova)",
+     "lat": 50.0703926,
+     "lon": 14.4044228,
+     "jtskX": -744262.1,
+     "jtskY": -1044729.5,
+     "zone": "P",
+     "mainTrafficType": "undefined",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1040Z13P"
+     ],
+     "lines": []
+    },
+    {
+     "id": "1040/14",
+     "platform": "G",
+     "altIdosName": "Anděl (ul. Stroupežnického)",
+     "lat": 50.0715179,
+     "lon": 14.40265,
+     "jtskX": -744370.75,
+     "jtskY": -1044588.25,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1040Z14P"
+     ],
+     "lines": [
+      {
+       "id": 123,
+       "name": "123",
+       "type": "bus",
+       "direction": "Na Knížecí"
+      },
+      {
+       "id": 167,
+       "name": "167",
+       "type": "bus",
+       "direction": "Na Knížecí"
+      },
+      {
+       "id": 191,
+       "name": "191",
+       "type": "bus",
+       "direction": "Na Knížecí"
+      }
+     ]
+    },
+    {
+     "id": "1040/101",
+     "platform": "M1",
+     "altIdosName": "Anděl",
+     "lat": 50.0695,
+     "lon": 14.4034872,
+     "jtskX": -744342.063,
+     "jtskY": -1044818.88,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1040Z101P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "1040/102",
+     "platform": "M2",
+     "altIdosName": "Anděl",
+     "lat": 50.0704,
+     "lon": 14.4040508,
+     "jtskX": -744288.438,
+     "jtskY": -1044725.25,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1040Z102P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    }
+   ]
+  },
+  {
+   "name": "Hlavní nádraží",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Hlavní nádraží",
+   "fullName": "Hlavní nádraží",
+   "uniqueName": "Hlavní nádraží",
+   "node": 142,
+   "cis": 55775,
+   "avgLat": 50.08368,
+   "avgLon": 14.4341,
+   "avgJtskX": -741956.3,
+   "avgJtskY": -1043555.13,
+   "municipality": "Praha",
+   "mainTrafficType": "metroC",
+   "stops": [
+    {
+     "id": "142/1",
+     "platform": "A",
+     "altIdosName": "Hlavní nádraží (ul.Bolzanova)",
+     "lat": 50.0860825,
+     "lon": 14.4351139,
+     "jtskX": -741848.063,
+     "jtskY": -1043300.19,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U142Z1P"
+     ],
+     "lines": [
+      {
+       "id": 7,
+       "name": "7",
+       "type": "tram",
+       "direction": "Bílá labuť"
+      },
+      {
+       "id": 9,
+       "name": "9",
+       "type": "tram",
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 26,
+       "name": "26",
+       "type": "tram",
+       "direction": "Dědina"
+      },
+      {
+       "id": 95,
+       "name": "95",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Ústřední dílny DP"
+      },
+      {
+       "id": 98,
+       "name": "98",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      }
+     ]
+    },
+    {
+     "id": "142/2",
+     "platform": "B",
+     "altIdosName": "Hlavní nádraží (ul.Bolzanova)",
+     "lat": 50.0856934,
+     "lon": 14.4359283,
+     "jtskX": -741796.2,
+     "jtskY": -1043351,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U142Z2P"
+     ],
+     "lines": [
+      {
+       "id": 7,
+       "name": "7",
+       "type": "tram",
+       "direction": "Kotlářka"
+      },
+      {
+       "id": 9,
+       "name": "9",
+       "type": "tram",
+       "direction": "Nákladové nádraží Žižkov"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 26,
+       "name": "26",
+       "type": "tram",
+       "direction": "Nádraží Hostivař"
+      },
+      {
+       "id": 95,
+       "name": "95",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 98,
+       "name": "98",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Olšanské hřbitovy"
+      }
+     ]
+    },
+    {
+     "id": "142/3",
+     "platform": "G",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.08112,
+     "lon": 14.43388,
+     "jtskX": -742010.7,
+     "jtskY": -1043835.31,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U142Z3P"
+     ],
+     "lines": [
+      {
+       "id": 905,
+       "name": "905",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Čimice"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Letiště / Airport ✈"
+      },
+      {
+       "id": 908,
+       "name": "908",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Klánovice",
+       "direction2": "Michelangelova"
+      },
+      {
+       "id": 911,
+       "name": "911",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Cukrovar Čakovice",
+       "direction2": "Sídliště Čakovice"
+      }
+     ]
+    },
+    {
+     "id": "142/10",
+     "platform": "F",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.08449,
+     "lon": 14.4334173,
+     "jtskX": -741992.438,
+     "jtskY": -1043459.19,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U142Z10P"
+     ],
+     "lines": [
+      {
+       "id": 290,
+       "name": "AE",
+       "type": "bus",
+       "direction": "Letiště / Airport ✈"
+      }
+     ]
+    },
+    {
+     "id": "142/15",
+     "platform": "15",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.0843468,
+     "lon": 14.4332991,
+     "jtskX": -742003,
+     "jtskY": -1043474.06,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U142Z15P"
+     ],
+     "lines": [
+      {
+       "id": 290,
+       "name": "AE",
+       "type": "bus",
+       "direction": "Hlavní nádraží",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "142/54",
+     "platform": "Z4",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.08373,
+     "lon": 14.4326038,
+     "jtskX": -742061.7,
+     "jtskY": -1043535.38,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U142Z54P"
+     ],
+     "lines": [
+      {
+       "id": 905,
+       "name": "905",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Jižní Město"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Baně"
+      },
+      {
+       "id": 908,
+       "name": "908",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Šmukýřka",
+       "direction2": "Waltrovka"
+      },
+      {
+       "id": 911,
+       "name": "911",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Nádraží Hostivař"
+      }
+     ]
+    },
+    {
+     "id": "142/101",
+     "platform": "M1",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.0838966,
+     "lon": 14.4344921,
+     "jtskX": -741925.3,
+     "jtskY": -1043535.31,
+     "zone": "P",
+     "mainTrafficType": "metroC",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U142Z101P"
+     ],
+     "lines": [
+      {
+       "id": 993,
+       "name": "C",
+       "type": "metro",
+       "direction": "Letňany"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "142/102",
+     "platform": "M2",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.0831146,
+     "lon": 14.4337864,
+     "jtskX": -741987.1,
+     "jtskY": -1043614.38,
+     "zone": "P",
+     "mainTrafficType": "metroC",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U142Z102P"
+     ],
+     "lines": [
+      {
+       "id": 993,
+       "name": "C",
+       "type": "metro",
+       "direction": "Háje"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "142/403",
+     "platform": "G",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.08112,
+     "lon": 14.43388,
+     "jtskX": -742010.7,
+     "jtskY": -1043835.31,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U142Z403"
+     ],
+     "lines": [
+      {
+       "id": 2107,
+       "name": "XS7",
+       "type": "bus",
+       "direction": "Praha,Hlavní nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 2116,
+       "name": "XR16",
+       "type": "bus",
+       "direction": "Praha,Hlavní nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 2206,
+       "name": "XS6",
+       "type": "bus",
+       "direction": "Praha,Hlavní nádraží",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "142/404",
+     "platform": "H",
+     "altIdosName": "Hlavní nádraží",
+     "lat": 50.0832176,
+     "lon": 14.4346008,
+     "jtskX": -741927.8,
+     "jtskY": -1043611.06,
+     "zone": "P,0",
+     "mainTrafficType": "undefined",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U142Z404"
+     ],
+     "lines": []
+    }
+   ]
+  },
+  {
+   "name": "Karlovo náměstí",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Karlovo náměstí",
+   "fullName": "Karlovo náměstí",
+   "uniqueName": "Karlovo náměstí",
+   "node": 237,
+   "cis": 58797,
+   "avgLat": 50.07529,
+   "avgLon": 14.4185162,
+   "avgJtskX": -743188.438,
+   "avgJtskY": -1044327.56,
+   "municipality": "Praha",
+   "mainTrafficType": "metroB",
+   "stops": [
+    {
+     "id": "237/1",
+     "platform": "A",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.0753021,
+     "lon": 14.4191093,
+     "jtskX": -743146.2,
+     "jtskY": -1044332.13,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U237Z1P"
+     ],
+     "lines": [
+      {
+       "id": 2,
+       "name": "2",
+       "type": "tram",
+       "direction": "Sídliště Petřiny"
+      },
+      {
+       "id": 3,
+       "name": "3",
+       "type": "tram",
+       "direction": "Kobylisy"
+      },
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Čechovo náměstí"
+      },
+      {
+       "id": 10,
+       "name": "10",
+       "type": "tram",
+       "direction": "Nákladové nádraží Žižkov"
+      },
+      {
+       "id": 18,
+       "name": "18",
+       "type": "tram",
+       "direction": "Nádraží Podbaba"
+      },
+      {
+       "id": 21,
+       "name": "21",
+       "type": "tram",
+       "direction": "Kubánské náměstí"
+      },
+      {
+       "id": 24,
+       "name": "24",
+       "type": "tram",
+       "direction": "Vozovna Kobylisy"
+      },
+      {
+       "id": 92,
+       "name": "92",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Lehovec"
+      },
+      {
+       "id": 93,
+       "name": "93",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Ďáblice"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Lehovec"
+      },
+      {
+       "id": 95,
+       "name": "95",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Olšanské hřbitovy"
+      }
+     ]
+    },
+    {
+     "id": "237/2",
+     "platform": "B",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.0764771,
+     "lon": 14.4192562,
+     "jtskX": -743117.938,
+     "jtskY": -1044203.94,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U237Z2P"
+     ],
+     "lines": [
+      {
+       "id": 2,
+       "name": "2",
+       "type": "tram",
+       "direction": "Náměstí Bratří Synků"
+      },
+      {
+       "id": 3,
+       "name": "3",
+       "type": "tram",
+       "direction": "Nádraží Braník",
+       "direction2": "Sídliště Modřany"
+      },
+      {
+       "id": 6,
+       "name": "6",
+       "type": "tram",
+       "direction": "Kubánské náměstí"
+      },
+      {
+       "id": 18,
+       "name": "18",
+       "type": "tram",
+       "direction": "Vozovna Pankrác"
+      },
+      {
+       "id": 22,
+       "name": "22",
+       "type": "tram",
+       "direction": "Nádraží Hostivař",
+       "direction2": "Zahradní Město"
+      },
+      {
+       "id": 24,
+       "name": "24",
+       "type": "tram",
+       "direction": "Spořilov"
+      },
+      {
+       "id": 91,
+       "name": "91",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Staré Strašnice"
+      },
+      {
+       "id": 92,
+       "name": "92",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Modřany"
+      },
+      {
+       "id": 93,
+       "name": "93",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Vozovna Pankrác"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Slivenec"
+      },
+      {
+       "id": 95,
+       "name": "95",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Ústřední dílny DP"
+      },
+      {
+       "id": 96,
+       "name": "96",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Spořilov"
+      },
+      {
+       "id": 97,
+       "name": "97",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Nádraží Hostivař"
+      },
+      {
+       "id": 99,
+       "name": "99",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Zahradní Město"
+      }
+     ]
+    },
+    {
+     "id": "237/3",
+     "platform": "C",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.0759,
+     "lon": 14.4196119,
+     "jtskX": -743101.438,
+     "jtskY": -1044271.06,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U237Z3P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Radlická"
+      },
+      {
+       "id": 6,
+       "name": "6",
+       "type": "tram",
+       "direction": "Nádraží Holešovice"
+      },
+      {
+       "id": 10,
+       "name": "10",
+       "type": "tram",
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 21,
+       "name": "21",
+       "type": "tram",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 22,
+       "name": "22",
+       "type": "tram",
+       "direction": "Bílá Hora",
+       "direction2": "Vypich"
+      },
+      {
+       "id": 91,
+       "name": "91",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Divoká Šárka"
+      },
+      {
+       "id": 96,
+       "name": "96",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Petřiny",
+       "direction2": "Malovanka"
+      },
+      {
+       "id": 97,
+       "name": "97",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Bílá Hora"
+      },
+      {
+       "id": 99,
+       "name": "99",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      }
+     ]
+    },
+    {
+     "id": "237/9",
+     "platform": "H",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.07517,
+     "lon": 14.4188566,
+     "jtskX": -743166.1,
+     "jtskY": -1044344.44,
+     "zone": "P",
+     "mainTrafficType": "trolleybus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U237Z9P"
+     ],
+     "lines": [
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Karlovo náměstí",
+       "exitOnly": true
+      },
+      {
+       "id": 53,
+       "name": "53",
+       "type": "trolleybus",
+       "direction": "Karlovo náměstí",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "237/10",
+     "platform": "G",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.0750046,
+     "lon": 14.41882,
+     "jtskX": -743171.2,
+     "jtskY": -1044362.13,
+     "zone": "P",
+     "mainTrafficType": "trolleybus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U237Z10P"
+     ],
+     "lines": [
+      {
+       "id": 148,
+       "name": "148",
+       "type": "bus",
+       "direction": "I. P. Pavlova"
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Baně"
+      },
+      {
+       "id": 908,
+       "name": "908",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Šmukýřka",
+       "direction2": "Waltrovka"
+      },
+      {
+       "id": 910,
+       "name": "910",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Letiště / Airport ✈"
+      },
+      {
+       "id": 53,
+       "name": "53",
+       "type": "trolleybus",
+       "direction": "Stadion Strahov"
+      }
+     ]
+    },
+    {
+     "id": "237/101",
+     "platform": "M1",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.0743752,
+     "lon": 14.416378,
+     "jtskX": -743353.938,
+     "jtskY": -1044407.75,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U237Z101P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "237/102",
+     "platform": "M2",
+     "altIdosName": "Karlovo náměstí",
+     "lat": 50.0748062,
+     "lon": 14.41758,
+     "jtskX": -743262.1,
+     "jtskY": -1044371.69,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U237Z102P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    }
+   ]
+  },
+  {
+   "name": "Křížová",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Křížová",
+   "fullName": "Křížová",
+   "uniqueName": "Křížová",
+   "node": 302,
+   "cis": 58805,
+   "avgLat": 50.0628777,
+   "avgLon": 14.4049969,
+   "avgJtskX": -744335.563,
+   "avgJtskY": -1045563.19,
+   "municipality": "Praha",
+   "mainTrafficType": "tram",
+   "stops": [
+    {
+     "id": "302/1",
+     "platform": "A",
+     "altIdosName": "Křížová",
+     "lat": 50.06328,
+     "lon": 14.4047031,
+     "jtskX": -744350.25,
+     "jtskY": -1045516.25,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U302Z1P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Čechovo náměstí"
+      }
+     ]
+    },
+    {
+     "id": "302/2",
+     "platform": "B",
+     "altIdosName": "Křížová",
+     "lat": 50.0630035,
+     "lon": 14.4046926,
+     "jtskX": -744355.25,
+     "jtskY": -1045546.5,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U302Z2P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Radlická"
+      }
+     ]
+    },
+    {
+     "id": "302/3",
+     "platform": "C",
+     "altIdosName": "Křížová",
+     "lat": 50.062355,
+     "lon": 14.4055948,
+     "jtskX": -744301.1,
+     "jtskY": -1045626.81,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U302Z3P"
+     ],
+     "lines": [
+      {
+       "id": 120,
+       "name": "120",
+       "type": "bus",
+       "direction": "Nádraží Radotín",
+       "direction2": "Pod Lochkovem"
+      },
+      {
+       "id": 231,
+       "name": "231",
+       "type": "bus",
+       "direction": "Dívčí hrady"
+      },
+      {
+       "id": 232,
+       "name": "232",
+       "type": "bus",
+       "direction": "Smíchovské nádraží"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Můstek",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Můstek",
+   "fullName": "Můstek",
+   "uniqueName": "Můstek",
+   "node": 1072,
+   "cis": 63008,
+   "avgLat": 50.08347,
+   "avgLon": 14.4239731,
+   "avgJtskX": -742677.438,
+   "avgJtskY": -1043479.44,
+   "municipality": "Praha",
+   "mainTrafficType": "metroAB",
+   "stops": [
+    {
+     "id": "1072/101",
+     "platform": "M1A",
+     "altIdosName": "Můstek",
+     "lat": 50.08312,
+     "lon": 14.4249659,
+     "jtskX": -742612.4,
+     "jtskY": -1043528,
+     "zone": "P",
+     "mainTrafficType": "metroA",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1072Z101P"
+     ],
+     "lines": [
+      {
+       "id": 991,
+       "name": "A",
+       "type": "metro",
+       "direction": "Depo Hostivař",
+       "direction2": "Skalka"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "1072/102",
+     "platform": "M2A",
+     "altIdosName": "Můstek",
+     "lat": 50.0839424,
+     "lon": 14.4241495,
+     "jtskX": -742657.75,
+     "jtskY": -1043429.19,
+     "zone": "P",
+     "mainTrafficType": "metroA",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1072Z102P"
+     ],
+     "lines": [
+      {
+       "id": 991,
+       "name": "A",
+       "type": "metro",
+       "direction": "Nemocnice Motol"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "1072/121",
+     "platform": "M1B",
+     "altIdosName": "Můstek",
+     "lat": 50.0832138,
+     "lon": 14.4227915,
+     "jtskX": -742765.1,
+     "jtskY": -1043496.19,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1072Z121P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "1072/122",
+     "platform": "M2B",
+     "altIdosName": "Můstek",
+     "lat": 50.0836067,
+     "lon": 14.4239845,
+     "jtskX": -742674.563,
+     "jtskY": -1043464.44,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1072Z122P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    }
+   ]
+  },
+  {
+   "name": "Nové Butovice",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Nové Butovice",
+   "fullName": "Nové Butovice",
+   "uniqueName": "Nové Butovice",
+   "node": 602,
+   "cis": 27882,
+   "avgLat": 50.0509758,
+   "avgLon": 14.3522758,
+   "avgJtskX": -748256.2,
+   "avgJtskY": -1046357.75,
+   "municipality": "Praha",
+   "mainTrafficType": "metroB",
+   "stops": [
+    {
+     "id": "602/1",
+     "platform": "A",
+     "altIdosName": "Nové Butovice",
+     "lat": 50.0511436,
+     "lon": 14.3532515,
+     "jtskX": -748184.5,
+     "jtskY": -1046348.94,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U602Z1P",
+      "U602Z1"
+     ],
+     "lines": [
+      {
+       "id": 142,
+       "name": "142",
+       "type": "bus",
+       "direction": "Nové Butovice",
+       "exitOnly": true
+      },
+      {
+       "id": 149,
+       "name": "149",
+       "type": "bus",
+       "direction": "Nové Butovice",
+       "exitOnly": true
+      },
+      {
+       "id": 149,
+       "name": "149",
+       "type": "bus",
+       "direction": "Stodůlky-Bavorská"
+      },
+      {
+       "id": 168,
+       "name": "168",
+       "type": "bus",
+       "direction": "Nové Butovice",
+       "exitOnly": true
+      },
+      {
+       "id": 184,
+       "name": "184",
+       "type": "bus",
+       "direction": "Vypich"
+      },
+      {
+       "id": 219,
+       "name": "219",
+       "type": "bus",
+       "direction": "Malá Ohrada"
+      },
+      {
+       "id": 266,
+       "name": "266",
+       "type": "bus",
+       "direction": "Nové Butovice",
+       "exitOnly": true
+      },
+      {
+       "id": 394,
+       "name": "394",
+       "type": "bus",
+       "direction": "Praha,Nové Butovice",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "602/2",
+     "platform": "C",
+     "altIdosName": "Nové Butovice",
+     "lat": 50.0507355,
+     "lon": 14.3533335,
+     "jtskX": -748184.9,
+     "jtskY": -1046394.75,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U602Z2P"
+     ],
+     "lines": [
+      {
+       "id": 142,
+       "name": "142",
+       "type": "bus",
+       "direction": "Velká Ohrada"
+      },
+      {
+       "id": 184,
+       "name": "184",
+       "type": "bus",
+       "direction": "Velká Ohrada"
+      },
+      {
+       "id": 266,
+       "name": "266",
+       "type": "bus",
+       "direction": "Zadní Kopanina"
+      }
+     ]
+    },
+    {
+     "id": "602/3",
+     "platform": "B",
+     "altIdosName": "Nové Butovice",
+     "lat": 50.0507164,
+     "lon": 14.35285,
+     "jtskX": -748219.438,
+     "jtskY": -1046391.81,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U602Z3P"
+     ],
+     "lines": [
+      {
+       "id": 149,
+       "name": "149",
+       "type": "bus",
+       "direction": "Dejvická"
+      },
+      {
+       "id": 168,
+       "name": "168",
+       "type": "bus",
+       "direction": "Bílá Hora"
+      },
+      {
+       "id": 219,
+       "name": "219",
+       "type": "bus",
+       "direction": "Jinonice"
+      }
+     ]
+    },
+    {
+     "id": "602/4",
+     "platform": "H",
+     "altIdosName": "Nové Butovice (ul. Bucharova)",
+     "lat": 50.0513573,
+     "lon": 14.351531,
+     "jtskX": -748303.25,
+     "jtskY": -1046308.31,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U602Z4P"
+     ],
+     "lines": [
+      {
+       "id": 149,
+       "name": "149",
+       "type": "bus",
+       "direction": "Stodůlky-Bavorská"
+      },
+      {
+       "id": 168,
+       "name": "168",
+       "type": "bus",
+       "direction": "Bílá Hora"
+      },
+      {
+       "id": 184,
+       "name": "184",
+       "type": "bus",
+       "direction": "Vypich"
+      },
+      {
+       "id": 219,
+       "name": "219",
+       "type": "bus",
+       "direction": "Malá Ohrada"
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      }
+     ]
+    },
+    {
+     "id": "602/5",
+     "platform": "D",
+     "altIdosName": "Nové Butovice (ul. Bucharova)",
+     "lat": 50.05053,
+     "lon": 14.3514595,
+     "jtskX": -748321,
+     "jtskY": -1046399,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U602Z5P"
+     ],
+     "lines": [
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Písnice"
+      }
+     ]
+    },
+    {
+     "id": "602/12",
+     "platform": "G",
+     "altIdosName": "Nové Butovice",
+     "lat": 50.0516357,
+     "lon": 14.3514853,
+     "jtskX": -748302.25,
+     "jtskY": -1046277.19,
+     "zone": "0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U602Z12"
+     ],
+     "lines": [
+      {
+       "id": 394,
+       "name": "394",
+       "type": "bus",
+       "direction": "Zdice,nám.",
+       "direction2": "Králův Dvůr,Počaply"
+      }
+     ]
+    },
+    {
+     "id": "602/101",
+     "platform": "M1",
+     "altIdosName": "Nové Butovice",
+     "lat": 50.05083,
+     "lon": 14.351449,
+     "jtskX": -748317.1,
+     "jtskY": -1046365.56,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U602Z101P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "602/102",
+     "platform": "M2",
+     "altIdosName": "Nové Butovice",
+     "lat": 50.0508537,
+     "lon": 14.3528509,
+     "jtskX": -748217.25,
+     "jtskY": -1046376.56,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U602Z102P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    }
+   ]
+  },
+  {
+   "name": "Plzeňka",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Plzeňka",
+   "fullName": "Plzeňka",
+   "uniqueName": "Plzeňka",
+   "node": 553,
+   "cis": 59208,
+   "avgLat": 50.063942,
+   "avgLon": 14.4095974,
+   "avgJtskX": -743993.1,
+   "avgJtskY": -1045490.94,
+   "municipality": "Praha",
+   "mainTrafficType": "tram",
+   "stops": [
+    {
+     "id": "553/1",
+     "platform": "A",
+     "altIdosName": "Plzeňka",
+     "lat": 50.0637,
+     "lon": 14.4088173,
+     "jtskX": -744052.063,
+     "jtskY": -1045509.63,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U553Z1P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Nádraží Holešovice"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Lehovec"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 20,
+       "name": "20",
+       "type": "tram",
+       "direction": "Dědina"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Lehovec"
+      }
+     ]
+    },
+    {
+     "id": "553/2",
+     "platform": "B",
+     "altIdosName": "Plzeňka",
+     "lat": 50.0641556,
+     "lon": 14.4084654,
+     "jtskX": -744070.1,
+     "jtskY": -1045456.44,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U553Z2P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 20,
+       "name": "20",
+       "type": "tram",
+       "direction": "Sídliště Modřany"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Slivenec"
+      }
+     ]
+    },
+    {
+     "id": "553/51",
+     "platform": "Z1",
+     "altIdosName": "Plzeňka",
+     "lat": 50.06373,
+     "lon": 14.4107065,
+     "jtskX": -743917.6,
+     "jtskY": -1045525.06,
+     "zone": "P",
+     "mainTrafficType": "undefined",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U553Z51P"
+     ],
+     "lines": []
+    },
+    {
+     "id": "553/52",
+     "platform": "Z2",
+     "altIdosName": "Plzeňka",
+     "lat": 50.06418,
+     "lon": 14.4103985,
+     "jtskX": -743932.6,
+     "jtskY": -1045472.56,
+     "zone": "P",
+     "mainTrafficType": "undefined",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U553Z52P"
+     ],
+     "lines": []
+    }
+   ]
+  },
+  {
+   "name": "Poliklinika Barrandov",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Poliklinika Barrandov",
+   "fullName": "Poliklinika Barrandov",
+   "uniqueName": "Poliklinika Barrandov",
+   "node": 1030,
+   "cis": 51390,
+   "avgLat": 50.03367,
+   "avgLon": 14.3740606,
+   "avgJtskX": -746974.5,
+   "avgJtskY": -1048478.38,
+   "municipality": "Praha",
+   "mainTrafficType": "tram",
+   "stops": [
+    {
+     "id": "1030/1",
+     "platform": "A",
+     "altIdosName": "Poliklinika Barrandov",
+     "lat": 50.03405,
+     "lon": 14.374547,
+     "jtskX": -746934.2,
+     "jtskY": -1048440.88,
+     "zone": "P,0",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1030Z1P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Nádraží Holešovice"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Lehovec"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 21,
+       "name": "21",
+       "type": "tram",
+       "direction": "Kubánské náměstí"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Lehovec"
+      }
+     ]
+    },
+    {
+     "id": "1030/2",
+     "platform": "B",
+     "altIdosName": "Poliklinika Barrandov",
+     "lat": 50.03368,
+     "lon": 14.3737879,
+     "jtskX": -746993.7,
+     "jtskY": -1048474.25,
+     "zone": "P,0",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1030Z2P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 21,
+       "name": "21",
+       "type": "tram",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Slivenec"
+      }
+     ]
+    },
+    {
+     "id": "1030/3",
+     "platform": "C",
+     "altIdosName": "Poliklinika Barrandov",
+     "lat": 50.03321,
+     "lon": 14.3733606,
+     "jtskX": -747031.2,
+     "jtskY": -1048521.94,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1030Z3P"
+     ],
+     "lines": [
+      {
+       "id": 104,
+       "name": "104",
+       "type": "bus",
+       "direction": "Na Hvězdárně"
+      },
+      {
+       "id": 120,
+       "name": "120",
+       "type": "bus",
+       "direction": "Nádraží Radotín",
+       "direction2": "Pod Lochkovem"
+      },
+      {
+       "id": 130,
+       "name": "130",
+       "type": "bus",
+       "direction": "Zličín"
+      },
+      {
+       "id": 170,
+       "name": "170",
+       "type": "bus",
+       "direction": "Pražská čtvrť"
+      },
+      {
+       "id": 293,
+       "name": "X130",
+       "type": "bus",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 918,
+       "name": "918",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Pod Lochkovem"
+      }
+     ]
+    },
+    {
+     "id": "1030/4",
+     "platform": "D",
+     "altIdosName": "Poliklinika Barrandov",
+     "lat": 50.03373,
+     "lon": 14.374548,
+     "jtskX": -746939,
+     "jtskY": -1048476.44,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1030Z4P"
+     ],
+     "lines": [
+      {
+       "id": 104,
+       "name": "104",
+       "type": "bus",
+       "direction": "Klukovice"
+      },
+      {
+       "id": 120,
+       "name": "120",
+       "type": "bus",
+       "direction": "Na Knížecí"
+      },
+      {
+       "id": 130,
+       "name": "130",
+       "type": "bus",
+       "direction": "Filmové ateliéry Barrandov"
+      },
+      {
+       "id": 170,
+       "name": "170",
+       "type": "bus",
+       "direction": "Jižní Město"
+      },
+      {
+       "id": 258,
+       "name": "258",
+       "type": "bus",
+       "direction": "Pod Žvahovem"
+      },
+      {
+       "id": 293,
+       "name": "X130",
+       "type": "bus",
+       "direction": "Filmové ateliéry Barrandov"
+      },
+      {
+       "id": 918,
+       "name": "918",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Hlubočepy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Radlická",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Radlická",
+   "fullName": "Radlická",
+   "uniqueName": "Radlická",
+   "node": 957,
+   "cis": 27886,
+   "avgLat": 50.0585136,
+   "avgLon": 14.3888111,
+   "avgJtskX": -745549.9,
+   "avgJtskY": -1045885.5,
+   "municipality": "Praha",
+   "mainTrafficType": "metroB",
+   "stops": [
+    {
+     "id": "957/1",
+     "platform": "A",
+     "altIdosName": "Radlická",
+     "lat": 50.05835,
+     "lon": 14.3892841,
+     "jtskX": -745518.8,
+     "jtskY": -1045908.25,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U957Z1P"
+     ],
+     "lines": [
+      {
+       "id": 153,
+       "name": "153",
+       "type": "bus",
+       "direction": "Nad Konvářkou"
+      },
+      {
+       "id": 271,
+       "name": "271",
+       "type": "bus",
+       "direction": "Radlická",
+       "exitOnly": true
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      }
+     ]
+    },
+    {
+     "id": "957/2",
+     "platform": "B",
+     "altIdosName": "Radlická",
+     "lat": 50.0584831,
+     "lon": 14.3895674,
+     "jtskX": -745496.7,
+     "jtskY": -1045896.31,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U957Z2P"
+     ],
+     "lines": [
+      {
+       "id": 153,
+       "name": "153",
+       "type": "bus",
+       "direction": "U Zvonu"
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Písnice"
+      }
+     ]
+    },
+    {
+     "id": "957/3",
+     "platform": "C",
+     "altIdosName": "Radlická",
+     "lat": 50.059,
+     "lon": 14.389493,
+     "jtskX": -745494.1,
+     "jtskY": -1045839.06,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U957Z3P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Čechovo náměstí"
+      }
+     ]
+    },
+    {
+     "id": "957/4",
+     "platform": "D",
+     "altIdosName": "Radlická",
+     "lat": 50.0590172,
+     "lon": 14.3890009,
+     "jtskX": -745528.75,
+     "jtskY": -1045832,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U957Z4P"
+     ],
+     "lines": [
+      {
+       "id": 4,
+       "name": "4",
+       "type": "tram",
+       "direction": "Radlická",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "957/101",
+     "platform": "M1",
+     "altIdosName": "Radlická",
+     "lat": 50.0582962,
+     "lon": 14.3871145,
+     "jtskX": -745673.438,
+     "jtskY": -1045892.88,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U957Z101P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "957/102",
+     "platform": "M2",
+     "altIdosName": "Radlická",
+     "lat": 50.05794,
+     "lon": 14.3884039,
+     "jtskX": -745587.438,
+     "jtskY": -1045944.63,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U957Z102P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    }
+   ]
+  },
+  {
+   "name": "Smíchovské nádraží",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Smíchovské nádraží",
+   "fullName": "Smíchovské nádraží",
+   "uniqueName": "Smíchovské nádraží",
+   "node": 458,
+   "cis": 28004,
+   "avgLat": 50.0608177,
+   "avgLon": 14.409215,
+   "avgJtskX": -744067.6,
+   "avgJtskY": -1045831.44,
+   "municipality": "Praha",
+   "mainTrafficType": "metroB",
+   "stops": [
+    {
+     "id": "458/1",
+     "platform": "A",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0614624,
+     "lon": 14.4092731,
+     "jtskX": -744053.7,
+     "jtskY": -1045760.75,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U458Z1P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Nádraží Holešovice"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Lehovec"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Olšanské hřbitovy"
+      },
+      {
+       "id": 20,
+       "name": "20",
+       "type": "tram",
+       "direction": "Dědina"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Lehovec"
+      }
+     ]
+    },
+    {
+     "id": "458/2",
+     "platform": "B",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0609322,
+     "lon": 14.40922,
+     "jtskX": -744065.563,
+     "jtskY": -1045818.69,
+     "zone": "P",
+     "mainTrafficType": "tram",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U458Z2P"
+     ],
+     "lines": [
+      {
+       "id": 5,
+       "name": "5",
+       "type": "tram",
+       "direction": "Slivenec"
+      },
+      {
+       "id": 12,
+       "name": "12",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 15,
+       "name": "15",
+       "type": "tram",
+       "direction": "Sídliště Barrandov"
+      },
+      {
+       "id": 20,
+       "name": "20",
+       "type": "tram",
+       "direction": "Sídliště Modřany"
+      },
+      {
+       "id": 94,
+       "name": "94",
+       "type": "tram",
+       "isNight": true,
+       "direction": "Slivenec"
+      }
+     ]
+    },
+    {
+     "id": "458/7",
+     "platform": "C",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.06138,
+     "lon": 14.4090271,
+     "jtskX": -744072.5,
+     "jtskY": -1045767.94,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z7"
+     ],
+     "lines": [
+      {
+       "id": 317,
+       "name": "317",
+       "type": "bus",
+       "direction": "Dobříš,nám.",
+       "direction2": "Mníšek p.Brdy,u Šibence"
+      },
+      {
+       "id": 318,
+       "name": "318",
+       "type": "bus",
+       "direction": "Jíloviště"
+      },
+      {
+       "id": 319,
+       "name": "319",
+       "type": "bus",
+       "direction": "Mníšek p.Brdy,u Šibence",
+       "direction2": "Mníšek p.Brdy,žel.zast.Rymaně"
+      },
+      {
+       "id": 320,
+       "name": "320",
+       "type": "bus",
+       "direction": "Mníšek p.Brdy,Stříbrná Lhota"
+      },
+      {
+       "id": 334,
+       "name": "334",
+       "type": "bus",
+       "direction": "Psáry"
+      },
+      {
+       "id": 961,
+       "name": "961",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Dobříš,nám."
+      }
+     ]
+    },
+    {
+     "id": "458/8",
+     "platform": "V",
+     "altIdosName": "Smíchovské nádraží (terminál BUS)",
+     "lat": 50.0597,
+     "lon": 14.4090166,
+     "jtskX": -744098.6,
+     "jtskY": -1045952.5,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z8P"
+     ],
+     "lines": [
+      {
+       "id": 105,
+       "name": "105",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 118,
+       "name": "118",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 124,
+       "name": "124",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 125,
+       "name": "125",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 172,
+       "name": "172",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 196,
+       "name": "196",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 197,
+       "name": "197",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 244,
+       "name": "244",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "458/9",
+     "platform": "E",
+     "altIdosName": "Smíchovské nádraží (terminál BUS)",
+     "lat": 50.05973,
+     "lon": 14.4091921,
+     "jtskX": -744085.75,
+     "jtskY": -1045951.06,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z9P"
+     ],
+     "lines": [
+      {
+       "id": 105,
+       "name": "105",
+       "type": "bus",
+       "direction": "Filmové ateliéry Barrandov"
+      },
+      {
+       "id": 125,
+       "name": "125",
+       "type": "bus",
+       "direction": "Skalka"
+      }
+     ]
+    },
+    {
+     "id": "458/10",
+     "platform": "F",
+     "altIdosName": "Smíchovské nádraží (terminál BUS)",
+     "lat": 50.0602,
+     "lon": 14.4091673,
+     "jtskX": -744080.4,
+     "jtskY": -1045898.94,
+     "zone": "P",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z10P"
+     ],
+     "lines": [
+      {
+       "id": 118,
+       "name": "118",
+       "type": "bus",
+       "direction": "Sídliště Spořilov"
+      },
+      {
+       "id": 124,
+       "name": "124",
+       "type": "bus",
+       "direction": "Želivského"
+      },
+      {
+       "id": 172,
+       "name": "172",
+       "type": "bus",
+       "direction": "Na Hvězdárně"
+      },
+      {
+       "id": 196,
+       "name": "196",
+       "type": "bus",
+       "direction": "Kačerov"
+      },
+      {
+       "id": 197,
+       "name": "197",
+       "type": "bus",
+       "direction": "Sídliště Písnice",
+       "direction2": "Roztyly"
+      },
+      {
+       "id": 244,
+       "name": "244",
+       "type": "bus",
+       "direction": "Sídliště Radotín"
+      }
+     ]
+    },
+    {
+     "id": "458/11",
+     "platform": "G",
+     "altIdosName": "Smíchovské nádraží (terminál BUS)",
+     "lat": 50.05996,
+     "lon": 14.4093723,
+     "jtskX": -744069.5,
+     "jtskY": -1045927.31,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z11P",
+      "U458Z11"
+     ],
+     "lines": [
+      {
+       "id": 129,
+       "name": "129",
+       "type": "bus",
+       "direction": "Baně"
+      },
+      {
+       "id": 190,
+       "name": "190",
+       "type": "bus",
+       "direction": "Na Beránku"
+      },
+      {
+       "id": 232,
+       "name": "232",
+       "type": "bus",
+       "direction": "Na Knížecí"
+      },
+      {
+       "id": 241,
+       "name": "241",
+       "type": "bus",
+       "direction": "Lipence"
+      },
+      {
+       "id": 318,
+       "name": "318",
+       "type": "bus",
+       "direction": "Jíloviště"
+      }
+     ]
+    },
+    {
+     "id": "458/12",
+     "platform": "I",
+     "altIdosName": "Smíchovské nádraží (terminál BUS)",
+     "lat": 50.05953,
+     "lon": 14.40941,
+     "jtskX": -744073.3,
+     "jtskY": -1045975.25,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z12"
+     ],
+     "lines": [
+      {
+       "id": 393,
+       "name": "393",
+       "type": "bus",
+       "direction": "Příbram,Drkolnov",
+       "direction2": "Příbram,Březové Hory"
+      },
+      {
+       "id": 407,
+       "name": "407",
+       "type": "bus",
+       "direction": "Písek,aut.nádr.",
+       "direction2": "Prachatice,aut.nádr."
+      },
+      {
+       "id": 416,
+       "name": "416",
+       "type": "bus",
+       "direction": "Sušice,nábřeží"
+      },
+      {
+       "id": 428,
+       "name": "428",
+       "type": "bus",
+       "direction": "Strakonice,aut.nádr.",
+       "direction2": "Vimperk,aut.nádr."
+      }
+     ]
+    },
+    {
+     "id": "458/13",
+     "platform": "J",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0618439,
+     "lon": 14.4094028,
+     "jtskX": -744038.75,
+     "jtskY": -1045720.13,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z13P",
+      "U458Z13"
+     ],
+     "lines": [
+      {
+       "id": 105,
+       "name": "105",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 118,
+       "name": "118",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 124,
+       "name": "124",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 125,
+       "name": "125",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 129,
+       "name": "129",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 172,
+       "name": "172",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 190,
+       "name": "190",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 196,
+       "name": "196",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 197,
+       "name": "197",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 232,
+       "name": "232",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 241,
+       "name": "241",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 244,
+       "name": "244",
+       "type": "bus",
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 314,
+       "name": "314",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 317,
+       "name": "317",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 318,
+       "name": "318",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 319,
+       "name": "319",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 320,
+       "name": "320",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 334,
+       "name": "334",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 338,
+       "name": "338",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 360,
+       "name": "360",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 361,
+       "name": "361",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 390,
+       "name": "390",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 392,
+       "name": "392",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 393,
+       "name": "393",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 395,
+       "name": "395",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 407,
+       "name": "407",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 416,
+       "name": "416",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 420,
+       "name": "420",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 428,
+       "name": "428",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 901,
+       "name": "901",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Anděl"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Letiště / Airport ✈"
+      },
+      {
+       "id": 914,
+       "name": "914",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 951,
+       "name": "951",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 961,
+       "name": "961",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      }
+     ]
+    },
+    {
+     "id": "458/16",
+     "platform": "H",
+     "altIdosName": "Smíchovské nádraží (terminál BUS)",
+     "lat": 50.05977,
+     "lon": 14.4093809,
+     "jtskX": -744071.8,
+     "jtskY": -1045948.75,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z16"
+     ],
+     "lines": [
+      {
+       "id": 392,
+       "name": "392",
+       "type": "bus",
+       "direction": "Dobříš,nám.",
+       "direction2": "Příbram,aut.nádr."
+      },
+      {
+       "id": 395,
+       "name": "395",
+       "type": "bus",
+       "direction": "Příbram,Drkolnov",
+       "direction2": "Příbram,Březové Hory"
+      },
+      {
+       "id": 420,
+       "name": "420",
+       "type": "bus",
+       "direction": "Dobříš,nám.",
+       "direction2": "Milevsko,aut.st."
+      }
+     ]
+    },
+    {
+     "id": "458/17",
+     "platform": "D",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0610924,
+     "lon": 14.4090748,
+     "jtskX": -744073.4,
+     "jtskY": -1045799.63,
+     "zone": "P,0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z17P",
+      "U458Z17"
+     ],
+     "lines": [
+      {
+       "id": 314,
+       "name": "314",
+       "type": "bus",
+       "direction": "Nová Ves p.Pleší",
+       "direction2": "Bratřínov"
+      },
+      {
+       "id": 338,
+       "name": "338",
+       "type": "bus",
+       "direction": "Hradištko,Pikovice,most",
+       "direction2": "Hradištko,zámek"
+      },
+      {
+       "id": 360,
+       "name": "360",
+       "type": "bus",
+       "direction": "Sedlčany,aut.st."
+      },
+      {
+       "id": 361,
+       "name": "361",
+       "type": "bus",
+       "direction": "Dobříš,nám.",
+       "direction2": "Nový Knín"
+      },
+      {
+       "id": 390,
+       "name": "390",
+       "type": "bus",
+       "direction": "Štěchovice,Třebenice",
+       "direction2": "Štěchovice"
+      },
+      {
+       "id": 901,
+       "name": "901",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Skalka",
+       "direction2": "Opatov"
+      },
+      {
+       "id": 907,
+       "name": "907",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Baně"
+      },
+      {
+       "id": 914,
+       "name": "914",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Vinoř"
+      },
+      {
+       "id": 951,
+       "name": "951",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Dobřichovice,pošta",
+       "direction2": "Dobřichovice,rozc.Karlík"
+      }
+     ]
+    },
+    {
+     "id": "458/101",
+     "platform": "M1",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0608139,
+     "lon": 14.4091082,
+     "jtskX": -744075.25,
+     "jtskY": -1045830.75,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U458Z101P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "458/102",
+     "platform": "M2",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0618,
+     "lon": 14.4091139,
+     "jtskX": -744059.938,
+     "jtskY": -1045722.5,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U458Z102P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "458/413",
+     "platform": "J",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0618439,
+     "lon": 14.4094028,
+     "jtskX": -744038.75,
+     "jtskY": -1045720.13,
+     "zone": "0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z413"
+     ],
+     "lines": [
+      {
+       "id": 2107,
+       "name": "XS7",
+       "type": "bus",
+       "direction": "Praha,Hlavní nádraží"
+      },
+      {
+       "id": 2116,
+       "name": "XR16",
+       "type": "bus",
+       "direction": "Praha,Hlavní nádraží"
+      },
+      {
+       "id": 2206,
+       "name": "XS6",
+       "type": "bus",
+       "direction": "Praha,Hlavní nádraží"
+      }
+     ]
+    },
+    {
+     "id": "458/421",
+     "platform": "N",
+     "altIdosName": "Smíchovské nádraží",
+     "lat": 50.0622025,
+     "lon": 14.4090643,
+     "jtskX": -744057.3,
+     "jtskY": -1045677.5,
+     "zone": "0",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U458Z421"
+     ],
+     "lines": [
+      {
+       "id": 2107,
+       "name": "XS7",
+       "type": "bus",
+       "direction": "Praha,Nádraží Radotín"
+      },
+      {
+       "id": 2107,
+       "name": "XS7",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 2116,
+       "name": "XR16",
+       "type": "bus",
+       "direction": "Beroun,autobusové nádraží"
+      },
+      {
+       "id": 2206,
+       "name": "XS6",
+       "type": "bus",
+       "direction": "Praha,Smíchovské nádraží",
+       "exitOnly": true
+      },
+      {
+       "id": 2206,
+       "name": "XS6",
+       "type": "bus",
+       "direction": "Beroun,autobusové nádraží",
+       "direction2": "Nučice,Na Krahulově"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stodůlky",
+   "districtCode": "AB",
+   "idosCategory": 301003,
+   "idosName": "Stodůlky",
+   "fullName": "Stodůlky",
+   "uniqueName": "Stodůlky",
+   "node": 1140,
+   "cis": 55274,
+   "avgLat": 50.0466423,
+   "avgLon": 14.307148,
+   "avgJtskX": -751523.75,
+   "avgJtskY": -1046390.75,
+   "municipality": "Praha",
+   "mainTrafficType": "metroB",
+   "stops": [
+    {
+     "id": "1140/1",
+     "platform": "A",
+     "altIdosName": "Stodůlky",
+     "lat": 50.0465355,
+     "lon": 14.3080168,
+     "jtskX": -751463.75,
+     "jtskY": -1046411.06,
+     "zone": "P,B",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1140Z1P",
+      "U1140Z1"
+     ],
+     "lines": [
+      {
+       "id": 130,
+       "name": "130",
+       "type": "bus",
+       "direction": "Zličín"
+      },
+      {
+       "id": 225,
+       "name": "225",
+       "type": "bus",
+       "direction": "Sídliště Na Dědině"
+      },
+      {
+       "id": 246,
+       "name": "246",
+       "type": "bus",
+       "direction": "Zličín"
+      },
+      {
+       "id": 418,
+       "name": "418",
+       "type": "bus",
+       "direction": "Praha,Stodůlky",
+       "exitOnly": true
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Řepy"
+      }
+     ]
+    },
+    {
+     "id": "1140/2",
+     "platform": "B",
+     "altIdosName": "Stodůlky",
+     "lat": 50.046627,
+     "lon": 14.3074961,
+     "jtskX": -751499.25,
+     "jtskY": -1046395.88,
+     "zone": "P,B",
+     "mainTrafficType": "bus",
+     "wheelchairAccess": "unknown",
+     "gtfsIds": [
+      "U1140Z2P",
+      "U1140Z2"
+     ],
+     "lines": [
+      {
+       "id": 130,
+       "name": "130",
+       "type": "bus",
+       "direction": "Řeporyjské náměstí",
+       "direction2": "Filmové ateliéry Barrandov"
+      },
+      {
+       "id": 225,
+       "name": "225",
+       "type": "bus",
+       "direction": "Velká Ohrada"
+      },
+      {
+       "id": 246,
+       "name": "246",
+       "type": "bus",
+       "direction": "Poliklinika Modřany"
+      },
+      {
+       "id": 394,
+       "name": "394",
+       "type": "bus",
+       "direction": "Praha,Nové Butovice"
+      },
+      {
+       "id": 418,
+       "name": "418",
+       "type": "bus",
+       "direction": "Jinočany,Logport"
+      },
+      {
+       "id": 904,
+       "name": "904",
+       "type": "bus",
+       "isNight": true,
+       "direction": "Sídliště Písnice"
+      }
+     ]
+    },
+    {
+     "id": "1140/101",
+     "platform": "M1",
+     "altIdosName": "Stodůlky",
+     "lat": 50.0466881,
+     "lon": 14.3058376,
+     "jtskX": -751616,
+     "jtskY": -1046372.69,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1140Z101P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Zličín"
+      }
+     ],
+     "isMetro": true
+    },
+    {
+     "id": "1140/102",
+     "platform": "M2",
+     "altIdosName": "Stodůlky",
+     "lat": 50.0467148,
+     "lon": 14.3072424,
+     "jtskX": -751515.938,
+     "jtskY": -1046383.38,
+     "zone": "P",
+     "mainTrafficType": "metroB",
+     "wheelchairAccess": "possible",
+     "gtfsIds": [
+      "U1140Z102P"
+     ],
+     "lines": [
+      {
+       "id": 992,
+       "name": "B",
+       "type": "metro",
+       "direction": "Černý Most"
+      }
+     ],
+     "isMetro": true
+    }
+   ]
+  }
+ ]
+}

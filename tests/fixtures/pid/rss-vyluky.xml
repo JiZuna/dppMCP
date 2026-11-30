@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+     xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+    >
+    <channel>
+        <title>Pražská integrovaná doprava - Výluky</title>
+        <atom:link href="https://pid.cz/feed/rss-vyluky/" rel="self" type="application/rss+xml" />
+        <link>https://pid.cz</link>
+        <description>Pražská integrovaná doprava (PID)</description>
+        <lastBuildDate></lastBuildDate>
+        <language></language>
+        <sy:updatePeriod>minutely</sy:updatePeriod>
+        <sy:updateFrequency>3</sy:updateFrequency>
+        <generator>https://wordpress.org/?v=7.1.5</generator>
+                                                                        <item>
+                <title>Nákladové nádraží Žižkov – Ohrada: dočasné přerušení provozu tramvají</title>
+                <link>https://pid.cz/zmena/nakladove-nadrazi-zizkov-ohrada-docasne-preruseni-provozu-tramvaji-232333-9/</link>
+                                <date>11.10. 00:00 - 18.12. 23:59</date>
+                <dateFrom>1791669600</dateFrom>
+                <dateTo>1797634740</dateTo>
+                <guid isPermaLink="false">102232333-9</guid>
+                <priority>1</priority>
+                <lines>
+                                            <line>5</line>
+                                            <line>7</line>
+                                            <line>9</line>
+                                            <line>10</line>
+                                            <line>11</line>
+                                            <line>95</line>
+                                            <line>98</line>
+                                            <line>133</line>
+                                            <line>908</line>
+                                            <line>909</line>
+                                    </lines>
+                                <pubDate>Tue, 29 Sep 2026 13:55:58 +0200</pubDate>
+                                <content:encoded><![CDATA[Linky: 5, 7, 9, 10, 11, 95, 98, 133, 908, 909<br><p>Z důvodu modernizace tramvajové trati dochází od neděle 11. 10. 2026 (přibližně od 00.00 hodin) do pátku 18. 12. 2026 k dočasnému přerušení provozu tramvají v úseku Nákladové nádraží Žižkov – Ohrada (v obou směrech). </p><h3>Změny tras tramvajových linek</h3><ul><li>Linka číslo <strong>5</strong> SLIVENEC … Jindřišská –<strong> Masarykovo nádraží – Bílá labuť – Těšnov – Vltavská – Dělnická – NÁDRAŽÍ HOLEŠOVICE</strong> – dále pokračuje jako linka 6 směr Kubánské náměstí</li><li>Linka číslo <strong>7</strong> KOTLÁŘKA … Želivského – OLŠANSKÉ HŘBITOVY – Flora – <strong>Olšanské náměstí – Hlavní nádraží – Masarykovo nádraží – BÍLÁ LABUŤ </strong>(vybrané spoje jen v trase Kotlářka – Olšanské hřbitovy)</li><li>Linka číslo <strong>9</strong> SÍDLIŠTĚ ŘEPY …<strong> NÁKLADOVÉ NÁDRAŽÍ ŽIŽKOV</strong> – dále pokračuje jako linka 10 směr Sídliště Řepy</li><li>Linka číslo <strong>10</strong> SÍDLIŠTĚ ŘEPY … Želivského – <strong>NÁKLADOVÉ NÁDRAŽÍ ŽIŽKOV</strong> – dále pokračuje jako linka 9 směr Sídliště Řepy</li><li>Linka číslo <strong>11</strong> SPOŘILOV … Želivského – <strong>Vinice – Depo Hostivař – ÚSTŘEDNÍ DÍLNY DP</strong></li><li>Linky číslo <strong>16</strong> a <strong>34</strong> zrušeny</li><li>Linka číslo <strong>95</strong> ÚSTŘEDNÍ DÍLNY DP … Nákladové nádraží Žižkov – <strong>Želivského – OLŠANSKÉ HŘBITOVY</strong></li><li>Linka číslo <strong>98</strong> SÍDLIŠTĚ ŘEPY … <strong>OLŠANSKÉ HŘBITOVY</strong></li></ul><h3>Zavedené tramvajové linky</h3><p><strong>denní provoz</strong></p><ul><li>Linka číslo <strong>30</strong> SÍDLIŠTĚ ĎÁBLICE – Kobylisy – Bulovka – Palmovka – Ohrada – SPOJOVACÍ </li><li>Linka číslo <strong>37</strong> LEHOVEC – Hloubětín – Nádraží Libeň – Balabenka – Palmovka – Ohrada – SPOJOVACÍ </li></ul><p><strong>noční provoz</strong></p><p>Linka číslo <strong>90</strong> VOZOVNA KOBYLISY – Kobylisy – Bulovka – Palmovka – Ohrada – SPOJOVACÍ </p><h3>Náhradní doprava</h3><ul><li>V denním provozu je zavedena náhradní autobusová doprava <strong>X9 </strong>v trase <em>Nákladové nádraží Žižkov – Biskupcova – Ohrada – Vozovna Žižkov. </em></li><li>V nočním provozu je zavedena náhradní autobusová doprava <strong>X95</strong> v trase <em>Nákladové nádraží Žižkov – Biskupcova – Ohrada – Vozovna Žižkov a X98 v trase Olšanské hřbitovy – Želivského – Nákladové nádraží Žižkov – Biskupcova – Ohrada – Vozovna Žižkov.</em></li><li>Zastávky linek náhradní autobusové dopravy <strong>X9</strong> a <strong>X95</strong> směr<strong> </strong>Vozovna Žižkov<ul><li><strong>Nákladové nádraží Žižkov – nástupní</strong>: v ulici Olšanské, přibližně 95 metrů před křižovatkou s ulicí Ke Kapslovně</li><li><strong>Nákladové nádraží Žižkov</strong>: v ulici Jana Želivského, přibližně 60 metrů za křižovatkou s ulicí Olšanskou</li><li><strong>Biskupcova </strong>(do 20. 11. 2026 4.30 hodin hodin a od 30. 11. 2026 přibližně 0:00 hodin): v ulici Jana Želivského, v zastávce určené pro náhradní dopravu</li><li><strong>Biskupcova</strong> (od 20. 11. 2026 4.30 hodin do 29. 11. 2026 přibližně 24.00 hodin): v ulici Jana Želivského, před křižovatkou s ulicí Jeseniovou</li><li><strong>Ohrada</strong>: v ulici Hartigově, v zastávce určené pro náhradní dopravu<ul><li>o víkendech<strong> 14. – 15. 11., 21. – 22. 11. a 28. – 29. 11. 2026, vždy od soboty 7:00 hod. do neděle 18:00 hod. v zastávce tramvají     </strong></li></ul></li><li><strong>Vozovna Žižkov – výstupní:</strong> v ulici Hartigově, přibližně 40 metrů za křižovatkou s ulicí Na Vápence</li></ul></li><li>Zastávky linek náhradní autobusové dopravy <strong>X9 </strong>a <strong>X95 </strong>směr Nákladové nádraží Žižkov<ul><li><strong>Vozovna Žižkov – nástupní</strong>: v ulici Na Vápence, u zastávky tramvají</li><li><strong>Ohrada</strong>: v ulici Hartigově, u zastávky tramvají<ul><li><strong>Ve středu 28.10. 2026 od 8.00 hodin do 15.30 hodin se zastávka přemísťuje do zastávky tramvají Ohrada.</strong></li></ul></li><li><strong>Ohrada</strong>: v ulici Hartigově, v zastávce autobusové linky číslo <strong>133</strong> směr Florenc (do 29. 11. 2026 přibližně 24.00 hodin)</li><li><strong>Biskupcova</strong>: v ulici Jana Želivského, v zastávce určené pro náhradní dopravu<ul><li>od <strong>9. 11. 2026 (přibližně 4.30 hodin) </strong>do<strong> 29. 11. 2026 (přibližně 24.00 hodin) </strong> ulici Jana Želivského, za křižovatkou s ulicí Jeseniovou</li></ul></li><li><strong>Nákladové nádraží Žižkov</strong>: v ulici Jana Želivského, u zastávky tramvají</li><li><strong>Nákladové nádraží Žižkov – výstupní</strong>: v ulici Olšanské, u zastávky tramvají</li></ul></li><li>Zastávky linky <strong>X98 </strong>směr Vozovna Žižkov<ul><li><strong>Olšanské hřbitovy – nástupní</strong>: v ulici Vinohradské, v zastávce určené pro náhradní dopravu</li><li><strong>Želivského:</strong> v ulici Vinohradské, u zastávky tramvají</li><li><strong>Želivského:</strong> v ulici Jana Želivského, v zastávce určené pro náhradní dopravu</li><li><strong>Nákladové nádraží Žižkov, Biskupcova, Ohrada a Vozovna Žižkov – výstupní</strong>: v zastávkách linky <strong>X95</strong></li></ul></li><li>Zastávky linky <strong>X98  </strong>směr Olšanské hřbitovy<ul><li><strong>Vozovna Žižkov – nástupní, Ohrada, Ohrada, Biskupcova, Nákladové nádraží Žižkov</strong>: v zastávkách linky <strong>X95</strong></li><li><strong>Mezi Hřbitovy</strong>: v ulici Jana Želivského, u zastávky tramvají </li><li><strong>Želivského</strong>: v ulici Vinohradské, v zastávce tramvají směr Flora</li><li><strong>Olšanské hřbitovy – výstupní</strong>: v ulici Vinohradské, u hlavního vstupu do hřbitovů</li></ul></li></ul><h3>Změny v zastávkách autobusů</h3><ul><li>Přemísťuje se zastávka <strong>Biskupcova </strong>pro linky 133, 908 a 909 v ulici Jana Želivského do zastávek náhradní dopravy:<ul><li>pro směr Basilejské náměstí do <strong>pondělí 9. 11. 2026 (přibližně 4.30 hodin) a od 30. 11. 2026 (přibližně 0:00 hodin)</strong></li><li>od <strong>pondělí 9. 11. 2026 (přibližně 4.30 hodin) </strong>do<strong> 29. 11. 2026 (přibližně 24.00 hodin) </strong>se zastávka <strong>Biskupcova </strong>pro směr Basilejské náměstí přemísťuje v ulici Jana Želivského za křižovatku s ulicí Jeseniovou</li><li>pro směr Ohrada do <strong>pátku 20. 11. 2026 (přibližně 4.30 hodin) a od 30. 11. 2026 (přibližně 0:00 hodin)</strong></li><li>od <strong>pátku 20. 11. 2026 (přibližně 4.30 hodin) </strong>do<strong> 29. 11. 2026 (přibližně 24.00 hodin)</strong> se zastávka <strong>Biskupcova </strong>pro směr Ohrada přemísťuje v ulici Jana Želivského před křižovatku s ulicí Jeseniovou</li><li>Od <strong>pondělí 9. 11. 2026 do 29. 11. 2026 </strong>se pro linku číslo <strong>133 </strong>zřizuje zastávka <strong>Ohrada </strong>(směr Florenc) v ulici Hartigově, před křižovatkou s ulicí Na Ohradě.</li></ul></li></ul><p><img src="https://golemgolemio.blob.core.windows.net/vymi-attachments/images/2026-10/389114ff-ae00-4e6a-b9fe-387063ad0aac/schema_k_opatreni_nnz_ohrada.png" alt="Schema_k_opatreni_NNZ_Ohrada.png" /></p><h3>Schéma provozu během opatření od 30. 11 2026</h3><p><img src="https://golemgolemio.blob.core.windows.net/vymi-attachments/images/2026-11/cdac1bc8-dd85-4b13-b08c-76b576d88417/schema_provozu_ohrada_od_30_11_26.png" alt="Schema_provozu_Ohrada_od_30_11_26.png" /></p><table><colgroup><col /></colgroup><tbody><tr><td><p><strong>Změny v dopravě a jízdních řádech přímo do vašeho e‑mailu. </strong><a href="https://www.dpp.cz/registrace"><strong>Přihlaste se k odběru informací</strong></a><strong>.</strong></p></td></tr></tbody></table><p><a href="https://www.dpp.cz/"><img src="https://www.dpp.cz/cs/data/2019/Loga%20DP/Horizont%C3%A1ln%C3%AD%20barevn%C3%A1%20varianta/DP_logo_horiz.png" alt="Obrázek" /></a></p><p><br /></p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Sulická: dočasná změna trasy a zastávek autobusů</title>
+                <link>https://pid.cz/zmena/sulicka-docasna-zmena-trasy-a-zastavek-autobusu-235926-9/</link>
+                                <date>25.11. 04:30 - 30.6. 23:59</date>
+                <dateFrom>1795577400</dateFrom>
+                <dateTo>1814392740</dateTo>
+                <guid isPermaLink="false">102235926-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>117</line>
+                                            <line>121</line>
+                                            <line>203</line>
+                                    </lines>
+                                <pubDate>Mon, 16 Nov 2026 10:16:38 +0100</pubDate>
+                                <content:encoded><![CDATA[Linky: 117, 121, 203<br><p>Z důvodu přeložky vodovodu a kanalizace v ulici Sulické a prací na metru D dochází od středy 25. 11. 2026 (od zahájení denního provozu) do středy 30. 6. 2027 (do ukončení denního provozu) k dočasné změně trasy a zastávek pro linku autobusů.</p><h3>Opatření pro linku číslo 121</h3><ul><li>Ve směru Poliklinika Budějovická je linka vedena do zastávky <strong>Višňová</strong> beze změny a dále ulicemi Pod Višňovkou, Matek, U Krčského nádraží, Vídeňská, Budějovická, V Podzámčí a Na Strži a dále po své trase.</li><li>Ve směru Nádraží Braník je linka vedena do zastávky <strong>Na Staré cestě</strong> beze změny a dále ulicemi Na Strži, V Podzámčí, Budějovická, Vídeňská, U Krčského nádraží, Matek a Pod Višňovkou a dále po své trase.</li><li>V obou směrech se ruší zastávka <strong>Nádraží Krč</strong>.</li><li>V obou směrech se mezi zastávkami Višňová a Na Staré cestě zřizují zastávky <strong>Nad Havlem</strong> (v ulici U Krčského nádraží, ve stálých zastávkách linky číslo 117), <strong>U Labutě</strong> (v ulici Vídeňské, v zastávkách linky číslo 106), <strong>Rosečská</strong> (v ulici V Podzámčí, ve stálých zastávkách linky číslo 117) a <strong>Nad Rybníky</strong> (v ulici V Podzámčí, ve stálých zastávkách linky číslo 117).</li></ul><h3>Opatření pro linky číslo 117 a 203</h3><p>Linky jsou v obou směrech vedeny z Nemocnice Krč přes zastávky <strong>U Labutě</strong> a <strong>Lísek </strong>na Polikliniku Budějovická.</p><table><colgroup><col /></colgroup><tbody><tr><td><p><strong>Změny v dopravě a jízdních řádech přímo do vašeho e‑mailu. </strong><a href="https://www.dpp.cz/registrace"><strong>Přihlaste se k odběru informací</strong></a><strong>.</strong></p></td></tr></tbody></table><p><a href="https://www.dpp.cz/"><img src="https://www.dpp.cz/cs/data/2019/Loga%20DP/Horizont%C3%A1ln%C3%AD%20barevn%C3%A1%20varianta/DP_logo_horiz.png" alt="Obrázek" /></a></p><p><br /></p><p><br /></p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Kladno; Sítenský most</title>
+                <link>https://pid.cz/zmena/kladno-sitensky-most-234520-9/</link>
+                                <date>16.11. 04:00 - do odvolání</date>
+                <dateFrom>1794798000</dateFrom>
+                <dateTo></dateTo>
+                <guid isPermaLink="false">102234520-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>300</line>
+                                            <line>306</line>
+                                            <line>307</line>
+                                            <line>322</line>
+                                            <line>324</line>
+                                            <line>330</line>
+                                            <line>399</line>
+                                            <line>616</line>
+                                            <line>624</line>
+                                            <line>630</line>
+                                            <line>X399</line>
+                                    </lines>
+                                <pubDate>Thu, 29 Oct 2026 09:14:23 +0100</pubDate>
+                                <content:encoded><![CDATA[Linky: 300, 306, 307, 322, 324, 330, 399, 616, 624, 630, X399<br><h3>od zahájení provozu dne 16.11.2026 (pondělí) do odvolání (předpoklad 2028)</h3><h2>300</h2><div class="highlight"><p>Vybrané spoje linky jsou <strong>ukončeny/výchozí</strong> v zastávce „<strong>Kladno,Energie</strong>“.</p></div><h4>Přesouvá se:</h4><ul><li>Kladno,Sítná<ul><li><strong>směr Praha</strong> do ulice Jaroslava Kociána za světelnou křižovatku</li><li><strong>směr Kladno,gymnasium</strong> do prostoru parkoviště před KD Kladno</li></ul></li></ul><h4>Zavádí se:</h4><ul><li>Kladno,Vašíčkova – obousměrně pro vybrané spoje</li><li>Kladno,Energie – obousměrně pro vybrané spoje</li></ul><h2>306, 307, 322, 324</h2><h4>Přesouvá se:</h4><ul><li>Kladno,Sítná<ul><li><strong>směr Praha</strong> do ulice Jaroslava Kociána za světelnou křižovatku</li><li><strong>směr Kladno,gymnasium</strong> do prostoru parkoviště před KD Kladno</li></ul></li></ul><h2>330</h2><h4>Zavádí se:</h4><ul><li>Kladno,Divadlo – obousměrně</li><li>Kladno,gymnasium – obousměrně</li><li>Kladno,nám.Svobody – obousměrně</li></ul><h2>399</h2><h4>Ruší se:</h4><ul><li>Kladno,Vašíčkova – obousměrně pro vybrané spoje</li><li>Kladno,Energie – obousměrně pro vybrané spoje</li><li>Kladno,u kostela – obousměrně</li><li>Kladno,žel.zast.město – obousměrně</li><li>Kladno,u nemocnice – obousměrně</li><li>Kladno,nám.Svobody – obousměrně</li></ul><h4>Zavádí se:</h4><ul><li>Kladno,autobusové nádraží – obousměrně</li><li>Kladno,nám.Svobody – obousměrně</li></ul><h4>Přesouvá se:</h4><ul><li>Kladno,Sítná <ul><li><strong>směr Praha</strong> do ulice Jaroslava Kociána za světelnou křižovatku</li><li><strong>směr Kladno,gymnasium</strong> do prostoru parkoviště před KD Kladno</li></ul></li></ul><h2>X399</h2><div class="highlight"><p>Expresní linka vedena z autobusového nádraží přes Rozdělov po D6 do Prahy.</p></div><h4>Zavádí se:</h4><ul><li>Kladno,autobusové nádraží</li><li>Kladno,gymnasium</li><li>Kladno,nám.Svobody</li><li>Kladno,u nemocnice</li><li>Kladno,žel.zast.město</li><li>Kladno,u kostela</li><li>Navigátorů</li><li>Divoká Šárka</li><li>Nádraží Veleslavín</li></ul><h2>616</h2><h4>Ruší se:</h4><ul><li>Kladno,Sítná – obousměrně</li></ul><h4>Přesouvá se:</h4><ul><li>Kladno,autobusové nádraží – výstupní ke sloupku 18, nástupní sloupek 3 (beze změny)</li></ul><h2>624</h2><h4>Ruší se:</h4><ul><li>Kladno,Sítná – obousměrně</li><li>Kladno,U Hvězdy – obousměrně</li></ul><h4>Zavádí se:</h4><ul><li>Kladno,Divadlo – obousměrně</li><li>Kladno,Školská – obousměrně</li><li>Kladno,Na Slovance – obousměrně</li></ul><h2>630</h2><h4>Ruší se:</h4><ul><li>Kladno,Sítná – obousměrně</li></ul><h4>Zavádí se:</h4><ul><li>Kladno,Vaníčkova – obousměrně</li></ul><p><br /></p><p><img src="https://golemgolemio.blob.core.windows.net/vymi-attachments/images/2026-10/e54c03bf-16f8-4bff-afe7-9a52c2948ae8/1266-26_vyveska-_sitensky_most_linky_300_306_307_322_324_330_399_616_624_630_x399_-_zahajeni-1.png" alt="1266-26 Vývěska- Sítenský most (linky 300,306,307,322,324,330,399,616,624,630,X399) - zahájení-1.png" /></p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Obratiště Zvonařka: dočasné přerušení provozu tramvají</title>
+                <link>https://pid.cz/zmena/obratiste-zvonarka-docasne-preruseni-provozu-tramvaji-234614-9/</link>
+                                <date>2.11. 04:30 - do odvolání</date>
+                <dateFrom>1793590200</dateFrom>
+                <dateTo></dateTo>
+                <guid isPermaLink="false">102234614-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>13</line>
+                                    </lines>
+                                <pubDate>Fri, 30 Oct 2026 13:35:38 +0100</pubDate>
+                                <content:encoded><![CDATA[Linky: 13<br><p>Z důvodu pokračujících prací na odstranění havárie inženýrských sítí je od pondělí 2. 11. 2026 do odvolání mimo provoz obratiště Zvonařka.</p><h3>Změny tras tramvajových linek</h3><p>Linka číslo <strong>13 </strong>OLŠANSKÉ HŘBITOVY ... Bruselská – <strong>Nuselské schody – Otakarova – NÁMĚSTÍ BRATŘÍ SYNKŮ</strong> (výstupní v ulici Na Zámecké, nástupní v obratišti)</p><h4>Náhradní doprava není zavedena.</h4><p><br /></p><table><colgroup><col /></colgroup><tbody><tr><td><p><strong>Změny v dopravě a jízdních řádech přímo do vašeho e‑mailu. </strong><a href="https://www.dpp.cz/registrace"><strong>Přihlaste se k odběru informací</strong></a><strong>.</strong></p></td></tr></tbody></table><p><a href="https://www.dpp.cz/"><img src="https://www.dpp.cz/cs/data/2019/Loga%20DP/Horizont%C3%A1ln%C3%AD%20barevn%C3%A1%20varianta/DP_logo_horiz.png" alt="Obrázek" /></a></p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Kudrnova: dočasné přemístění zastávky</title>
+                <link>https://pid.cz/zmena/kudrnova-docasne-premisteni-zastavky-231177-9/</link>
+                                <date>6.10. 04:30 - do odvolání</date>
+                <dateFrom>1791253800</dateFrom>
+                <dateTo></dateTo>
+                <guid isPermaLink="false">102231177-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>167</line>
+                                    </lines>
+                                <pubDate>Mon, 21 Sep 2026 11:56:05 +0200</pubDate>
+                                <content:encoded><![CDATA[Linky: 167<br><p>Z důvodu stavebních prací v prostoru zastávky dochází od pondělí 6. 10. 2025 (od zahájení denního provozu) do odvolání (přibližně 1 rok) k dočasnému přemístění zastávky Kudrnova pro autobusovou linku.</p><p>Ve směru Nemocnice Motol se přemisťuje zastávka <strong>Kudrnova</strong>, a to v ulici V Úvalu o přibližně 80 metrů proti směru jízdy, před křižovatku s ulicí Kudrnova, před přechod pro chodce.</p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Jeneč,nádraží</title>
+                <link>https://pid.cz/zmena/jenecnarazi-230799-9/</link>
+                                <date>21.9. 04:00 - 31.12. 23:59</date>
+                <dateFrom>1789956000</dateFrom>
+                <dateTo>1861916340</dateTo>
+                <guid isPermaLink="false">102230799-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>306</line>
+                                    </lines>
+                                <pubDate>Thu, 17 Sep 2026 09:03:20 +0200</pubDate>
+                                <content:encoded><![CDATA[Linky: 306<br><h3>od zahájení provozu dne 21.9.2026 do ukončení provozu dne 31.12.2028</h3><h4>Ruší se:</h4><ul><li>Jeneč, nádraží – v obou směrech</li></ul><p>Linka je provozována po pravidelných variantách vedoucích mimo zastávku „Jeneč, nádraží“. </p><p><strong>Přestup cestujících na vlak je možný v zastávce „Jeneč, komerční zóna“ po osvětleném chodníku.</strong></p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Kamenný Přívoz</title>
+                <link>https://pid.cz/zmena/kamenny-privoz-226848-9/</link>
+                                <date>17.8. 04:00 - 3.1. 23:59</date>
+                <dateFrom>1786932000</dateFrom>
+                <dateTo>1799017140</dateTo>
+                <guid isPermaLink="false">102226848-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>332</line>
+                                            <line>752</line>
+                                            <line>753</line>
+                                    </lines>
+                                <pubDate>Tue, 11 Aug 2026 11:33:45 +0200</pubDate>
+                                <content:encoded><![CDATA[Linky: 332, 752, 753<br><h3><u>3. etapa</u> od zahájení provozu 28. září 2026 (pondělí) do 3. ledna 2027 (neděle)</h3><h2><a href="http://pid.cz/linka/332" rel="noopener noreferrer"><strong>332</strong></a></h2><p><strong>Změna trasy: </strong></p><p>Praha, Budějovická -...- Kamenný Přívoz - Kamenný Přívoz, žel.st. - Kamenný Přívoz, Kamenný Újezdec - Krhanice, Prosečnice - Krhanice, Lom - Lešany -...- Neveklov</p><h4>Ruší se:</h4><ul><li><strong>Lešany, Nová Ves, Rozc.</strong></li><li><strong>Kamenný Přívoz, Kašparka</strong></li></ul><h4>Zřizuje se:</h4><ul><li><strong>Kamenný Přívoz,Žel.st. </strong></li><li><strong>Kamenný Přívoz,Kamenný Újezdec </strong></li><li><strong>Krhanice,Prosečnice </strong></li><li><strong>Krhanice,Lom </strong></li><li><strong>Krhanice,most</strong> - obousměrně v bývalých zastávkách před mostem v Krhanicích na silnici od Lešan - <strong>od 6. ledna 2025</strong></li></ul><h2><a href="http://pid.cz/linka/752" rel="noopener noreferrer"><strong>752</strong></a></h2><p><strong>Změna trasy: </strong></p><p>Benešov, Terminál -...- Krhanice, K Žel.st. - Krhanice, Lom - Krhanice, Prosečnice - Kamenný Přívoz, Kamenný Újezdec - Kamenný Přívoz, žel.st. - Kamenný Přívoz -...- Jílové u Prahy, náměstí</p><h4>Ruší se:</h4><ul><li><strong>Kamenný Přívoz, Pošta</strong></li><li><strong>Kamenný Přívoz, Hostěradice, Dom.důch.</strong></li><li><strong>Kamenný Přívoz, Hostěradice</strong></li></ul><h2><a href="http://pid.cz/linka/753" rel="noopener noreferrer"><strong>753</strong></a></h2><p><strong>Změna trasy</strong>: </p><p>Neveklov -…- Netvořice – Lešany, Nová Ves, rozc. – Kamenný Přívoz, Kašparka – Kamenný Přívoz, Pošta – Kamenný Přívoz, Hostěradice, Dom.důch. – Kamenný Přívoz, Hostěradice – Kamenný Přívoz, Hostěradice, Dom.důch. – Kamenný Přívoz, Pošta – Kamenný Přívoz, Kašparka – Lešany, Nová Ves, rozc. – Lešany -…- Benešov, Terminál</p><h4>Zřizuje se na vybraných spojích:</h4><ul><li><strong>Lešany, Nová Ves, Rozc.</strong></li><li><strong>Kamenný Přívoz, Kašparka</strong></li><li><strong>Kamenný Přívoz, Pošta</strong></li><li><strong>Kamenný Přívoz, Hostěradice, Dom.důch.</strong></li><li><strong>Kamenný Přívoz, Hostěradice</strong></li></ul><p><br /></p><p><img src="https://golemgolemio.blob.core.windows.net/vymi-attachments/images/2026-09/473db050-ef8c-41b9-affb-eb290e7e8ebe/1085-26_kamenny-privoz-va%C2%BDva_ska-1.png" alt="1085-26_Kamenny-Privoz-vývěska-1.png" /></p><p><br /></p><h3><u>2. etapa</u> od 7. září 2026 do 27. září 2026 (neděle)</h3><h2><a href="http://pid.cz/linka/332" rel="noopener noreferrer">332</a><a href="http://pid.cz/linka/332" rel="noopener noreferrer"> </a></h2><h4>(beze změny oproti předchozím datům)</h4><ul><li>Linka 332 rozdělena na dvě větve <ul><li>Praha – Jílové u Prahy,Borek; <u><em>do Borku pouze vybrané spoje</em></u> </li><li>Neveklov – Týnec nad Sázavou</li></ul></li></ul><h2><a href="http://pid.cz/linka/x332" rel="noopener noreferrer">X332</a></h2><ul><li>Zřizuje se výluková linka X332 Kamenný Přívoz – Jílové u Prahy</li><li><u><strong>Od 1.9.</strong></u><strong> vybrané spoje vedeny až do Krhanic ke škole nebo železniční stanici.</strong></li><li><strong>Od 7.9.</strong> přidán spoj v 7:10 z Jílového<ul><li><strong>Drobná časová úprava spojů. Sledujte JŘ.</strong></li></ul></li></ul><h2><a href="http://pid.cz/linka/488" rel="noopener noreferrer">488</a></h2><ul><li><strong>Od 7.9.</strong> zajíždí vybrané spoje v pracovní dny do Hostěradic, místo linky 753.<ul><li>Zajišťuje tím s přestupem spojení do Prahy a Jílového přes Štěchovice a Davli.<ul><li><strong>Dochází tím u těchto spojů k dřívějším odjezdům ze Štěchovic. </strong></li></ul></li></ul></li></ul><h2><a href="http://pid.cz/linka/752" rel="noopener noreferrer">752</a></h2><h4>(beze změny oproti předchozím datům)</h4><ul><li>Linka 752 zkrácena do zast. Kamenný Přívoz,žel.st. (přesunuta před Prefu)</li></ul><h4>Přemisťuje se:</h4><ul><li>Kamenný Přívoz, žel.st.<ul><li>První stanoviště na obratišti cca 300m od žel.st.</li><li>Druhé stanoviště cca 50 m od původních umístění a to za rohem ve směru k žel.st.</li></ul></li></ul><p><img src="https://golemgolemio.blob.core.windows.net/vymi-attachments/images/b8573016-3732-40a0-b81f-29a192cb7dda.png" alt="0835d2zm-26-Kamenný Přívoz - most - vývěskaB5-1.png" /></p><p><br /></p><h3><u>1. etapa</u> od zahájení provozu dne 17. srpna 2026 do ukončení provozu dne 6. září 2026</h3><h4>1. etapa omezení v souvislosti s výstavbou nového mostu přes Sázavu</h4><h2><a href="https://pid.cz/zastavkove-jizdni-rady/?cid=332&amp;from=1786917600&amp;type=busreg" rel="noopener noreferrer">332</a></h2><ul><li>Linka 332 rozdělena na dvě větve <ul><li>Praha – Jílové u Prahy,Borek; <u><em>do Borku pouze vybrané spoje</em></u> </li><li>Neveklov – Týnec nad Sázavou</li></ul></li></ul><h2><a href="https://pid.cz/zastavkove-jizdni-rady/?cid=752&amp;from=1786917600&amp;type=busreg" rel="noopener noreferrer">752</a></h2><ul><li>Linka 752 zkrácena do zast. Kamenný Přívoz,žel.st. (přesunuta před Prefu)</li></ul><h4>Přemisťuje se:</h4><ul><li>Kamenný Přívoz, žel.st.<ul><li>První stanoviště na obratišti cca 300m od žel.st.</li><li>Druhé stanoviště cca 50 m od původních umístění a to za rohem ve směru k žel.st.</li></ul></li></ul><h2><a href="https://pid.cz/zastavkove-jizdni-rady/?cid=753&amp;from=1782856800&amp;type=busreg" rel="noopener noreferrer">753</a></h2><ul><li>Linka 753 vybrané spoje vedeny do Hostěradic jako nyní</li></ul><h2><a href="https://pid.cz/zastavkove-jizdni-rady/?cid=2032&amp;from=1786917600&amp;type=nahrad" rel="noopener noreferrer">X332</a></h2><ul><li>Zřizuje se výluková linka X332 Kamenný Přívoz – Jílové u Prahy</li><li><u><strong>Od 1.9.</strong></u><strong> vybrané spoje vedeny až do Krhanic ke škole nebo železniční stanici.</strong></li></ul><p><br /></p><div class="highlight"><p>Od 1.9. dojde k úpravě spojů v souvislosti se zahájením školního roku. Konkrétní úpravy budou upřesněny.</p></div><p><br /></p><p><img src="https://golemgolemio.blob.core.windows.net/vymi-attachments/images/d9f61d62-8f78-43ae-8c49-7078846892f7.png" alt="0835-26-Kamenný Přívoz - most-I_B5-1.png" /></p><p><br /></p><p><br /></p>]]></content:encoded>
+
+            </item>
+<item>
+                <title>Hlavní nádraží: dočasná změna trasy a zastávek autobusů</title>
+                <link>https://pid.cz/zmena/hlavni-nadrazi-docasna-zmena-trasy-a-zastavek-autobusu-231214-9/</link>
+                                <date>3.8. 05:00 - do odvolání</date>
+                <dateFrom>1785726000</dateFrom>
+                <dateTo></dateTo>
+                <guid isPermaLink="false">102231214-9</guid>
+                <priority>2</priority>
+                <lines>
+                                            <line>905</line>
+                                            <line>907</line>
+                                            <line>908</line>
+                                            <line>911</line>
+                                            <line>AE</line>
+                                    </lines>
+                                <pubDate>Mon, 21 Sep 2026 11:56:06 +0200</pubDate>
+                                <content:encoded><![CDATA[Linky: 905, 907, 908, 911, AE<br><p>Z důvodu rekonstrukce komunikace v ulici Wilsonově před budovou hlavního nádraží dochází od pondělí 3. 8. 2026 (od přibližně 5.00 hodin) do odvolání (předpoklad listopad 2026) k dočasné změně trasy a zastávek pro linky autobusů.</p><h3>Opatření pro linku Airport Express</h3><h4>Změna trasy</h4><ul><li>Ve směru <strong>Hlavní nádraží</strong> je linka vedena do ulice Wilsonovy po své trase a dále ulicemi Wilsonova, Politických vězňů a Opletalova do výstupní zastávky <strong>Hlavní nádraží</strong>.</li><li>Ve směru Letiště je linka (ve variantě A) vedena z ulice Opletalovy ulicemi Hybernská a Havlíčkova a dále po své trase.</li><li><ul><li>Varianta B: Linka je vedena z ulice Opletalovy přes Senovážné náměstí, ulicemi Dlážděná, Havlíčkova a dále po své trase.</li><li>Varianta C: Linka je vedena z ulice Opletalovy ulicemi Hybernská, Wilsonova a dále po své trase.</li></ul></li></ul><h4>Změna zastávek</h4><ul><li>Ruší se nástupní zastávka <strong>Hlavní nádraží</strong> v ulici Wilsonově, v úrovni nároží vstupní části Fantovy budovy.</li><li>Ruší se výstupní zastávka <strong>Hlavní nádraží</strong> v ulici Wilsonově, na stropě odbavovací haly ČD.</li><li>Zřizuje se nástupní zastávka <strong>Hlavní nádraží</strong> v ulici Opletalově, přibližně 65 metrů za křižovatkou s ulicí Jeruzalémskou.</li><li>Zřizuje se výstupní zastávka <strong>Hlavní nádraží</strong> v ulici Opletalově, přibližně 50 metrů za křižovatkou s ulicí Jeruzalémskou.</li></ul><h3>Opatření pro linky číslo 905, 907, 908 a 911</h3><h4>Změna trasy</h4><ul><li>Ve směru Muzeum jsou linky vedeny do zastávky <strong>Masarykovo nádraží</strong> a dále ulicemi Havlíčkova, Hybernská, Opletalova, Politických vězňů a Wilsonova a dále po svých trasách.</li><li>Ve směru Masarykovo nádraží se trasy linek nemění.</li></ul><h4>Změna zastávek</h4><ul><li>Ve směru Muzeum se přemisťuje zastávka <strong>Hlavní nádraží</strong>, a to z ulice Wilsonovy do ulice Opletalovy, přibližně 20 metrů za křižovatku s ulicí Jeruzalémskou.</li><li>Ve směru Masarykovo nádraží se přemisťuje zastávka <strong>Hlavní nádraží</strong>, a to v ulici Wilsonově přibližně o 220 metrů proti směru jízdy ke sloupu veřejného osvětlení.</li></ul>]]></content:encoded>
+
+            </item>
+</channel>
+</rss>
