@@ -32,6 +32,7 @@ const SkupinaSchema = z.object({
   uniqueName: z.string().max(200).optional(),
   municipality: z.string().max(200).optional(),
   node: z.number(),
+  cis: z.number().optional(),
   avgLat: z.number(),
   avgLon: z.number(),
   stops: z.array(StopSchema),
@@ -42,6 +43,8 @@ export interface Skupina {
   nazev: string;
   obec: string | null;
   uzel: number;
+  /** Číslo CIS (celostátní informační systém); přestupní tablo podle něj hledá vlaky */
+  cis: number | null;
   lat: number;
   lon: number;
   gtfsIds: string[];
@@ -170,6 +173,7 @@ export class StopsRegistry {
         nazev,
         obec: s.municipality ?? null,
         uzel: s.node,
+        cis: s.cis ?? null,
         lat: s.avgLat,
         lon: s.avgLon,
         gtfsIds,

@@ -1,7 +1,8 @@
 import { z } from "zod";
 import type { Kontext } from "../context.js";
 import { DppError } from "../errors.js";
-import type { JizdniRad } from "../raptor/model.js";
+import { zastaveniSpoje, type JizdniRad } from "../raptor/model.js";
+import { nacistRealtime, odhadySpoje, type RealtimeData } from "../realtime.js";
 import type { Router, Spojeni } from "../raptor/router.js";
 import { normalizovat } from "../text.js";
 import { datumPrahy, doPrahy, zacatekDneGtfs } from "../time.js";
@@ -16,10 +17,16 @@ const Usek = z.discriminatedUnion("typ", [
     linka: z.string(),
     typ_vozidla: TypVozidla,
     cil: z.string().describe("Cílová zastávka spoje (z jízdního řádu)"),
+    trip_id: z.string().describe("Pro sledování spoje přes get_trip a get_transfers"),
     z: ZastRef,
     do: ZastRef,
-    odjezd: IsoCas,
-    prijezd: IsoCas,
+    odjezd: IsoCas.describe("Podle jízdního řádu"),
+    prijezd: IsoCas.describe("Podle jízdního řádu"),
+    odjezd_odhad: IsoCas.nullable().describe("Jízdní řád + zpoždění z živých dat; null = živá data nejsou"),
+    prijezd_odhad: IsoCas.nullable(),
+    zpozdeni_odjezd_s: z.number().nullable(),
+    zpozdeni_prijezd_s: z.number().nullable(),
+    zruseno: z.boolean().describe("Spoj je podle živých dat zrušený nebo nástupní či výstupní zastávku vynechá"),
     zastavek: z.number().int(),
   }),
   z.object({ typ: z.literal("pesky"), z: ZastRef, do: ZastRef, minut: z.number().int() }),
@@ -28,21 +35,31 @@ const Usek = z.discriminatedUnion("typ", [
 const Spoj = z.object({
   odjezd: IsoCas,
   prijezd: IsoCas,
+  prijezd_odhad: IsoCas.nullable().describe("Příjezd podle živých dat; null = živá data k poslední jízdě nejsou"),
   doba_min: z.number().int(),
   prestupu: z.number().int(),
+  zruseno: z.boolean().describe("Některá jízda je podle živých dat zrušená: spojení nejde použít"),
+  ohrozene_prestupy: z
+    .array(z.object({ zastavka: z.string(), rezerva_s: z.number().int().describe("Záporná = přestup se podle odhadu nestihne") }))
+    .describe("Přestupy, které se podle živých dat nestihnou"),
   useky: z.array(Usek),
 });
 
 /** Kolik minut po čase odjezdu se ještě hledají další varianty. */
 const OKNO_S = 90 * 60;
 const MAX_KOL = 6;
+/** Živá data mají smysl jen pro cesty kolem současnosti (feed obsahuje spoje, které jedou nebo brzy vyjedou). */
+const REALTIME_DOZADU_MS = 2 * 3600_000;
+const REALTIME_DOPREDU_MS = 3 * 3600_000;
 
 export const planJourney = nastroj({
   name: "plan_journey",
   description:
     "Vyhledá spojení PID podle jízdního řádu (GTFS PID, vlastní výpočet RAPTOR). Odkud a kam jako název zastávky nebo GTFS id. " +
     "avoid_lines a avoid_stops vyloučí linky a zastávky (např. dotčené mimořádností z get_disruptions). " +
-    "Počítá podle jízdního řádu: zpoždění, zrušené spoje ani mimořádnosti sám nezohledňuje (realtime: false). " +
+    "Spojení hledá podle jízdního řádu. Pro cesty kolem současnosti k nim přidá živá data (realtime: true): odhady odjezdů a příjezdů, " +
+    "zrušené jízdy (zruseno) a přestupy, které se kvůli zpoždění nestihnou (ohrozene_prestupy). Podle živých dat ale spojení nepřepočítává: " +
+    "při zrušené jízdě nebo ohroženém přestupu je potřeba hledat znovu, s pozdějším depart_at nebo s avoid_lines. Mimořádnosti nezohledňuje. " +
     "První dotaz po startu nebo po nové verzi dat může trvat desítky sekund (stažení a příprava jízdního řádu).",
   vstup: z
     .object({
@@ -63,7 +80,7 @@ export const planJourney = nastroj({
     vyloucene_zastavky: z.array(z.string()).describe("GTFS id vyloučených zastávek"),
     datum_jizdniho_radu: z.string(),
     verze_dat: z.string(),
-    realtime: z.literal(false),
+    realtime: z.boolean().describe("true = spojení obsahují živá data; false = jen jízdní řád (cesta daleko od současnosti nebo živá data nedostupná)"),
   }),
   anotace: { title: "Vyhledání spojení PID", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   async spustit(args, ctx) {
@@ -110,40 +127,118 @@ export const planJourney = nastroj({
       vyloucitZastavky,
     }).slice(0, args.max_results);
 
+    // Živá data jen pro cesty kolem současnosti; když nejsou k dispozici, výsledek je jen podle jízdního řádu.
+    const tedMs = ctx.now().getTime();
+    const rt = cas.getTime() >= tedMs - REALTIME_DOZADU_MS && cas.getTime() <= tedMs + REALTIME_DOPREDU_MS ? await nacistRealtime(ctx).catch(() => null) : null;
+
     const iso = (s: number) => doPrahy(new Date(zacatek + s * 1000));
     const ref = (s: number) => ({ id: jr.zastId[s]!, nazev: jr.zastNazev[s]! });
     return {
       z: { nazev: odkud.nazev, gtfs_ids: odkud.indexy.map((i) => jr.zastId[i]!) },
       do: { nazev: kam.nazev, gtfs_ids: kam.indexy.map((i) => jr.zastId[i]!) },
-      spojeni: nalezena.map((sp) => ({
-        odjezd: iso(sp.odjezd),
-        prijezd: iso(sp.prijezd),
-        doba_min: Math.round((sp.prijezd - sp.odjezd) / 60),
-        prestupu: Math.max(0, sp.jizd - 1),
-        useky: sp.useky.map((u) =>
-          u.typ === "jizda"
-            ? {
-                typ: "jizda" as const,
-                linka: jr.linkaNazev[u.linka]!,
-                typ_vozidla: typVozidla(jr.linkaTyp[u.linka]),
-                cil: jr.spojCil[u.spoj] ?? "",
-                z: ref(u.z),
-                do: ref(u.do),
-                odjezd: iso(u.odjezd),
-                prijezd: iso(u.prijezd),
-                zastavek: u.zastavek,
-              }
-            : { typ: "pesky" as const, z: ref(u.z), do: ref(u.do), minut: Math.max(1, Math.ceil(u.doba / 60)) },
-        ),
-      })),
+      spojeni: nalezena.map((sp) => {
+        const zive = sp.useky.map((u) => (u.typ === "jizda" && rt ? ziveUdajeJizdy(jr, rt, zacatek, u) : null));
+        const useky = sp.useky.map((u, i) => {
+          if (u.typ === "pesky") return { typ: "pesky" as const, z: ref(u.z), do: ref(u.do), minut: Math.max(1, Math.ceil(u.doba / 60)) };
+          const r = zive[i];
+          return {
+            typ: "jizda" as const,
+            linka: jr.linkaNazev[u.linka]!,
+            typ_vozidla: typVozidla(jr.linkaTyp[u.linka]),
+            cil: jr.spojCil[u.spoj] ?? "",
+            trip_id: jr.spojId[u.spoj]!,
+            z: ref(u.z),
+            do: ref(u.do),
+            odjezd: iso(u.odjezd),
+            prijezd: iso(u.prijezd),
+            odjezd_odhad: r?.odjezd != null ? iso(u.odjezd + r.odjezd) : null,
+            prijezd_odhad: r?.prijezd != null ? iso(u.prijezd + r.prijezd) : null,
+            zpozdeni_odjezd_s: r?.odjezd ?? null,
+            zpozdeni_prijezd_s: r?.prijezd ?? null,
+            zruseno: r?.zruseno ?? false,
+            zastavek: u.zastavek,
+          };
+        });
+        const posledni = sp.useky.findLastIndex((u) => u.typ === "jizda");
+        const zpozdeniCile = posledni >= 0 ? (zive[posledni]?.prijezd ?? null) : null;
+        return {
+          odjezd: iso(sp.odjezd),
+          prijezd: iso(sp.prijezd),
+          prijezd_odhad: zpozdeniCile === null ? null : iso(sp.prijezd + zpozdeniCile),
+          doba_min: Math.round((sp.prijezd - sp.odjezd) / 60),
+          prestupu: Math.max(0, sp.jizd - 1),
+          zruseno: zive.some((r) => r?.zruseno),
+          ohrozene_prestupy: ohrozenePrestupy(jr, sp.useky, zive),
+          useky,
+        };
+      }),
       vyloucene_linky: [...new Set(nazvyLinek)],
       vyloucene_zastavky: [...vyloucitZastavky].map((i) => jr.zastId[i]!),
       datum_jizdniho_radu: datum,
       verze_dat: jr.verzeDat,
-      realtime: false as const,
+      realtime: rt !== null,
     };
   },
 });
+
+type Jizda = Extract<Spojeni["useky"][number], { typ: "jizda" }>;
+
+interface ZiveUdaje {
+  /** Zpoždění v sekundách na nástupní (odjezd) a výstupní (příjezd) zastávce; null = neznámé */
+  odjezd: number | null;
+  prijezd: number | null;
+  zruseno: boolean;
+}
+
+/** Živá data jedné jízdy: zpoždění na nástupní a výstupní zastávce, zrušení nebo vynechání zastávky. */
+function ziveUdajeJizdy(jr: JizdniRad, rt: RealtimeData, zacatek: number, u: Jizda): ZiveUdaje | null {
+  const zs = zastaveniSpoje(jr, u.spoj);
+  const r = rt.najit(jr.spojId[u.spoj]!, zacatek + zs[0]!.odjezd * 1000);
+  if (!r) return null;
+  const odhady = odhadySpoje(
+    r,
+    zs.map((x) => jr.zastId[x.zast]!),
+    zs.map((x) => zacatek + x.prijezd * 1000),
+    zs.map((x) => zacatek + x.odjezd * 1000),
+  );
+  const nastup = odhady[u.pozZ];
+  const vystup = odhady[u.pozDo];
+  return {
+    odjezd: nastup?.odjezd ?? null,
+    prijezd: vystup?.prijezd ?? null,
+    zruseno: r.zruseno || (nastup?.preskoceno ?? false) || (vystup?.preskoceno ?? false),
+  };
+}
+
+/**
+ * Přestupy, které se podle živých dat nestihnou: odhad odjezdu další jízdy minus odhad příjezdu předchozí
+ * minus potřebný čas (pěší přesun, jinak minimální čas přestupu na zastávce, stejně jako při hledání).
+ * Chybějící zpoždění se bere jako jízda podle plánu; bez živých dat k oběma jízdám se přestup nehodnotí.
+ */
+function ohrozenePrestupy(jr: JizdniRad, useky: Spojeni["useky"], zive: (ZiveUdaje | null)[]): { zastavka: string; rezerva_s: number }[] {
+  const out: { zastavka: string; rezerva_s: number }[] = [];
+  let predchozi = -1;
+  let chuze = 0;
+  useky.forEach((u, i) => {
+    if (u.typ === "pesky") {
+      chuze += u.doba;
+      return;
+    }
+    if (predchozi >= 0) {
+      const a = useky[predchozi] as Jizda;
+      const ra = zive[predchozi];
+      const rb = zive[i];
+      if (ra || rb) {
+        const potreba = chuze > 0 ? chuze : jr.zastZmena[a.do]!;
+        const rezerva = u.odjezd + (rb?.odjezd ?? 0) - (a.prijezd + (ra?.prijezd ?? 0)) - potreba;
+        if (rezerva < 0) out.push({ zastavka: jr.zastNazev[u.z]!, rezerva_s: rezerva });
+      }
+    }
+    predchozi = i;
+    chuze = 0;
+  });
+  return out;
+}
 
 /** Více variant: opakovaný dotaz s pozdějším odjezdem, odstranění duplicit a dominovaných spojení. */
 export function hledatVarianty(router: Router, dotaz: Parameters<Router["hledat"]>[0]): Spojeni[] {

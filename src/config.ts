@@ -40,6 +40,7 @@ const SouborSchema = z
         departures: z.number().int().min(5).max(600),
         vehicles: z.number().int().min(5).max(600),
         disruptions: z.number().int().min(10).max(3600),
+        trip_updates: z.number().int().min(10).max(600),
         stops: z.number().int().min(3600).max(7 * 86400),
       })
       .strict(),

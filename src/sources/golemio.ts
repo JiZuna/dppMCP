@@ -69,6 +69,74 @@ const PolohaSchema = z.object({
 export const PolohyOdpovedSchema = z.object({ features: z.array(PolohaSchema) });
 export type GolemioPoloha = z.infer<typeof PolohaSchema>;
 
+// --- Detail spoje /v2/vehiclepositions/{gtfsTripId} ---
+// Jen aktuální poloha. includePositions (historie poloh) se neposílá: testovací prostředí s ním vrací 404 a historii nepotřebujeme.
+const ZastavkaDetailuSchema = z
+  .object({ id: z.string().max(40).nullable().optional(), sequence: z.number().nullable().optional() })
+  .nullable()
+  .optional();
+const DetailSpojeSchema = z.object({
+  geometry: z.object({ coordinates: z.tuple([z.number().nullable(), z.number().nullable()]) }).nullable().optional(),
+  properties: z.object({
+    trip: z.object({
+      gtfs: z.object({
+        route_id: z.string().max(20).nullable().optional(),
+        route_short_name: z.string().max(20).nullable().optional(),
+        route_type: z.number().nullable().optional(),
+        trip_id: z.string().max(80),
+        trip_headsign: z.string().max(200).nullable().optional(),
+      }),
+      cis: z.object({ trip_number: z.number().nullable().optional() }).nullable().optional(),
+      start_timestamp: CasNull,
+      vehicle_registration_number: z.number().nullable().optional(),
+      wheelchair_accessible: z.boolean().nullable().optional(),
+      air_conditioned: z.boolean().nullable().optional(),
+    }),
+    last_position: z.object({
+      bearing: z.number().nullable().optional(),
+      delay: z.object({ actual: z.number().nullable().optional() }).nullable().optional(),
+      last_stop: ZastavkaDetailuSchema,
+      next_stop: ZastavkaDetailuSchema,
+      is_canceled: z.boolean().nullable().optional(),
+      origin_timestamp: CasNull,
+      speed: z.number().nullable().optional(),
+      state_position: z.string().max(40).nullable().optional(),
+      tracking: z.boolean().nullable().optional(),
+    }),
+  }),
+});
+export type DetailSpoje = z.infer<typeof DetailSpojeSchema>;
+
+// --- Přestupní tablo /v4/pid/transferboards ---
+// Volný text (infotexts, substitution_text) schéma NEPŘEBÍRÁ: zjišťuje se jen, zda existuje.
+const PrestupSchema = z.object({
+  departure_timestamp: z.object({ minutes: z.array(z.string().max(10)).max(5) }),
+  route: z.object({ short_name: z.string().max(20).nullable().optional(), type: z.number().nullable().optional() }),
+  stop: z.object({ platform_code: z.string().max(20).nullable().optional() }).nullable().optional(),
+  trip: z.object({
+    headsign: z.string().max(200),
+    id: z.string().max(80),
+    is_wheelchair_accessible: z.boolean().nullable().optional(),
+    is_guaranteed_transfer: z.boolean().nullable().optional(),
+  }),
+  substitution_text: z.unknown().optional(),
+});
+const PrestupyOdpovedSchema = z.object({
+  stop_name: z.string().max(200).nullable().optional(),
+  platform_code: z.string().max(20).nullable().optional(),
+  departures: z.array(PrestupSchema),
+  infotexts: z.array(z.unknown()).optional(),
+});
+export type GolemioPrestup = z.infer<typeof PrestupSchema>;
+
+/** Dotaz na přestupní tablo: autobus a tramvaj podle evidenčního čísla vozu a uzlu ASW, vlak podle čísla vlaku a CIS. */
+export type DotazPrestupu =
+  | { druh: "vuz"; aswId: string; vuz: number; typLinky: number; limit: number }
+  | { druh: "vlak"; cisId: number; cisloVlaku: number; limit: number };
+
+/** GTFS-RT trip updates celé PID mají kolem 4 MB; mez stejná jako u dekodéru. */
+const MAX_TRIP_UPDATES = 20_000_000;
+
 // --- Události JIS /v1/jis/events/custom-format (mimořádnosti, výluky, změny) ---
 // Texty se stejně zkracují na výstupu; horní mez jen chrání paměť. Typ a závažnost jako řetězec:
 // nová hodnota v produkci nesmí shodit celý zdroj (neznámý typ = "zmena", neznámá závažnost = "info").
@@ -190,6 +258,46 @@ export class GolemioClient {
     const { polozky, vynechano } = parsovatPolozky(InfotextSchema, res.telo, "infotexty");
     this.vynechano.infotext = vynechano;
     return polozky;
+  }
+
+  /** Aktuální poloha a stav jednoho spoje. null = spoj teď nejede nebo ho Golemio nezná (404). */
+  async detailSpoje(tripId: string): Promise<DetailSpoje | null> {
+    const cesta = `/v2/vehiclepositions/${encodeURIComponent(tripId)}`;
+    try {
+      const res = await this.http.get(this.adresa(cesta, [["preferredTimezone", "Europe_Prague"]]), { hlavicky: this.hlavicky() });
+      return parsovat(DetailSpojeSchema, res.telo, "detail spoje");
+    } catch (e) {
+      if (e instanceof DppError && e.kod === "nenalezeno") return null;
+      throw e;
+    }
+  }
+
+  async prestupy(d: DotazPrestupu): Promise<{ zastavka: string | null; nastupiste: string | null; odjezdy: GolemioPrestup[]; pocetInfotextu: number }> {
+    const p: [string, string][] =
+      d.druh === "vuz"
+        ? [
+            ["aswId", d.aswId],
+            ["vehicleRegistrationNumber", String(d.vuz)],
+            ["routeType", String(d.typLinky)],
+          ]
+        : [
+            ["cisId", String(d.cisId)],
+            ["tripNumber", String(d.cisloVlaku)],
+            ["routeType", "2"],
+          ];
+    p.push(["limit", String(d.limit)]);
+    const res = await this.http.get(this.adresa("/v4/pid/transferboards", p), { hlavicky: this.hlavicky() });
+    const o = parsovat(PrestupyOdpovedSchema, res.telo, "přestupy");
+    return { zastavka: o.stop_name ?? null, nastupiste: o.platform_code ?? null, odjezdy: o.departures, pocetInfotextu: o.infotexts?.length ?? 0 };
+  }
+
+  /** GTFS-RT trip updates (protobuf): zpoždění po zastaveních a zrušené spoje. Klíč nepotřebuje, proto se neposílá. */
+  async tripUpdatesPb(): Promise<Buffer> {
+    const res = await this.http.get(this.adresa("/v2/vehiclepositions/gtfsrt/trip_updates.pb", []), {
+      hlavicky: { Accept: "application/x-protobuf" },
+      maxBytes: MAX_TRIP_UPDATES,
+    });
+    return res.telo;
   }
 
   /** GTFS-RT service alerts (protobuf). Klíč nepotřebuje, proto se neposílá. */

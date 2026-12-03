@@ -19,9 +19,17 @@ afterEach(async () => {
 });
 
 describe("MCP server", () => {
-  test("tools/list: 5 nástrojů, anotace, vstupní i výstupní schéma", async () => {
+  test("tools/list: 7 nástrojů, anotace, vstupní i výstupní schéma", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((x) => x.name).sort()).toEqual(["get_departures", "get_disruptions", "get_vehicle_positions", "plan_journey", "search_stops"]);
+    expect(tools.map((x) => x.name).sort()).toEqual([
+      "get_departures",
+      "get_disruptions",
+      "get_transfers",
+      "get_trip",
+      "get_vehicle_positions",
+      "plan_journey",
+      "search_stops",
+    ]);
     for (const tool of tools) {
       expect(tool.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, openWorldHint: true });
       expect(tool.inputSchema.type).toBe("object");

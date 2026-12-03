@@ -22,6 +22,7 @@
     "departures": 20,
     "vehicles": 10,
     "disruptions": 60,
+    "trip_updates": 30,
     "stops": 86400
   },
   "text": {

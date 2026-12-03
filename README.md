@@ -1,6 +1,6 @@
 # dpp-mcp
 
-MCP server (stdio) pro **Pražskou integrovanou dopravu**: vyhledání zastávek, živé odjezdy, mimořádnosti a výluky, polohy vozidel a vyhledání spojení (vlastní výpočet RAPTOR nad jízdním řádem GTFS PID).
+MCP server (stdio) pro **Pražskou integrovanou dopravu**: vyhledání zastávek, živé odjezdy, mimořádnosti a výluky, polohy vozidel, sledování spoje, přestupy a vyhledání spojení (vlastní výpočet RAPTOR nad jízdním řádem GTFS PID, doplněný o živá data).
 
 Je to obyčejný MCP server bez vlastních oprávnění, identit a pravidel. Všechny nástroje jen čtou. Řízení přístupu patří do MCP klienta nebo brány.
 
@@ -14,7 +14,9 @@ Data: [Golemio API](https://api.golemio.cz/pid/docs/openapi/) (Operátor ICT) a 
 | `get_departures(stop, lines?, limit?, minutes_after?)` | Živé odjezdy včetně zpoždění a zrušených spojů. `stop` je název nebo GTFS id. | **ne.** Informační texty z tabulí se zahodí, zůstane jen příznak `ma_infotexty` |
 | `get_disruptions(lines?, stops?, kind?, limit?)` | Mimořádnosti, výluky a infotexty. `kind`: `current`, `planned` (do 14 dní), `all`. | **ano**: `nadpis` (≤ 200 znaků) a `text` (≤ 500 znaků) od dopravce |
 | `get_vehicle_positions(line, near_stop?, limit?)` | Polohy vozidel linky, zpoždění, poslední a další zastávka. S `near_stop` seřazené podle vzdálenosti. | ne |
-| `plan_journey(from, to, depart_at?, avoid_lines?, avoid_stops?, max_transfers?, max_results?)` | Spojení podle jízdního řádu. Úseky jízda/pěšky s linkou, zastávkami a časy. `avoid_lines` a `avoid_stops` vyloučí linky a zastávky, např. dotčené mimořádností. | ne (zastávky, linky a cíle spojů z jízdního řádu) |
+| `get_trip(trip_id, stop?, include_passed?)` | Detail jednoho spoje: poloha vozu, zpoždění, zbývající zastávky s plánem a odhadem. Se `stop` vrátí v `hledana_zastavka` odhad příjezdu na tuto zastávku. `trip_id` z `get_departures`, `plan_journey` nebo `get_vehicle_positions`. | ne (zastávky a cíl z jízdního řádu) |
+| `get_transfers(trip_id, stop, limit?)` | Přestupní tablo: navazující odjezdy, které jde z příjezdu jedoucího vozu na zastávku `stop` stihnout, s příznakem garantovaného přestupu. Tramvaje, autobusy, trolejbusy a vlaky, ne metro. | **ne.** Infotexty a texty náhradní dopravy se zahodí, zůstanou jen příznaky `ma_infotexty` a `nahradni_doprava` |
+| `plan_journey(from, to, depart_at?, avoid_lines?, avoid_stops?, max_transfers?, max_results?)` | Spojení podle jízdního řádu, pro cesty kolem současnosti s živými daty: odhady, zrušené jízdy, ohrožené přestupy. Úseky jízda/pěšky s linkou, zastávkami, časy a `trip_id`. `avoid_lines` a `avoid_stops` vyloučí linky a zastávky, např. dotčené mimořádností. | ne (zastávky, linky a cíle spojů z jízdního řádu) |
 
 Anotace: všechny nástroje `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: true`. Výstupy mají `outputSchema` a vracejí `structuredContent`.
 
@@ -32,6 +34,19 @@ Filtr `stops` proto hledá dvojí shodu:
 - přes linky, které zastávkou projíždějí: `shoda: "linka"`.
 
 Záložní zdroje se použijí, když chybí klíč nebo JIS neodpovídá. Výstup to označí `zalozni_rezim: true`, `chyby_zdroju` uvede kód chyby (např. `neplatny_klic`, `timeout`).
+
+### Sledování spoje a živá data
+
+| Zdroj | Co dává | Klíč | Použití |
+|---|---|---|---|
+| GTFS-RT trip updates (`/v2/vehiclepositions/gtfsrt/trip_updates.pb`, ~4 MB) | zpoždění na každém zastavení spoje, zrušené spoje, vynechané zastávky | ne | `get_trip`, `plan_journey` |
+| detail spoje (`/v2/vehiclepositions/{trip_id}`) | aktuální poloha, poslední a příští zastávka, evidenční číslo vozu | ano | `get_trip`, `get_transfers` |
+| přestupní tablo (`/v4/pid/transferboards`) | navazující odjezdy pro konkrétní vůz (vlak podle čísla vlaku a CIS) | ano | `get_transfers` |
+
+- **Odhad = jízdní řád + zpoždění.** Zpoždění se podle pravidel GTFS-RT šíří po trase dál, dokud nepřijde další záznam. Zastavení před prvním záznamem odhad nemají (`null`).
+- **Párování se spojem:** stejný `trip_id` jede každý den, proto se živá data přiřadí jen jízdě, jejíž začátek se od jízdního řádu liší nejvýš o 3 hodiny. Zastavení se párují podle `stop_id` v pořadí trasy, takže sedí i u okružních linek.
+- **`get_trip` bez části zdrojů:** bez klíče nebo při výpadku vrátí, co jde (jízdní řád a GTFS-RT jsou bez klíče), a v `chyby_zdroju` uvede kód chyby.
+- **`plan_journey`:** živá data jen pro odjezd od 2 h zpět do 3 h dopředu. Spojení se podle nich nepřepočítávají: zrušená jízda označí spojení `zruseno`, přestup s odhadem rezervy pod nulou je v `ohrozene_prestupy`. Chybějící zpoždění se bere jako jízda podle plánu.
 
 ### Vyhledání spojení
 
@@ -86,7 +101,7 @@ npm run build
 
 Klíč je zdarma, registrace je na [api.golemio.cz/api-keys](https://api.golemio.cz/api-keys) (produkce). Testovací prostředí `rabin.golemio.cz` má **vlastní** registraci na [rabin.golemio.cz/api-keys](https://rabin.golemio.cz/api-keys), produkční klíč tam neplatí.
 
-Bez klíče funguje `search_stops` a `get_disruptions` v záložním režimu.
+Bez klíče funguje `search_stops`, `get_disruptions` v záložním režimu, `plan_journey` (i s živými daty z GTFS-RT) a `get_trip` bez polohy vozu.
 
 ## Konfigurace
 
@@ -127,12 +142,12 @@ V režimu `test` se použije jen `GOLEMIO_API_KEY_TEST` a jen host `rabin.golemi
 ## Ochrany pro každého uživatele
 
 - **Domény:** jen povolené domény, jen https, žádné přesměrování (ani na stejnou doménu).
-- **Limity spojení:** časový limit na celý dotaz včetně těla. Limit velikosti odpovědi: 5 MB, seznam zastávek 40 MB, GTFS 150 MB (stahuje se proudově do souboru).
+- **Limity spojení:** časový limit na celý dotaz včetně těla. Limit velikosti odpovědi: 5 MB, GTFS-RT trip updates 20 MB, seznam zastávek 40 MB, GTFS 150 MB (stahuje se proudově do souboru).
 - **GTFS zip:** vlastní čtení zipu kontroluje skutečnou velikost rozbalených dat proti adresáři (ochrana proti zip bombě), šifrované a zip64 soubory odmítne.
 - **Ohleduplnost k API:**
   - nejvýš 10 dotazů za 8 s na Golemio (polovina limitu 20/8 s);
   - po 429 se respektuje `Retry-After`, bez opakovacích smyček.
-- **Cache:** odjezdy 20 s, polohy 10 s, mimořádnosti 60 s. Seznam zastávek denně, přes ETag s kopií na disku.
+- **Cache:** odjezdy a přestupní tablo 20 s, polohy a detail spoje 10 s, GTFS-RT trip updates 30 s, mimořádnosti 60 s. Seznam zastávek denně, přes ETag s kopií na disku.
 - **Volný text:**
   - zbaví se HTML a řídicích znaků a zkrátí se;
   - odkazy jen na `https://pid.cz`;
@@ -147,8 +162,8 @@ npm run dev                # server v testovacím prostředí (klíč GOLEMIO_AP
 npm run typecheck
 npm test                   # jednotkové testy (Jest), bez sítě: lokální server přehrává tests/fixtures
 npm run test:integration   # proti testovacímu prostředí rabin.golemio.cz, nikdy proti produkci
-npm run smoke:live -- --ano-produkce   # ručně: 7 dotazů na produkci (GOLEMIO_API_KEY), stáhne i GTFS
-npm run record:fixtures    # nové ukázky z testovacího prostředí
+npm run smoke:live -- --ano-produkce   # ručně: 9 dotazů na produkci (GOLEMIO_API_KEY), stáhne i GTFS
+npm run record:fixtures    # nové ukázky z testovacího prostředí (-- --spoje: jen detail spoje a přestupní tablo)
 npm run build:gtfs-slice -- <PID_GTFS.zip>          # výřez GTFS pro testy
 npm run measure:raptor -- <PID_GTFS.zip> [YYYYMMDD] # čas a paměť nad celým PID
 npm run verify:raptor -- <PID_GTFS.zip> [YYYYMMDD] [počet]   # shoda s referenčním výpočtem
@@ -161,7 +176,9 @@ Integrační testy povolí jen `rabin.golemio.cz`. Seznam zastávek berou z uká
 
 ## Omezení
 
-- **`plan_journey` počítá jen podle jízdního řádu:** nezná zpoždění, zrušené spoje ani mimořádnosti (`realtime: false`). Mimořádnosti je potřeba předat přes `avoid_lines` a `avoid_stops` a odjezd první jízdy ověřit přes `get_departures`.
+- **`plan_journey` hledá podle jízdního řádu:** živá data (zpoždění, zrušení) jen doplní k nalezeným spojením, nepřepočítá je. Při `zruseno` nebo `ohrozene_prestupy` je potřeba hledat znovu (pozdější `depart_at`, `avoid_lines`). Mimořádnosti nezná: je potřeba je předat přes `avoid_lines` a `avoid_stops`.
+- **`get_transfers` jen pro jedoucí spoj:** potřebuje evidenční číslo vozu (u vlaku číslo vlaku), které Golemio zná jen u sledovaného vozidla. Pro metro přestupní tablo Golemio nevede.
+- **`get_trip` hledá spoj v dnešním jízdním řádu** (včetně nočních spojů předchozího dne). Bez jízdního řádu vrátí jen zastavení z živých dat, bez plánovaných časů.
 - Plánované výluky jsou v denním GTFS PID obvykle už zapracované (náhradní spoje), ne vždy.
 - Garantované návaznosti konkrétních spojů z `transfers.txt` (hlavně vlaky) se zatím nepoužívají, počítá se běžný čas na přestup.
 - Pěší přesuny jsou vzdušnou čarou s koeficientem okliky, ne podle skutečné sítě chodníků.

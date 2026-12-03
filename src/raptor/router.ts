@@ -1,4 +1,4 @@
-import { NELZE_NASTOUPIT, NELZE_VYSTOUPIT, type JizdniRad } from "./model.js";
+import { NELZE_NASTOUPIT, NELZE_VYSTOUPIT, vzorSpoje, type JizdniRad } from "./model.js";
 
 /**
  * RAPTOR (Delling, Pajor, Werneck 2012): kola podle počtu jízd. V každém kole se projdou vzory tras
@@ -25,7 +25,7 @@ export interface Dotaz {
 }
 
 export type Usek =
-  | { typ: "jizda"; linka: number; spoj: number; z: number; do: number; odjezd: number; prijezd: number; zastavek: number }
+  | { typ: "jizda"; linka: number; spoj: number; z: number; do: number; pozZ: number; pozDo: number; odjezd: number; prijezd: number; zastavek: number }
   | { typ: "pesky"; z: number; do: number; doba: number };
 
 export interface Spojeni {
@@ -258,10 +258,12 @@ export class Router {
       const zakl = jr.spojCasStart[spoj]!;
       useky.push({
         typ: "jizda",
-        linka: jr.vzorLinka[this.vzorSpoje(spoj)]!,
+        linka: jr.vzorLinka[vzorSpoje(jr, spoj)]!,
         spoj,
         z,
         do: s,
+        pozZ,
+        pozDo,
         odjezd: jr.odjezd[zakl + pozZ]!,
         prijezd: jr.prijezd[zakl + pozDo]!,
         zastavek: pozDo - pozZ,
@@ -279,17 +281,5 @@ export class Router {
       odjezd = prvni.odjezd - useky.slice(0, iPrvni).reduce((a, u) => a + (u.typ === "pesky" ? u.doba : 0), 0);
     }
     return { odjezd, prijezd, jizd: useky.filter((u) => u.typ === "jizda").length, useky };
-  }
-
-  private vzorSpoje(spoj: number): number {
-    const v = this.jr.vzorSpojStart;
-    let lo = 0;
-    let hi = v.length - 2;
-    while (lo < hi) {
-      const mid = (lo + hi + 1) >> 1;
-      if (v[mid]! <= spoj) lo = mid;
-      else hi = mid - 1;
-    }
-    return lo;
   }
 }

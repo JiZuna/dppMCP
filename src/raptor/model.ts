@@ -62,3 +62,42 @@ export interface JizdniRad {
 export function pocetZastavek(jr: JizdniRad): number {
   return jr.zastId.length;
 }
+
+/** Index vzoru, do kterého patří spoj (spoje jsou ve vzorech za sebou). */
+export function vzorSpoje(jr: JizdniRad, spoj: number): number {
+  const v = jr.vzorSpojStart;
+  let lo = 0;
+  let hi = v.length - 2;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (v[mid]! <= spoj) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
+const indexySpoju = new WeakMap<JizdniRad, Map<string, number[]>>();
+
+/** trip_id → indexy spojů. Jeden trip_id může mít více instancí (předchozí, tento a následující den). */
+export function spojePodleId(jr: JizdniRad, tripId: string): number[] {
+  let m = indexySpoju.get(jr);
+  if (!m) {
+    m = new Map();
+    jr.spojId.forEach((id, i) => {
+      const l = m!.get(id);
+      if (l) l.push(i);
+      else m!.set(id, [i]);
+    });
+    indexySpoju.set(jr, m);
+  }
+  return m.get(tripId) ?? [];
+}
+
+/** Zastavení spoje: indexy zastávek a časy (sekundy od začátku dne jízdního řádu). */
+export function zastaveniSpoje(jr: JizdniRad, spoj: number): { zast: number; prijezd: number; odjezd: number }[] {
+  const p = vzorSpoje(jr, spoj);
+  const z0 = jr.vzorZastStart[p]!;
+  const n = jr.vzorZastStart[p + 1]! - z0;
+  const c = jr.spojCasStart[spoj]!;
+  return Array.from({ length: n }, (_, i) => ({ zast: jr.vzorZast[z0 + i]!, prijezd: jr.prijezd[c + i]!, odjezd: jr.odjezd[c + i]! }));
+}

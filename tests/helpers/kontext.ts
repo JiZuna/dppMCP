@@ -10,6 +10,7 @@ import { VYCHOZI_PESKY } from "../../src/raptor/build";
 import { SluzbaJizdnihoRadu } from "../../src/raptor/service";
 import { StopsRegistry } from "../../src/sources/stopsRegistry";
 import { fixture, json, ReplayServer, soubor } from "./replayServer";
+import { protobuf } from "./zive";
 
 /** Klíč pro testy. Žádný výstup ani chyba ho nesmí obsahovat. */
 export const TESTOVACI_KLIC = "TAJNY-KLIC-3f9a7c1e5b";
@@ -31,6 +32,7 @@ export function vychoziTrasy(s: ReplayServer): ReplayServer {
     .nastavit("/golemio/v1/jis/events/custom-format", soubor("golemio/jis-events.json", "application/json"))
     .nastavit("/golemio/v3/pid/infotexts", soubor("golemio/infotexts.json", "application/json"))
     .nastavit("/golemio/v2/vehiclepositions/gtfsrt/alerts.pb", soubor("golemio/alerts-produkce.pb", "application/octet-stream"))
+    .nastavit("/golemio/v2/vehiclepositions/gtfsrt/trip_updates.pb", protobuf([]))
     .nastavit("/pid/stops.json", soubor("pid/stops.json", "application/json", { etag: '"v1"' }))
     .nastavit("/pid/rss-mimoradnosti/", soubor("pid/rss-mimoradnosti.xml", "application/rss+xml"))
     .nastavit("/pid/rss-vyluky/", soubor("pid/rss-vyluky.xml", "application/rss+xml"))
@@ -69,7 +71,7 @@ export async function testKontext(volby: { klic?: boolean; now?: Date; maxBytes?
       stops_json: `${server.base}/pid/stops.json`,
       gtfs_zip: `${server.base}/pid/PID_GTFS.zip`,
     },
-    cacheS: { departures: 20, vehicles: 10, disruptions: 60, stops: 86400 },
+    cacheS: { departures: 20, vehicles: 10, disruptions: 60, trip_updates: 30, stops: 86400 },
     text: { max_text: 500, max_title: 200 },
     now: () => now,
   };

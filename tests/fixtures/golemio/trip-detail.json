@@ -1,0 +1,68 @@
+{
+ "geometry": {
+  "type": "Point",
+  "coordinates": [
+   14.43496,
+   50.08612
+  ]
+ },
+ "properties": {
+  "last_position": {
+   "bearing": 293,
+   "delay": {
+    "actual": 188,
+    "last_stop_arrival": 68,
+    "last_stop_departure": 188
+   },
+   "is_canceled": false,
+   "last_stop": {
+    "arrival_time": "2026-12-03T17:38:00+01:00",
+    "departure_time": "2026-12-03T17:38:00+01:00",
+    "id": "U142Z1P",
+    "sequence": 6
+   },
+   "next_stop": {
+    "arrival_time": "2026-12-03T17:39:00+01:00",
+    "departure_time": "2026-12-03T17:39:00+01:00",
+    "id": "U203Z1P",
+    "sequence": 7
+   },
+   "origin_timestamp": "2026-12-03T17:41:08+01:00",
+   "shape_dist_traveled": "2.581287",
+   "speed": null,
+   "state_position": "on_track",
+   "tracking": true
+  },
+  "trip": {
+   "agency_name": {
+    "real": "DP PRAHA",
+    "scheduled": "DP PRAHA"
+   },
+   "cis": {
+    "line_id": null,
+    "trip_number": null
+   },
+   "gtfs": {
+    "route_id": "L9",
+    "route_short_name": "9",
+    "route_type": 0,
+    "trip_headsign": "Sídliště Řepy",
+    "trip_id": "9_30575_261019",
+    "trip_short_name": null
+   },
+   "origin_route_name": "9",
+   "sequence_id": 36,
+   "start_timestamp": "2026-12-03T17:28:00+01:00",
+   "vehicle_registration_number": 8568,
+   "vehicle_type": {
+    "description_cs": "tramvaj",
+    "description_en": "tram",
+    "id": 2
+   },
+   "wheelchair_accessible": false,
+   "air_conditioned": null,
+   "usb_chargers": null
+  }
+ },
+ "type": "Feature"
+}

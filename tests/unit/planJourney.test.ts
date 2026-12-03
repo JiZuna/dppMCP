@@ -4,6 +4,7 @@ import { VYCHOZI_PESKY } from "../../src/raptor/build";
 import { SluzbaJizdnihoRadu } from "../../src/raptor/service";
 import { planJourney } from "../../src/tools/planJourney";
 import { json, testKontext, type TestKontext } from "../helpers/kontext";
+import { protobuf, TRIP_UPDATES, zivySpoj } from "../helpers/zive";
 
 let t: TestKontext;
 afterEach(() => t.server.stop());
@@ -97,7 +98,9 @@ describe("plan_journey", () => {
       else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) (klice.add(k), projit(v));
     };
     projit(out);
-    for (const k of klice) expect(["z", "do", "nazev", "gtfs_ids", "spojeni", "odjezd", "prijezd", "doba_min", "prestupu", "useky", "typ", "linka", "typ_vozidla", "cil", "id", "zastavek", "minut", "vyloucene_linky", "vyloucene_zastavky", "datum_jizdniho_radu", "verze_dat", "realtime"]).toContain(k);
+    const povolene = ["z", "do", "nazev", "gtfs_ids", "spojeni", "odjezd", "prijezd", "doba_min", "prestupu", "useky", "typ", "linka", "typ_vozidla", "cil", "id", "zastavek", "minut", "vyloucene_linky", "vyloucene_zastavky", "datum_jizdniho_radu", "verze_dat", "realtime"];
+    povolene.push("trip_id", "prijezd_odhad", "odjezd_odhad", "zpozdeni_odjezd_s", "zpozdeni_prijezd_s", "zruseno", "ohrozene_prestupy", "zastavka", "rezerva_s");
+    for (const k of klice) expect(povolene).toContain(k);
   });
 
   test("vstup: meze a neplatný čas", () => {
@@ -218,5 +221,77 @@ describe("služba jízdního řádu", () => {
     });
     expect((await druha.den("20261201")).jr.vzorLinka.length).toBeGreaterThan(0);
     expect(zpravy.some((z) => z.includes("sestaven"))).toBe(true);
+  });
+});
+
+describe("plan_journey: živá data", () => {
+  // TED = 30. 11. 2026 21:00, dotazy bez depart_at = teď.
+  const DATUM = "20261130";
+  type Spojeni = Awaited<ReturnType<typeof spustit>>["spojeni"][number];
+  type Jizda = Extract<Spojeni["useky"][number], { typ: "jizda" }>;
+  const jizdy = (s: Spojeni) => s.useky.filter((u): u is Jizda => u.typ === "jizda");
+  const posun = (iso: string, s: number) => new Date(Date.parse(iso) + s * 1000).toISOString();
+  const KARLAK = { from: "Karlovo náměstí", to: "Poliklinika Barrandov", avoid_lines: ["4", "5", "12", "15"], max_results: 1 };
+
+  test("zpoždění: odhady odjezdu a příjezdu, trip_id úseku, realtime true", async () => {
+    t = await testKontext();
+    const bez = await spustit(KARLAK);
+    expect(bez.realtime).toBe(true); // feed je dostupný (prázdný)
+    const [j] = jizdy(bez.spojeni[0]!);
+    expect(j).toMatchObject({ odjezd_odhad: null, prijezd_odhad: null, zruseno: false });
+    expect(bez.spojeni[0]!.prijezd_odhad).toBeNull();
+
+    t.server.nastavit(TRIP_UPDATES, protobuf([await zivySpoj(t.ctx, DATUM, j!.trip_id, { zpozdeni: () => 180 })]));
+    t.ctx.cache.vymazat();
+    const out = await spustit(KARLAK);
+    const [z] = jizdy(out.spojeni[0]!);
+    expect(z!.trip_id).toBe(j!.trip_id);
+    expect(z!.zpozdeni_odjezd_s).toBe(180);
+    expect(new Date(z!.odjezd_odhad!).toISOString()).toBe(posun(z!.odjezd, 180));
+    expect(new Date(z!.prijezd_odhad!).toISOString()).toBe(posun(z!.prijezd, 180));
+    expect(new Date(out.spojeni[0]!.prijezd_odhad!).toISOString()).toBe(posun(out.spojeni[0]!.prijezd, 180));
+    expect(out.spojeni[0]!.ohrozene_prestupy).toEqual([]);
+  });
+
+  test("zrušená jízda: zruseno u úseku i spojení", async () => {
+    t = await testKontext();
+    const [j] = jizdy((await spustit(KARLAK)).spojeni[0]!);
+    t.server.nastavit(TRIP_UPDATES, protobuf([await zivySpoj(t.ctx, DATUM, j!.trip_id, { zruseno: true })]));
+    t.ctx.cache.vymazat();
+    const out = await spustit(KARLAK);
+    expect(out.spojeni[0]!.zruseno).toBe(true);
+    expect(jizdy(out.spojeni[0]!)[0]!.zruseno).toBe(true);
+  });
+
+  test("zpoždění první jízdy: přestup se nestihne", async () => {
+    t = await testKontext();
+    const dotaz = { from: "Radlická", to: "Poliklinika Barrandov" };
+    const bez = await spustit(dotaz);
+    const s = bez.spojeni.find((x) => x.prestupu >= 1)!;
+    expect(s).toBeDefined();
+    expect(s.ohrozene_prestupy).toEqual([]);
+    const [prvni, druha] = jizdy(s);
+    t.server.nastavit(TRIP_UPDATES, protobuf([await zivySpoj(t.ctx, DATUM, prvni!.trip_id, { zpozdeni: () => 20 * 60 })]));
+    t.ctx.cache.vymazat();
+    const out = await spustit(dotaz);
+    const stejne = out.spojeni.find((x) => jizdy(x).map((u) => u.trip_id).join() === jizdy(s).map((u) => u.trip_id).join())!;
+    expect(stejne.ohrozene_prestupy).toHaveLength(1);
+    expect(stejne.ohrozene_prestupy[0]!.zastavka).toBe(druha!.z.nazev);
+    expect(stejne.ohrozene_prestupy[0]!.rezerva_s).toBeLessThan(0);
+  });
+
+  test("cesta daleko od současnosti: živá data se nestahují, realtime false", async () => {
+    t = await testKontext();
+    const out = await spustit({ from: "Radlická", to: "Poliklinika Barrandov", depart_at: UTERY_1730 });
+    expect(out.realtime).toBe(false);
+    expect(t.server.zaznamy.some((z) => z.cesta === TRIP_UPDATES)).toBe(false);
+  });
+
+  test("výpadek živých dat: spojení podle jízdního řádu, realtime false", async () => {
+    t = await testKontext();
+    t.server.nastavit(TRIP_UPDATES, json("chyba", 503));
+    const out = await spustit(KARLAK);
+    expect(out.realtime).toBe(false);
+    expect(out.spojeni).toHaveLength(1);
   });
 });

@@ -9,12 +9,14 @@ import { TtlCache } from "../../src/http/cache";
 import { HttpClient } from "../../src/http/fetcher";
 import { RateLimiter } from "../../src/http/rateLimiter";
 import { GolemioClient, InfotextyOdpovedSchema, JisOdpovedSchema } from "../../src/sources/golemio";
-import { dekodovatAlerts } from "../../src/sources/gtfsrt";
+import { dekodovatAlerts, dekodovatTripUpdates } from "../../src/sources/gtfsrt";
 import { VYCHOZI_PESKY } from "../../src/raptor/build";
 import { SluzbaJizdnihoRadu } from "../../src/raptor/service";
 import { StopsRegistry } from "../../src/sources/stopsRegistry";
 import { getDepartures } from "../../src/tools/departures";
 import { getDisruptions } from "../../src/tools/disruptions";
+import { getTransfers } from "../../src/tools/transfers";
+import { getTrip } from "../../src/tools/trip";
 import { getVehiclePositions } from "../../src/tools/vehicles";
 import { FIXTURES } from "../helpers/replayServer";
 
@@ -112,6 +114,30 @@ sKlicem("get_vehicle_positions: linka 9", async () => {
   expect(getVehiclePositions.vystup.safeParse(out).success).toBe(true);
 });
 
+test("GTFS-RT trip updates (bez klíče) se dekódují", async () => {
+  const ctx = kontext();
+  const feed = dekodovatTripUpdates(await ctx.golemio.tripUpdatesPb());
+  expect(feed.spoje.length).toBeGreaterThan(0);
+  for (const s of feed.spoje.slice(0, 50)) {
+    expect(s.tripId).not.toBe("");
+    for (const z of s.zastaveni) expect(z.prijezdZpozdeni === null || Number.isInteger(z.prijezdZpozdeni)).toBe(true);
+  }
+});
+
+sKlicem("get_trip a get_transfers: jedoucí tramvaj 9 (bez jízdního řádu: jen živá data)", async () => {
+  const ctx = kontext();
+  const polohy = await getVehiclePositions.spustit(getVehiclePositions.vstup.parse({ line: "9", limit: 50 }), ctx);
+  const vuz = polohy.vozidla.find((v) => v.sledovano && v.dalsi_zastavka);
+  if (!vuz) return console.warn("Linka 9 teď nemá sledovaný vůz: get_trip a get_transfers neověřeny.");
+  const trip = await getTrip.spustit(getTrip.vstup.parse({ trip_id: vuz.trip_id, stop: vuz.dalsi_zastavka!.id }), ctx);
+  expect(getTrip.vystup.safeParse(trip).success).toBe(true);
+  expect(trip.chyby_zdroju.jizdni_rad).not.toBeNull(); // GTFS tu není dosažitelné
+  expect(trip.realtime).toBe(true);
+  expect(trip.linka).toBe("9");
+  const prestupy = await getTransfers.spustit(getTransfers.vstup.parse({ trip_id: vuz.trip_id, stop: vuz.dalsi_zastavka!.id }), ctx);
+  expect(getTransfers.vystup.safeParse(prestupy).success).toBe(true);
+});
+
 test("server přes stdio: tools/list a volání nástroje", async () => {
   const env: Record<string, string> = {
     DPP_ENV: "test",
@@ -132,7 +158,7 @@ test("server přes stdio: tools/list a volání nástroje", async () => {
   await client.connect(transport);
   try {
     const { tools } = await client.listTools();
-    expect(tools).toHaveLength(5);
+    expect(tools).toHaveLength(7);
     const r = await client.callTool({ name: "search_stops", arguments: { query: "poliklinika barrandov" } });
     expect((r.structuredContent as { zastavky: { nazev: string }[] }).zastavky[0]!.nazev).toBe("Poliklinika Barrandov");
     if (klic) {

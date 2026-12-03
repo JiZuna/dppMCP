@@ -1,0 +1,204 @@
+{
+ "stop_name": "Jindřišská",
+ "platform_code": "A",
+ "icons": [],
+ "departures": [
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "2"
+    ]
+   },
+   "route": {
+    "short_name": "5",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "A"
+   },
+   "trip": {
+    "headsign": "Slivenec",
+    "id": "5_21874_261019",
+    "is_wheelchair_accessible": true,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "3"
+    ]
+   },
+   "route": {
+    "short_name": "5",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "A"
+   },
+   "trip": {
+    "headsign": "Slivenec",
+    "id": "5_21884_261019",
+    "is_wheelchair_accessible": false,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "4"
+    ]
+   },
+   "route": {
+    "short_name": "23",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "B"
+   },
+   "trip": {
+    "headsign": "Bílá labuť",
+    "id": "23_9834_261012",
+    "is_wheelchair_accessible": false,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "4"
+    ]
+   },
+   "route": {
+    "short_name": "3",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "A"
+   },
+   "trip": {
+    "headsign": "Sídliště Modřany",
+    "id": "3_16887_261007",
+    "is_wheelchair_accessible": true,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "4"
+    ]
+   },
+   "route": {
+    "short_name": "5",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "B"
+   },
+   "trip": {
+    "headsign": "Nádraží Holešovice",
+    "id": "5_22027_261019",
+    "is_wheelchair_accessible": true,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [
+    "metro",
+    "c",
+    "space",
+    "train",
+    "s_bahn"
+   ],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "5"
+    ]
+   },
+   "route": {
+    "short_name": "6",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "B"
+   },
+   "trip": {
+    "headsign": "Nádraží Holešovice",
+    "id": "6_30346_261019",
+    "is_wheelchair_accessible": true,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [
+    "metro",
+    "c",
+    "space",
+    "train",
+    "s_bahn"
+   ],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "6"
+    ]
+   },
+   "route": {
+    "short_name": "24",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "B"
+   },
+   "trip": {
+    "headsign": "Vozovna Kobylisy",
+    "id": "24_8892_260831",
+    "is_wheelchair_accessible": true,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [],
+   "substitution_text": null
+  },
+  {
+   "departure_timestamp": {
+    "minutes": [
+     "7"
+    ]
+   },
+   "route": {
+    "short_name": "24",
+    "type": 0
+   },
+   "stop": {
+    "platform_code": "A"
+   },
+   "trip": {
+    "headsign": "Spořilov",
+    "id": "24_8990_261113",
+    "is_wheelchair_accessible": false,
+    "is_guaranteed_transfer": false
+   },
+   "icons": [],
+   "substitution_text": null
+  }
+ ],
+ "infotexts": [
+  {
+   "display_type": "inline",
+   "text": {
+    "cs": "Rucni test na mereni poctu hledanych linek",
+    "en": "Hand test for measuring the number of sought lines"
+   }
+  }
+ ]
+}

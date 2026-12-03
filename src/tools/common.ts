@@ -29,6 +29,8 @@ export function nastroj<I extends z.ZodType, O extends z.ZodType>(n: Nastroj<I, 
 export const LinkaVstup = z.string().trim().min(1).max(10).regex(/^[A-Za-z0-9]+$/, "linka: jen písmena a číslice");
 /** Zastávka ve vstupu: název (i bez diakritiky) nebo GTFS id. */
 export const ZastavkaVstup = z.string().trim().min(1).max(100);
+/** GTFS trip_id spoje, např. 21_6014_261019 nebo 992_1301_260831 (z get_departures, plan_journey, get_vehicle_positions). */
+export const TripIdVstup = z.string().trim().min(3).max(80).regex(/^[A-Za-z0-9_.:-]+$/, "trip_id: jen písmena, číslice a _ . : -");
 
 export const TYP_VOZIDLA = ["tram", "metro", "vlak", "bus", "privoz", "lanovka", "trolejbus", "jine"] as const;
 export const TypVozidla = z.enum(TYP_VOZIDLA);

@@ -12,6 +12,8 @@ import { getDepartures } from "./tools/departures.js";
 import { getDisruptions } from "./tools/disruptions.js";
 import { planJourney } from "./tools/planJourney.js";
 import { searchStops } from "./tools/searchStops.js";
+import { getTransfers } from "./tools/transfers.js";
+import { getTrip } from "./tools/trip.js";
 import { getVehiclePositions } from "./tools/vehicles.js";
 
 /**
@@ -20,7 +22,7 @@ import { getVehiclePositions } from "./tools/vehicles.js";
  */
 
 export const VERZE = "0.1.0";
-export const NASTROJE: readonly Nastroj[] = [searchStops, getDepartures, getDisruptions, getVehiclePositions, planJourney] as unknown as Nastroj[];
+export const NASTROJE: readonly Nastroj[] = [searchStops, getDepartures, getDisruptions, getVehiclePositions, getTrip, getTransfers, planJourney] as unknown as Nastroj[];
 
 function jsonSchema(schema: z.ZodType, io: "input" | "output"): Tool["inputSchema"] {
   const s = z.toJSONSchema(schema, { io, unrepresentable: "any" }) as Record<string, unknown>;
